@@ -1,0 +1,617 @@
+import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import {
+  ArrowDownToLine, ArrowLeft, ArrowRight, BookOpen, BriefcaseBusiness, Check, CheckCircle2,
+  ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, GraduationCap, LayoutDashboard,
+  ListChecks, LockKeyhole, Menu, Plus, Search, ShieldCheck, Sparkles, Users, X, Upload,
+  Video, Headphones, Image, MessageSquareText, ClipboardList, Layers3, RotateCcw, Send,
+  EyeOff, Pencil, Trash2, ExternalLink, Play, FileImage, type LucideIcon,
+} from 'lucide-react'
+import { roleIds, tableLabels, tableNames, useStore, type RoleId, type Row, type TableName } from './store'
+
+type StudioTab = 'Overview' | 'Courses' | 'Curriculum' | 'People' | 'Enrollments' | 'Imports' | 'Assignments' | 'Clients' | 'Audit log'
+type Dialog = { kind: 'client'|'user'|'course'|'enroll'|'import'|'assignment'|'publish'|'unpublish'; id?: string } | null
+const roleLabels: Record<RoleId,string> = {
+  PROGRAM_MANAGER: 'Program Manager', TRAINER_COORDINATOR: 'Trainer Coordinator',
+  TRAINER: 'Trainer', LEAD_TRAINER: 'Lead Trainer', STUDENT: 'Student',
+}
+const roleAbilities: Record<RoleId,string[]> = {
+  PROGRAM_MANAGER: ['clients.write','users.write','courses.write','courses.publish','enrollments.write','imports.write','assignments.write','grading.write','curriculum.write'],
+  TRAINER_COORDINATOR: ['users.write','courses.write','enrollments.write','imports.write','assignments.write','curriculum.write'],
+  TRAINER: ['curriculum.write','assignments.write','grading.write'],
+  LEAD_TRAINER: ['curriculum.write','assignments.write','grading.write','enrollments.write'],
+  STUDENT: [],
+}
+const roleCan = (role: RoleId, permission: string) => roleAbilities[role].includes(permission)
+const personName = (person?: Row) => person ? `${person.first_name} ${person.last_name}` : 'SSA learner'
+const initials = (name: string) => name.split(/\s+/).filter(Boolean).map(part=>part[0]).slice(0,2).join('').toUpperCase()
+const localDate = () => new Date().toISOString().slice(0,10)
+const uid = (prefix: string) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2,7)}`
+
+export default function App() {
+  const {data,role,setRole,mutate,log,reset}=useStore()
+  const [area,setArea]=useState<'Catalog'|'My learning'|'Studio'>('Catalog')
+  const [tab,setTab]=useState<StudioTab>('Overview')
+  const [courseId,setCourseId]=useState('c-python')
+  const [showCourseDetail,setShowCourseDetail]=useState(false)
+  const [search,setSearch]=useState('')
+  const [category,setCategory]=useState('All pathways')
+  const [selectedSection,setSelectedSection]=useState('s1')
+  const [fullscreenSection,setFullscreenSection]=useState<string|null>(null)
+  const [drawer,setDrawer]=useState(false)
+  const [roleMenu,setRoleMenu]=useState(false)
+  const [dialog,setDialog]=useState<Dialog>(null)
+  const [toast,setToast]=useState('')
+  const [confirmReset,setConfirmReset]=useState(false)
+  const notify=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(''),3000)}
+  const course=data.courses.find(course=>course.id===courseId)??data.courses[0]
+  const student=data.users.find(user=>user.role_id==='STUDENT'&&user.status==='active')
+  const currentUser=data.users.find(user=>user.role_id===role)
+  const courseCategories=[...new Set(data.categories.map(item=>item.name))]
+  const goToCourse=(id:string)=>{setCourseId(id);setArea('Catalog');setShowCourseDetail(true);setSelectedSection(data.sections.find(section=>data.chapters.some(chapter=>chapter.id===section.chapter_id&&data.modules.some(module=>module.id===chapter.module_id&&module.course_id===id)))?.id??'')}
+  const changeArea=(next:'Catalog'|'My learning'|'Studio')=>{setArea(next);if(next==='Catalog')setShowCourseDetail(false);setSearch('');setDrawer(false);if(next==='Studio')setTab('Overview')}
+  const beginAction=(kind:NonNullable<Dialog>['kind'],id?:string)=>{
+    const needed:Record<string,string>={client:'clients.write',user:'users.write',course:'courses.write',enroll:'enrollments.write',import:'imports.write',assignment:'assignments.write'}
+    if(needed[kind]&&!roleCan(role,needed[kind]))return notify(`Your ${roleLabels[role]} role cannot perform this action`)
+    setDialog({kind,id})
+  }
+  const enroll=(selectedCourse:Row)=>{
+    if(role!=='STUDENT')return notify('Switch to the Student role to enroll in this learning pathway')
+    if(selectedCourse.status!=='published')return notify('This pathway is not published for enrollment')
+    const learner=data.users.find(user=>user.role_id==='STUDENT'&&user.status==='active')
+    if(!learner)return notify('An active student profile is required')
+    const existing=data.student_enrollments.find(entry=>entry.student_id===learner.id&&entry.course_id===selectedCourse.id)
+    if(existing?.enrollment_status==='active')return notify('You are already enrolled in this pathway')
+    if(existing){
+      mutate('student_enrollments',data.student_enrollments.map(entry=>entry.id===existing.id?{...entry,enrollment_status:'active',reactivated_at:localDate()}:entry),'enrollment_reactivated',existing.id,`Progress retained at ${existing.progress}%`)
+      return notify(`Welcome back — ${existing.progress}% progress and previous work are restored`)
+    }
+    const batch=data.batches.find(item=>item.status==='active'&&item.program_id===selectedCourse.program_id)
+    const enrollment={id:uid('enr'),student_id:learner.id,course_id:selectedCourse.id,enrollment_status:'active',progress:0,grade:null,enrolled_at:localDate(),completed_sections:[]}
+    mutate('student_enrollments',[...data.student_enrollments,enrollment],'student_enrolled',enrollment.id,`${personName(learner)} · ${selectedCourse.title}`)
+    if(batch&&!data.student_batches.some(item=>item.student_id===learner.id&&item.batch_id===batch.id&&item.status==='active'))
+      mutate('student_batches',[...data.student_batches,{id:uid('sb'),student_id:learner.id,batch_id:batch.id,status:'active'}],'student_added_to_batch',learner.id,batch.name)
+    if(batch&&!data.batch_course_enrollments.some(item=>item.batch_id===batch.id&&item.course_id===selectedCourse.id&&item.status==='active'))
+      mutate('batch_course_enrollments',[...data.batch_course_enrollments,{id:uid('bce'),batch_id:batch.id,course_id:selectedCourse.id,status:'active'}],'batch_course_linked_to_course',batch.id,selectedCourse.title)
+    notify(`Enrolled in ${selectedCourse.title}`)
+  }
+  const saveDialog=(event:FormEvent<HTMLFormElement>,csvText:string,fileName:string)=>{
+    event.preventDefault()
+    const values=Object.fromEntries(new FormData(event.currentTarget).entries()) as Record<string,string>
+    if(!dialog)return
+    if(dialog.kind==='publish'||dialog.kind==='unpublish'){
+      const selected=data.courses.find(item=>item.id===dialog.id)
+      if(!selected)return
+      if(dialog.kind==='publish'&&!roleCan(role,'courses.publish'))return notify('Only a Program Manager can publish a course')
+      if(dialog.kind==='publish'){
+        const modules=data.modules.filter(item=>item.course_id===selected.id)
+        const ready=modules.length>0&&modules.some(module=>data.chapters.some(chapter=>chapter.module_id===module.id&&data.sections.some(section=>section.chapter_id===chapter.id)))
+        if(!ready)return notify('Add at least one module, chapter, and section before publishing')
+      }
+      const nextStatus=dialog.kind==='publish'?'published':'draft'
+      if(!mutate('courses',data.courses.map(item=>item.id===selected.id?{...item,status:nextStatus,published_at:nextStatus==='published'?new Date().toISOString():item.published_at}:item),dialog.kind==='publish'?'course_published':'course_unpublished',selected.id,selected.title))return notify('Course publishing changes are restricted to Program Managers')
+      notify(`${selected.title} ${dialog.kind==='publish'?'published':'unpublished'}`);setDialog(null);return
+    }
+    if(dialog.kind==='client'){
+      if(!roleCan(role,'clients.write'))return notify('Only a Program Manager can manage client records')
+      const row={id:uid('client'),name:values.name.trim(),slug:values.name.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-'),contact_email:values.contact_email,status:'active',created_at:new Date().toISOString()}
+      if(!row.name)return notify('Enter a client name')
+      mutate('clients',[...data.clients,row],'client_created',row.id,row.name);notify('SSA client created')
+    }else if(dialog.kind==='user'){
+      if(!roleCan(role,'users.write'))return notify('Your role cannot create user records')
+      const names=(values.full_name??'').trim().split(/\s+/).filter(Boolean)
+      if(names.length<2)return notify('Enter the learner’s full name')
+      const email=values.email.trim().toLowerCase()
+      if(data.users.some(user=>user.email.toLowerCase()===email))return notify('That email is already in the SSA directory')
+      const newUser={id:uid('user'),first_name:names[0],last_name:names.slice(1).join(' '),email,role_id:(values.role_id||'STUDENT') as RoleId,status:'active',avatar:initials(values.full_name),created_at:new Date().toISOString()}
+      mutate('users',[...data.users,newUser],'user_created',newUser.id,`${personName(newUser)} · ${newUser.role_id}`);notify(`${personName(newUser)} added`)
+    }else if(dialog.kind==='course'){
+      if(!roleCan(role,'courses.write'))return notify('Your role cannot create courses')
+      const title=values.title.trim()
+      if(!title)return notify('Enter a course title')
+      const existing=data.courses.find(item=>item.id===dialog.id)
+      if(existing){
+        const row={...existing,id:existing.id,title,slug:title.toLowerCase().replace(/[^a-z0-9]+/g,'-'),description:values.description.trim(),category_id:values.category_id,program_id:values.program_id,client_id:values.client_id,trainer_id:values.trainer_id}
+        mutate('courses',data.courses.map(item=>item.id===existing.id?row:item),'course_updated',row.id,row.title);notify('Course details updated')
+      }else{
+        const row={id:uid('course'),title,slug:title.toLowerCase().replace(/[^a-z0-9]+/g,'-'),description:values.description.trim(),category_id:values.category_id,program_id:values.program_id,client_id:values.client_id,trainer_id:values.trainer_id,status:'draft',cover:'cyan',level:values.level||'All levels',duration:values.duration||'4 weeks',learner_count:0,featured:false,published_at:null}
+        mutate('courses',[...data.courses,row],'course_created',row.id,row.title);notify('Course draft created')
+      }
+    }else if(dialog.kind==='enroll'){
+      const chosenCourse=data.courses.find(item=>item.id===values.course_id)
+      const chosenStudent=data.users.find(item=>item.id===values.student_id&&item.role_id==='STUDENT'&&item.status==='active')
+      if(!chosenCourse||chosenCourse.status!=='published')return notify('Enrollment is only available for published pathways')
+      if(!chosenStudent)return notify('Choose an active student account')
+      const existing=data.student_enrollments.find(item=>item.student_id===chosenStudent.id&&item.course_id===chosenCourse.id)
+      if(existing?.enrollment_status==='active')return notify('This student is already enrolled')
+      if(existing)mutate('student_enrollments',data.student_enrollments.map(item=>item.id===existing.id?{...item,enrollment_status:'active',reactivated_at:localDate()}:item),'enrollment_reactivated',existing.id,`Progress preserved at ${existing.progress}%`)
+      else {
+        mutate('student_enrollments',[...data.student_enrollments,{id:uid('enr'),student_id:chosenStudent.id,course_id:chosenCourse.id,enrollment_status:'active',progress:0,grade:null,enrolled_at:localDate(),completed_sections:[]}],'student_enrolled',chosenStudent.id,chosenCourse.title)
+        const batch=data.batches.find(item=>item.status==='active'&&item.program_id===chosenCourse.program_id)
+        if(batch&&!data.student_batches.some(item=>item.student_id===chosenStudent.id&&item.batch_id===batch.id&&item.status==='active'))mutate('student_batches',[...data.student_batches,{id:uid('sb'),student_id:chosenStudent.id,batch_id:batch.id,status:'active'}],'student_added_to_batch',chosenStudent.id,batch.name)
+        if(batch&&!data.batch_course_enrollments.some(item=>item.batch_id===batch.id&&item.course_id===chosenCourse.id&&item.status==='active'))mutate('batch_course_enrollments',[...data.batch_course_enrollments,{id:uid('bce'),batch_id:batch.id,course_id:chosenCourse.id,status:'active'}],'batch_course_linked_to_course',batch.id,chosenCourse.title)
+      }
+      notify(existing?'Enrollment restored; learner progress retained':'Student enrolled')
+    }else if(dialog.kind==='import'){
+      if(!roleCan(role,'imports.write'))return notify('Your role cannot import learners')
+      const entries=parseCsv(csvText)
+      if(!entries.length)return notify('No valid name and email rows were found')
+      const existingEmails=new Set(data.users.map(user=>user.email.toLowerCase()))
+      let skipped=0
+      const imported:Row[]=[]
+      entries.forEach(entry=>{
+        const email=entry.email.toLowerCase()
+        if(existingEmails.has(email)){skipped++;return}
+        existingEmails.add(email)
+        const names=entry.name.trim().split(/\s+/)
+        imported.push({id:uid('user'),first_name:names[0],last_name:names.slice(1).join(' ')||'Learner',email,role_id:'STUDENT',status:'active',avatar:initials(entry.name),created_at:new Date().toISOString()})
+      })
+      const batch={id:uid('import'),file_name:fileName||'ssa-learner-import.csv',records_seen:entries.length,records_added:imported.length,duplicates_skipped:skipped,status:'complete',imported_at:new Date().toISOString()}
+      mutate('users',[...data.users,...imported],'bulk_import_users',batch.id,`${batch.file_name}: ${batch.records_added} added, ${skipped} duplicates skipped`)
+      mutate('bulk_import_batches',[...data.bulk_import_batches,batch],'bulk_import_batch_completed',batch.id,batch.file_name)
+      notify(`Import complete: ${imported.length} added · ${skipped} duplicate(s) skipped`)
+    }else if(dialog.kind==='assignment'){
+      if(!roleCan(role,'assignments.write'))return notify('Your role cannot create assignments')
+      const row={id:uid('assignment'),course_id:values.course_id,title:values.title.trim(),instructions:values.instructions.trim(),due_date:values.due_date,points:Number(values.points)||20,status:'open',created_by:currentUser?.id??role}
+      if(!row.title)return notify('Enter an assignment title')
+      mutate('assignments',[...data.assignments,row],'assignment_created',row.id,row.title);notify('Assignment added to the course')
+    }
+    setDialog(null)
+  }
+  const openLifecycle=(kind:'publish'|'unpublish',id:string)=>{
+    const course=data.courses.find(item=>item.id===id)
+    if(kind==='publish'&&!roleCan(role,'courses.publish'))return notify('Only a Program Manager can publish courses')
+    if(kind==='unpublish'&&role!=='PROGRAM_MANAGER')return notify('Only a Program Manager can unpublish courses')
+    setDialog({kind,id})
+  }
+  const doReset=()=>{reset();setArea('Catalog');setShowCourseDetail(false);setTab('Overview');setDialog(null);setConfirmReset(false);notify('SSA demo data restored')}
+  const createQuestionResponse=(section:Row,answers:Record<string,number>)=>{
+    if(role!=='STUDENT')return notify('Switch to the Student role to submit a quiz response')
+    if(course.status!=='published')return notify('This course is unpublished. Lesson access is paused.')
+    const questions=data.mcq_questions.filter(item=>item.section_id===section.id)
+    if(!questions.length)return notify('This quiz has no questions yet')
+    const activeEnrollment=data.student_enrollments.find(item=>item.student_id===student?.id&&item.course_id===course.id&&item.enrollment_status==='active')
+    if(!activeEnrollment)return notify('An active enrollment is required to submit this quiz')
+    const correct=questions.filter(question=>question.correct_option===answers[question.id]).length
+    const pct=Math.round(correct/questions.length*100)
+    const latest=data.student_enrollments.find(item=>item.student_id===student?.id&&item.course_id===course.id)
+    const done=[...new Set([...(latest?.completed_sections??[]),section.id])]
+    if(latest)mutate('student_enrollments',data.student_enrollments.map(item=>item.id===latest.id?{...item,completed_sections:done,progress:Math.min(100,Math.round(done.length/Math.max(1,data.sections.filter(s=>data.chapters.some(c=>c.id===s.chapter_id&&data.modules.some(m=>m.id===c.module_id&&m.course_id===course.id))).length)*100))}:item),'section_quiz_completed',section.id,`Score ${pct}%`)
+    else log('section_quiz_completed','sections',section.id,`Score ${pct}%`)
+    notify(`Knowledge check complete · ${pct}%`)
+  }
+  const navTo=(next:StudioTab)=>{setTab(next);setSearch('');setDrawer(false)}
+  return <div className="ssa-app">
+    <header className="ssa-topbar">
+      <button className="ssa-brand" aria-label="Subhanu Skill Academy home" onClick={()=>changeArea('Catalog')}><span className="ssa-mark">S</span><span><b>SUBHANU SKILL ACADEMY</b><small>SSA · IT TRAINING &amp; INTERNSHIPS</small></span></button>
+      <nav className="ssa-mainnav"><button className={area==='Catalog'?'active':''} onClick={()=>changeArea('Catalog')}>Explore courses</button><button className={area==='My learning'?'active':''} onClick={()=>changeArea('My learning')}>My learning</button><button className={area==='Studio'?'active':''} onClick={()=>changeArea('Studio')}>LMS Studio</button></nav>
+      <div className="ssa-top-actions"><div className="ssa-role-holder"><button className="ssa-role" onClick={()=>setRoleMenu(!roleMenu)}><span className="ssa-live"/>{roleLabels[role]}<ChevronDown size={14}/></button>{roleMenu&&<div className="ssa-role-menu">{roleIds.map(id=><button key={id} onClick={()=>{log('role_preview_changed','users',currentUser?.id??role,`Switched from ${role} to ${id}`);setRole(id);setRoleMenu(false);notify(`Previewing ${roleLabels[id]} experience`)}}>{roleLabels[id]}{role===id&&<Check size={14}/>}</button>)}</div>}</div><button className="ssa-reset" onClick={()=>setConfirmReset(true)}><RotateCcw size={14}/> Reset demo</button><button className="ssa-avatar" title={personName(currentUser)}>{currentUser?.avatar??'SSA'}</button><button className="ssa-menu-button" onClick={()=>setDrawer(!drawer)} aria-label="Open navigation"><Menu size={20}/></button></div>
+    </header>
+    <AnimatePresence>{drawer&&<motion.div className="ssa-drawer-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setDrawer(false)}><motion.aside className="ssa-drawer" initial={{x:-310}} animate={{x:0}} exit={{x:-310}} onClick={event=>event.stopPropagation()}><div className="ssa-drawer-head">Learning menu<button onClick={()=>setDrawer(false)}><X size={18}/></button></div><button onClick={()=>changeArea('Catalog')}>Explore catalog</button><button onClick={()=>changeArea('My learning')}>My learning</button><button onClick={()=>changeArea('Studio')}>Open LMS Studio</button>{course&&<div className="ssa-drawer-course"><small>COURSE OUTLINE</small>{courseOutline(data,course.id).map(item=><button key={item.section.id} onClick={()=>{setArea('Catalog');setShowCourseDetail(true);setCourseId(course.id);setSelectedSection(item.section.id);setDrawer(false)}}>{item.section.title}</button>)}</div>}</motion.aside></motion.div>}</AnimatePresence>
+    <main className="ssa-main">
+      {area==='Catalog'&&!showCourseDetail&&<PublicCatalog courses={data.courses.filter(c=>c.status==='published')} categories={data.categories} search={search} setSearch={setSearch} category={category} setCategory={setCategory} onOpen={id=>goToCourse(id)}/>}
+      {area==='Catalog'&&showCourseDetail&&course&&<CourseDetail course={course} onBack={()=>setShowCourseDetail(false)} onEnroll={()=>enroll(course)} notify={notify} onOpenViewer={id=>setFullscreenSection(id)} selectedSection={selectedSection} setSelectedSection={setSelectedSection} completeQuiz={createQuestionResponse}/>}
+      {area==='My learning'&&<MyLearning onOpen={id=>{goToCourse(id);setArea('Catalog')}} onStudio={()=>changeArea('Studio')}/>}
+      {area==='Studio'&&<Studio tab={tab} onTab={navTo} search={search} setSearch={setSearch} notify={notify} openDialog={beginAction} openLifecycle={openLifecycle} onPreview={(id,sectionId)=>{setCourseId(id);setSelectedSection(sectionId);setFullscreenSection(sectionId)}}/>}
+    </main>
+    {dialog&&<DialogForm dialog={dialog} onClose={()=>setDialog(null)} onSubmit={(event,csv,file)=>saveDialog(event,csv,file)} data={data}/>}
+    {fullscreenSection&&<FullscreenViewer data={data} sectionId={fullscreenSection} onClose={()=>setFullscreenSection(null)} onSelect={setFullscreenSection} onQuiz={createQuestionResponse}/>}
+    {confirmReset&&<Confirm title="Reset SSA demo data?" body="This restores the original SSA courses, learners, enrollments, imports and audit history in this browser." confirm="Reset everything" onCancel={()=>setConfirmReset(false)} onConfirm={doReset}/>}
+    <AnimatePresence>{toast&&<motion.div className="ssa-toast" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:10}}><CheckCircle2 size={17}/>{toast}</motion.div>}</AnimatePresence>
+  </div>
+}
+
+function PublicCatalog({courses,categories,search,setSearch,category,setCategory,onOpen}:{courses:Row[];categories:Row[];search:string;setSearch:(s:string)=>void;category:string;setCategory:(s:string)=>void;onOpen:(id:string)=>void}) {
+  const featured=courses.find(course=>course.featured)??courses[0]
+  const filtered=courses.filter(course=>(category==='All pathways'||categories.find(item=>item.id===course.category_id)?.name===category)&&`${course.title} ${course.description}`.toLowerCase().includes(search.toLowerCase()))
+  return <div className="ssa-catalog">
+    <section className="ssa-hero"><div className="ssa-hero-orbit"/><div className="ssa-hero-copy"><span className="ssa-kicker"><i/> SUBHANU SKILL ACADEMY · BENGALURU</span><h1>Industry-ready skills.<br/><em>Built by doing.</em></h1><p>Hands-on IT training and internships in Bengaluru. Build practical technology skills through guided projects, expert instruction, and career-focused mentorship.</p><div className="ssa-hero-actions"><a href="#pathways" className="ssa-button ssa-button-orange">Explore career tracks <ArrowRight size={16}/></a><span><span className="ssa-hero-avatars">HANDS-ON</span> IT training &amp; internships</span></div></div><div className="ssa-hero-art"><div className="ssa-art-ring ring-one"/><div className="ssa-art-ring ring-two"/><div className="ssa-art-sun">✳</div><div className="ssa-art-circle"><Sparkles size={35}/></div><div className="ssa-art-label">LEARN · BUILD<br/>· LAUNCH</div></div><div className="ssa-hero-foot"><span>TECHNOLOGY TRAINING · BENGALURU</span><span>EXPLORE CERTIFICATION TRACKS <ArrowRight size={13}/></span></div></section>
+    <section className="ssa-impact-strip"><div><b>01</b><span>Hands-on technical<br/>projects</span></div><div><b>02</b><span>Industry-aligned<br/>career tracks</span></div><div><b>03</b><span>Practical IT training<br/>&amp; internships</span></div><div className="ssa-impact-note">Build skills that move<br/>your <em>career forward.</em></div></section>
+    <section className="ssa-catalog-section" id="pathways"><div className="ssa-section-heading"><div><span className="ssa-kicker">INDUSTRY CERTIFICATION CATALOG</span><h2>Specialized Career Tracks.</h2><p>Explore hands-on technology certifications and internships in Bengaluru. Learn through guided projects, industry-aligned curriculum, and practical skills for your next career step.</p></div><span className="ssa-total">{courses.length.toString().padStart(2,'0')} TRACKS</span></div><div className="ssa-catalog-tools"><label className="ssa-search"><Search size={16}/><input placeholder="Search certification tracks, skills, or technologies..." value={search} onChange={event=>setSearch(event.target.value)}/></label><div className="ssa-categories"><button className={category==='All pathways'?'active':''} onClick={()=>setCategory('All pathways')}>All tracks</button>{categories.map(item=><button className={category===item.name?'active':''} key={item.id} onClick={()=>setCategory(item.name)}>{item.name}</button>)}</div></div><div className="ssa-course-grid">{filtered.map(course=><CatalogCard key={course.id} course={course} categories={categories} onOpen={()=>onOpen(course.id)}/>)}</div>{filtered.length===0&&<div className="ssa-empty">No tracks match that search. Try another skill or technology.</div>}</section>
+    <section className="ssa-quote"><span className="ssa-quote-mark">“</span><blockquote>Build your career through hands-on technology training, portfolio projects, and industry-focused mentorship.</blockquote><span className="ssa-quote-by">THE SUBHANU SKILL ACADEMY APPROACH <i>✳</i></span></section>
+    <footer className="ssa-footer"><b>SUBHANU SKILL ACADEMY <i>(SSA)</i></b><span>IT Training &amp; Internships · Bengaluru</span><span>© 2026 Subhanu Skill Academy</span></footer>
+    {featured&&<div className="ssa-featured-chip" onClick={()=>onOpen(featured.id)}><Sparkles size={15}/> FEATURED <ArrowRight size={13}/></div>}
+  </div>
+}
+function CatalogCard({course,categories,onOpen}:{course:Row;categories:Row[];onOpen:()=>void}) {
+  const {data}=useStore()
+  const category=categories.find(item=>item.id===course.category_id)?.name??'Learning'
+  const moduleCount=data.modules.filter(module=>module.course_id===course.id).length
+  const projectCounts:Record<string,number>={ 'c-python':3,'c-agentic':2,'c-devsecops':3,'c-analytics':2,'c-fullstack':3,'c-internship':1 }
+  const projects=projectCounts[course.id]??1
+  const skills:Record<string,string[]>={
+    'c-python':['Python','Problem Solving','Automation'],
+    'c-agentic':['Generative AI','AI Agents','Multi-Agent Systems'],
+    'c-devsecops':['Cloud','DevSecOps','Security'],
+    'c-analytics':['SQL','Data Visualization','Analytics'],
+    'c-fullstack':['HTML & CSS','JavaScript','Full-Stack'],
+    'c-internship':['AI Tools','Portfolio','Mentorship'],
+  }
+  return <motion.article className={`ssa-course-card ssa-cover-${course.cover}`} whileHover={{y:-4}}>
+    <button className="ssa-card-click" onClick={onOpen} aria-label={`View full course: ${course.title}`}>
+      <div className="ssa-card-art"><span>{category}</span><div className="ssa-card-glyph">{course.cover==='orange'?<BriefcaseBusiness size={30}/>:course.cover==='purple'?<Sparkles size={30}/>:course.cover==='green'?<Users size={30}/>:<BookOpen size={30}/>}</div><i className="ssa-card-orbit"/><div className="ssa-card-art-caption">SUBHANU SKILL ACADEMY <b>·</b> CAREER TRACK</div></div>
+      <div className="ssa-card-body">
+        <div className="ssa-card-badges"><span>{category}</span><span><Clock3 size={12}/>{course.duration}</span></div>
+        <h3>{course.title}</h3><p>{course.description}</p>
+        <div className="ssa-card-chips"><span>{moduleCount} {moduleCount===1?'Module':'Modules'}</span><span>{projects} {projects===1?'Project':'Projects'}</span><span>{course.level}</span></div>
+        <div className="ssa-skill-tags">{(skills[course.id]??[]).map(skill=><span key={skill}>{skill}</span>)}</div>
+        <div className="ssa-card-bottom"><span>{course.learner_count} learners</span><b>View full course <ArrowRight size={14}/></b></div>
+      </div>
+    </button>
+  </motion.article>
+}
+
+function CourseDetail({course,onBack,onEnroll,notify,onOpenViewer,selectedSection,setSelectedSection,completeQuiz}:{course:Row;onBack:()=>void;onEnroll:()=>void;notify:(s:string)=>void;onOpenViewer:(sectionId:string)=>void;selectedSection:string;setSelectedSection:(s:string)=>void;completeQuiz:(section:Row,answers:Record<string,number>)=>void}) {
+  const {data,role,mutate}=useStore()
+  const [detailTab,setDetailTab]=useState<'Syllabus'|'Capstone projects'|'Skills & careers'|'Enrol'>('Syllabus')
+  const outline=courseOutline(data,course.id)
+  const section=outline.find(item=>item.section.id===selectedSection)?.section??outline[0]?.section
+  const enrolled=data.student_enrollments.find(item=>item.course_id===course.id&&item.student_id===data.users.find(user=>user.role_id==='STUDENT')?.id)
+  const [answers,setAnswers]=useState<Record<string,number>>({})
+  const category=data.categories.find(item=>item.id===course.category_id)?.name
+  const progress=enrolled?.progress??0
+  const modules=data.modules.filter(item=>item.course_id===course.id)
+  const projectCatalog:Record<string,{title:string;summary:string;deliverable:string}[]>={
+    'c-python':[
+      {title:'Python automation toolkit',summary:'Automate a repetitive workflow with clean, reusable Python code.',deliverable:'Working scripts and a short technical walkthrough'},
+      {title:'Command-line task manager',summary:'Build a practical command-line application using functions and structured data.',deliverable:'Runnable application with a concise README'},
+      {title:'Data processing mini-project',summary:'Read, validate, and transform a real-world style dataset.',deliverable:'Source code, sample data, and output summary'},
+    ],
+    'c-agentic':[
+      {title:'Multi-agent research assistant',summary:'Design collaborating agents that gather, organize, and review information.',deliverable:'Agent workflow diagram and working prototype'},
+      {title:'Tool-using agent workflow',summary:'Create a reliable agent flow with clear tool boundaries and evaluation steps.',deliverable:'Runnable workflow and evaluation notes'},
+    ],
+    'c-devsecops':[
+      {title:'Secure delivery pipeline',summary:'Design a CI/CD workflow with practical security checks at each stage.',deliverable:'Pipeline configuration and security checklist'},
+      {title:'Cloud deployment blueprint',summary:'Plan a resilient cloud deployment with observability and access controls.',deliverable:'Architecture diagram and deployment runbook'},
+      {title:'Infrastructure as code',summary:'Provision a repeatable environment using declarative infrastructure patterns.',deliverable:'Infrastructure templates and setup guide'},
+    ],
+    'c-analytics':[
+      {title:'Business insight dashboard',summary:'Transform a dataset into a focused dashboard that answers business questions.',deliverable:'Interactive dashboard and insight summary'},
+      {title:'Data storytelling report',summary:'Use analysis and visual storytelling to make a recommendation from evidence.',deliverable:'Analysis notebook and presentation-ready report'},
+    ],
+    'c-fullstack':[
+      {title:'Responsive portfolio website',summary:'Build and publish an accessible portfolio that presents your work clearly.',deliverable:'Live-ready website and project documentation'},
+      {title:'Full-stack application',summary:'Connect a polished interface to an application service and data workflow.',deliverable:'Application prototype and technical README'},
+      {title:'Product launch sprint',summary:'Plan, build, and test a small web product from initial brief to demo.',deliverable:'Demo, test notes, and sprint reflection'},
+    ],
+    'c-internship':[
+      {title:'Mentored industry capstone',summary:'Apply your technical skills to a scoped, mentor-guided industry challenge.',deliverable:'Portfolio project, demo, and final presentation'},
+    ],
+  }
+  const skillCatalog:Record<string,string[]>={
+    'c-python':['Python','Problem solving','Automation','Software fundamentals'],
+    'c-agentic':['Generative AI','Agent design','Tool orchestration','Evaluation'],
+    'c-devsecops':['Cloud platforms','CI/CD','DevSecOps','Security fundamentals'],
+    'c-analytics':['SQL','Data analysis','Visualization','Data storytelling'],
+    'c-fullstack':['HTML & CSS','JavaScript','Frontend','Backend fundamentals'],
+    'c-internship':['AI-native tools','Project delivery','Communication','Portfolio'],
+  }
+  const careerCatalog:Record<string,string[]>={
+    'c-python':['Python Developer','Automation Associate','Junior Software Engineer'],
+    'c-agentic':['AI Application Developer','Agentic Systems Associate','AI Product Prototyper'],
+    'c-devsecops':['Cloud Support Associate','DevSecOps Engineer','Security Operations Associate'],
+    'c-analytics':['Data Analyst','Reporting Analyst','Business Intelligence Associate'],
+    'c-fullstack':['Web Developer','Frontend Developer','Full-Stack Associate'],
+    'c-internship':['Technology Intern','AI Project Associate','Junior Product Specialist'],
+  }
+  const capstones=projectCatalog[course.id]??[]
+  const skills=skillCatalog[course.id]??[]
+  const careers=careerCatalog[course.id]??[]
+  const canAccess=role!=='STUDENT'||(course.status==='published'&&enrolled?.enrollment_status==='active')
+  const select=(id:string)=>{setSelectedSection(id);setAnswers({})}
+  const handleEnroll=(event:FormEvent<HTMLFormElement>)=>{
+    event.preventDefault()
+    if(course.status!=='published')return notify('This course is unpublished. Enrollment access is paused.')
+    if(role!=='STUDENT')return notify('Switch to the Student role to enroll in this course')
+    if(enrolled?.enrollment_status==='active'){setDetailTab('Syllabus');return}
+    onEnroll()
+  }
+  const markSectionComplete=()=>{
+    if(role!=='STUDENT')return notify('Switch to the Student role to record learning progress')
+    if(!enrolled||enrolled.enrollment_status!=='active')return notify('Enroll in this pathway before saving section progress')
+    if(enrolled.completed_sections.includes(section?.id))return notify('This section is already complete')
+    if(!section)return
+    const completed=[...enrolled.completed_sections,section.id]
+    const total=Math.max(1,data.sections.filter(item=>data.chapters.some(chapter=>chapter.id===item.chapter_id&&data.modules.some(module=>module.id===chapter.module_id&&module.course_id===course.id))).length)
+    mutate('student_enrollments',data.student_enrollments.map(item=>item.id===enrolled.id?{...item,completed_sections:completed,progress:Math.round(completed.length/total*100)}:item),'section_completed',section.id,`${personName(data.users.find(user=>user.id===enrolled.student_id))} · ${section.title}`)
+    notify('Section complete — your progress has been saved')
+  }
+  return <div className="ssa-detail-page">
+    <div className="ssa-breadcrumb"><button onClick={onBack}><ArrowLeft size={15}/> Course catalog</button><ChevronRight size={13}/><span>{course.title}</span></div>
+    <section className={`ssa-detail-hero ssa-cover-${course.cover}`}>
+      <div className="ssa-detail-hero-copy">
+        <div className="ssa-course-badges"><span>{category}</span><span>{course.level}</span><span>{course.format??'Instructor led'}</span><span className="ssa-live-course">{course.status==='published'?'PUBLISHED PATHWAY':'UNPUBLISHED PATHWAY'}</span></div>
+        <h1>{course.title}</h1><p>{course.description}</p>
+        {role==='STUDENT'&&<button className="ssa-button ssa-button-orange" onClick={()=>setDetailTab(enrolled?.enrollment_status==='active'&&course.status==='published'?'Syllabus':'Enrol')}>{enrolled?.enrollment_status==='active'&&course.status==='published'?'Continue learning':enrolled?.enrollment_status==='inactive'?'Reactivate enrollment':'Enrol in course'}<ArrowRight size={16}/></button>}
+      </div>
+      <MediaPanel section={canAccess?section:undefined}/>
+    </section>
+    <div className="ssa-course-metrics">
+      <div><span>Level</span><b>{course.level}</b></div>
+      <div><span>Modules</span><b>{modules.length}</b></div>
+      <div><span>Projects</span><b>{capstones.length}</b></div>
+    </div>
+    <div className="ssa-course-tabs">{(['Syllabus','Capstone projects','Skills & careers','Enrol'] as const).map(item=><button key={item} className={detailTab===item?'active':''} onClick={()=>setDetailTab(item)}>{item}</button>)}</div>
+    {detailTab==='Syllabus'&&<section className="ssa-syllabus">
+      <div className="ssa-syllabus-heading"><div><span className="ssa-kicker">COURSE SYLLABUS</span><h2>Learn by building, one module at a time.</h2><p>Open each module and chapter to explore the section sequence. Select a section to preview its learning content.</p></div><span>{outline.length} SECTIONS</span></div>
+      {modules.map((module,moduleIndex)=>{
+        const chapters=data.chapters.filter(item=>item.module_id===module.id)
+        const moduleSections=chapters.reduce((count,chapter)=>count+data.sections.filter(item=>item.chapter_id===chapter.id).length,0)
+        return <details className="ssa-syllabus-module" key={module.id} open={moduleIndex===0}>
+          <summary><span className="ssa-syllabus-number">MODULE {String(moduleIndex+1).padStart(2,'0')}</span><b>{module.title}</b><small>{chapters.length} chapters · {moduleSections} sections</small></summary>
+          <div className="ssa-syllabus-module-content">{chapters.map((chapter,chapterIndex)=><details className="ssa-syllabus-chapter" key={chapter.id} open={moduleIndex===0&&chapterIndex===0}>
+            <summary><span>CHAPTER {moduleIndex+1}.{chapterIndex+1}</span><b>{chapter.title}</b><small>{data.sections.filter(item=>item.chapter_id===chapter.id).length} sections</small></summary>
+            <div className="ssa-syllabus-section-list">{data.sections.filter(item=>item.chapter_id===chapter.id).map((item,sectionIndex)=><details className="ssa-syllabus-section" key={item.id} open={selectedSection===item.id}>
+              <summary onClick={()=>select(item.id)}><span className="ssa-syllabus-section-index">{String(sectionIndex+1).padStart(2,'0')}</span><b>{item.title}</b><span className={`ssa-type-pill type-${item.content_type}`}>{item.content_type}</span><small>{item.duration}</small></summary>
+              <div className="ssa-syllabus-section-content"><p>{item.content}</p><button className="ssa-button ssa-button-quiet" disabled={!canAccess} onClick={()=>onOpenViewer(item.id)}><Play size={13}/> Open lesson</button></div>
+            </details>)}</div>
+          </details>)}</div>
+        </details>
+      })}
+      {section&&<section className="ssa-viewer-panel"><div className="ssa-viewer-heading"><div><span className="ssa-kicker">SECTION PREVIEW</span><h2>{section.title}</h2><p>{outline.find(item=>item.section.id===section.id)?.module.title} <i/> {outline.find(item=>item.section.id===section.id)?.chapter.title}</p></div><div className="ssa-viewer-actions"><span className={`ssa-type-pill type-${section.content_type}`}>{section.content_type}</span><button className="ssa-button ssa-button-quiet" disabled={!canAccess} onClick={()=>onOpenViewer(section.id)}>Full screen <ExternalLink size={13}/></button></div></div>{canAccess?<><SectionRenderer section={section} questions={data.mcq_questions.filter(question=>question.section_id===section.id)} answers={answers} setAnswer={(questionId,value)=>setAnswers(previous=>({...previous,[questionId]:value}))} onAnswer={()=>completeQuiz(section,answers)}/><div className="ssa-section-completion"><span>{enrolled?.completed_sections.includes(section.id)?<><CheckCircle2 size={15}/> Section completed</>:<><Clock3 size={15}/> Ready when you are</>}</span><button className="ssa-button ssa-button-quiet" disabled={role!=='STUDENT'||!enrolled||enrolled.enrollment_status!=='active'||course.status!=='published'||enrolled.completed_sections.includes(section.id)} onClick={markSectionComplete}>{enrolled?.completed_sections.includes(section.id)?'Completed':'Mark section complete'} <Check size={14}/></button></div></>:<div className="ssa-locked-content"><LockKeyhole size={21}/><b>{course.status!=='published'?'This course is unpublished':'Active enrollment required'}</b><span>{course.status!=='published'?'Your enrollment history is retained, but lesson access is paused until the course is published again.':'Course content is available only to students with an active enrollment.'}</span>{course.status==='published'&&<button className="ssa-button ssa-button-orange" onClick={()=>setDetailTab('Enrol')}>Enrol in this course</button>}</div>}</section>}
+    </section>}
+    {detailTab==='Capstone projects'&&<section className="ssa-detail-content-panel"><div className="ssa-content-heading"><span className="ssa-kicker">PORTFOLIO-READY WORK</span><h2>Capstone projects</h2><p>Apply course concepts to practical deliverables you can discuss and showcase.</p></div><div className="ssa-capstone-grid">{capstones.map((project,index)=><article className="ssa-capstone-card" key={project.title}><span className="ssa-capstone-index">PROJECT {String(index+1).padStart(2,'0')}</span><div className="ssa-capstone-icon"><FileImage size={20}/></div><h3>{project.title}</h3><p>{project.summary}</p><div><b>Deliverable</b><span>{project.deliverable}</span></div></article>)}</div></section>}
+    {detailTab==='Skills & careers'&&<section className="ssa-detail-content-panel"><div className="ssa-content-heading"><span className="ssa-kicker">CAREER OUTCOMES</span><h2>Skills you can put to work.</h2><p>Build practical capability and explore entry-level roles aligned to this pathway.</p></div><div className="ssa-skills-careers-grid"><article className="ssa-outcome-card"><h3>Skills covered</h3><div className="ssa-outcome-tags">{skills.map(skill=><span key={skill}>{skill}</span>)}</div></article><article className="ssa-outcome-card"><h3>Career pathways</h3><ul>{careers.map(career=><li key={career}><CheckCircle2 size={15}/>{career}</li>)}</ul><p>Career outcomes vary with prior experience, practice, and portfolio depth.</p></article></div></section>}
+    {detailTab==='Enrol'&&<section className="ssa-enrol-panel"><div><span className="ssa-kicker">ENROLLMENT STATUS</span><h2>{enrolled?.enrollment_status==='active'&&course.status==='published'?'Your place is ready':enrolled?.enrollment_status==='active'?'Enrollment retained · access paused':enrolled?.enrollment_status==='inactive'?'Reactivate your learning':'Join this SSA pathway'}</h2><p>{enrolled?.enrollment_status==='active'&&course.status==='published'?`You’re enrolled and ${progress}% through the course. Continue from your syllabus.`:course.status!=='published'?'This course is unpublished. Existing enrollment, progress, grades, and submissions are preserved; access resumes if it is published again.':enrolled?.enrollment_status==='inactive'?`Your previous ${progress}% progress and course history are preserved.`:'Enroll to access the syllabus, guided lessons, capstone projects, and career skills.'}</p><span className={`ssa-enrol-badge ${course.status==='published'?'':'inactive'}`}><CheckCircle2 size={15}/>{course.status==='published'?'Published · Enrollment available':'Unpublished · Enrollment unavailable'}</span></div><form className="ssa-enrol-form" onSubmit={handleEnroll}><label>Selected pathway<input value={course.title} readOnly/></label><label>Learning format<input value={`${course.format??'Instructor led'} · ${course.duration}`} readOnly/></label><button className="ssa-button ssa-button-orange" disabled={course.status!=='published'||role!=='STUDENT'}>{enrolled?.enrollment_status==='active'&&course.status==='published'?'Continue to syllabus':enrolled?.enrollment_status==='inactive'?'Reactivate enrollment':'Enroll now'} <ArrowRight size={15}/></button>{role!=='STUDENT'&&<small>Switch to the Student role to enroll in this pathway.</small>}</form></section>}
+  </div>
+}
+function SectionRenderer({section,questions,answers,setAnswer,onAnswer}:{section:Row;questions:Row[];answers:Record<string,number>;setAnswer:(questionId:string,n:number)=>void;onAnswer:()=>void}) {
+  if(section.content_type==='youtube')return <div className="ssa-render-media ssa-media-youtube"><div className="ssa-youtube-preview"><div><Play size={24}/></div><span>SSA LESSON VIDEO</span></div><div><b>Video lesson</b><p>{section.content}</p><small>Local YouTube preview · {section.asset_url||'video reference not set'} · {section.duration}</small></div></div>
+  if(section.content_type==='url')return <div className="ssa-render-media"><div className="ssa-media-symbol"><ExternalLink size={23}/></div><div><b>Course resource</b><p>{section.content}</p><small>Resource reference · {section.asset_url||'No resource URL attached'}</small></div></div>
+  if(section.content_type==='quiz')return <div className="ssa-quiz-view"><p>{section.content}</p>{questions.length===0?<div className="ssa-quiz-empty"><CircleHelp size={20}/><b>No questions yet</b><span>A trainer can add questions linked to this section.</span></div>:<>{questions.map((question,index)=><div className="ssa-question" key={question.id}><b>{index+1}. {question.question}</b>{question.options.map((option:string,optionIndex:number)=><label key={option}><input type="radio" name={question.id} checked={answers[question.id]===optionIndex} onChange={()=>setAnswer(question.id,optionIndex)}/>{option}</label>)}</div>)}<button className="ssa-button ssa-button-orange" onClick={onAnswer} disabled={Object.keys(answers).length<questions.length}>Check my answer <Check size={15}/></button></>}
+  </div>
+  return <article className="ssa-render-text"><span className="ssa-kicker">A MOMENT TO LEARN</span><p>{section.content}</p></article>
+}
+function MediaPanel({section}:{section?:Row}) {
+  return <section className="ssa-media-panel"><div className="ssa-media-panel-art"><div className="ssa-media-play"><Play size={23}/></div><span>SSA COURSE PREVIEW</span></div><div className="ssa-media-panel-copy"><span className="ssa-kicker">START HERE</span><h2>{section?.title??'A guided, practical learning experience'}</h2><p>{section?.content??'Explore the pathway through expert-led lessons, hands-on practice, and portfolio-ready projects.'}</p><small><Clock3 size={13}/> {section?.duration??'Learn at your own pace'}</small></div></section>
+}
+function FullscreenViewer({data,sectionId,onClose,onSelect,onQuiz}:{data:ReturnType<typeof useStore>['data'];sectionId:string;onClose:()=>void;onSelect:(id:string)=>void;onQuiz:(section:Row,answers:Record<string,number>)=>void}) {
+  const {role,mutate}=useStore()
+  const [drawerOpen,setDrawerOpen]=useState(false)
+  const [answers,setAnswers]=useState<Record<string,number>>({})
+  const section=data.sections.find(item=>item.id===sectionId)
+  const chapter=section&&data.chapters.find(item=>item.id===section.chapter_id)
+  const module=chapter&&data.modules.find(item=>item.id===chapter.module_id)
+  const course=module&&data.courses.find(item=>item.id===module.course_id)
+  const outline=course?courseOutline(data,course.id):[]
+  const currentIndex=outline.findIndex(item=>item.section.id===sectionId)
+  const learner=data.users.find(user=>user.role_id==='STUDENT')
+  const enrollment=data.student_enrollments.find(item=>item.student_id===learner?.id&&item.course_id===course?.id&&item.enrollment_status==='active')
+  const canAccess=role!=='STUDENT'||(course?.status==='published'&&Boolean(enrollment))
+  const changeSection=(id:string)=>{setAnswers({});setDrawerOpen(false);onSelect(id)}
+  const questions=section?data.mcq_questions.filter(item=>item.section_id===section.id):[]
+  const markComplete=()=>{
+    if(!section||!enrollment)return
+    if(enrollment.completed_sections.includes(section.id))return
+    const completed=[...enrollment.completed_sections,section.id]
+    const total=Math.max(1,outline.length)
+    mutate('student_enrollments',data.student_enrollments.map(item=>item.id===enrollment.id?{...item,completed_sections:completed,progress:Math.round(completed.length/total*100)}:item),'section_completed',section.id,`${personName(learner)} · ${section.title}`)
+  }
+  if(!section||!course)return null
+  return <div className="ssa-fullscreen" role="dialog" aria-modal="true" aria-label="Full-screen section viewer">
+    <header className="ssa-fullscreen-header"><button className="ssa-fullscreen-menu" onClick={()=>setDrawerOpen(true)} aria-label="Open course outline"><Menu size={21}/></button><button className="ssa-fullscreen-brand" aria-label="Subhanu Skill Academy" onClick={onClose}><span className="ssa-mark">S</span><b>SUBHANU SKILL ACADEMY <i>· SSA</i></b></button><div className="ssa-fullscreen-location"><span>{course.title}</span><ChevronRight size={13}/><b>{section.title}</b></div><button className="ssa-fullscreen-close" onClick={onClose}><X size={18}/><span>Close viewer</span></button></header>
+    <div className="ssa-fullscreen-progress"><span style={{width:`${enrollment?.progress??0}%`}}/></div>
+    <main className="ssa-fullscreen-main"><div className="ssa-fullscreen-content"><div className="ssa-fullscreen-eyebrow"><span>MODULE {String(data.modules.filter(row=>row.course_id===course.id).findIndex(row=>row.id===module.id)+1).padStart(2,'0')}</span><i/> {module.title}<i/> {chapter.title}</div><div className="ssa-fullscreen-title"><span className={`ssa-type-pill type-${section.content_type}`}>{section.content_type}</span><span>{currentIndex+1} OF {outline.length} SECTIONS</span></div><h1>{section.title}</h1>{canAccess?<><SectionRenderer section={section} questions={questions} answers={answers} setAnswer={(questionId,value)=>setAnswers(previous=>({...previous,[questionId]:value}))} onAnswer={()=>onQuiz(section,answers)}/>{role==='STUDENT'&&<div className="ssa-fullscreen-actions"><button className="ssa-button ssa-button-quiet" onClick={markComplete} disabled={enrollment?.completed_sections.includes(section.id)}>{enrollment?.completed_sections.includes(section.id)?'Section complete':'Mark section complete'} <Check size={14}/></button></div>}</>:<div className="ssa-locked-content"><LockKeyhole size={23}/><b>Active enrollment required</b><span>Only active students in this pathway can view lesson content.</span></div>}<div className="ssa-fullscreen-pagination"><button disabled={currentIndex<=0} onClick={()=>changeSection(outline[currentIndex-1]?.section.id)}><ArrowLeft size={14}/> Previous section</button><button disabled={currentIndex<0||currentIndex>=outline.length-1} onClick={()=>changeSection(outline[currentIndex+1]?.section.id)}>Next section <ArrowRight size={14}/></button></div></div></main>
+    <AnimatePresence>{drawerOpen&&<motion.div className="ssa-fs-drawer-shade" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={event=>{if(event.target===event.currentTarget)setDrawerOpen(false)}}><motion.aside className="ssa-fs-drawer" initial={{x:-360}} animate={{x:0}} exit={{x:-360}}><div className="ssa-fs-drawer-head"><span><small>SSA COURSE OUTLINE</small><b>{course.title}</b></span><button onClick={()=>setDrawerOpen(false)} aria-label="Close outline"><X size={18}/></button></div><div className="ssa-fs-outline">{data.modules.filter(item=>item.course_id===course.id).map((item,moduleIndex)=><section key={item.id}><div className="ssa-fs-module"><span>{String(moduleIndex+1).padStart(2,'0')}</span><b>{item.title}</b></div>{data.chapters.filter(row=>row.module_id===item.id).map((chapterItem,chapterIndex)=><div className="ssa-fs-chapter" key={chapterItem.id}><b>{moduleIndex+1}.{chapterIndex+1} {chapterItem.title}</b>{data.sections.filter(row=>row.chapter_id===chapterItem.id).map((sectionItem,sectionIndex)=><button className={sectionItem.id===sectionId?'active':''} key={sectionItem.id} onClick={()=>changeSection(sectionItem.id)}><span>{sectionItem.content_type==='quiz'?<ListChecks size={13}/>:sectionItem.content_type==='youtube'?<Video size={13}/>:sectionItem.content_type==='url'?<ExternalLink size={13}/>:<FileText size={13}/>}</span>{sectionItem.title}{sectionItem.id===sectionId&&<span className="ssa-current-dot"/>}</button>)}</div>)}</section>)}</div></motion.aside></motion.div>}</AnimatePresence>
+  </div>
+}
+
+function MyLearning({onOpen,onStudio}:{onOpen:(id:string)=>void;onStudio:()=>void}) {
+  const {data,role}=useStore()
+  const learner=data.users.find(user=>user.role_id==='STUDENT')
+  const enrollments=data.student_enrollments.filter(item=>item.student_id===learner?.id&&item.enrollment_status==='active'&&data.courses.some(course=>course.id===item.course_id&&course.status==='published'))
+  return <div className="ssa-my-learning"><div className="ssa-studio-heading"><span className="ssa-kicker">YOUR SSA JOURNEY</span><h1>Welcome back, {learner?.first_name??'learner'}.</h1><p>Keep learning, one small step at a time.</p></div>{role!=='STUDENT'&&<div className="ssa-role-note"><ShieldCheck size={17}/> You’re previewing the student learning view. Switch roles in the top bar to see a learner account.</div>}<div className="ssa-learning-grid">{enrollments.map(enrollment=>{const course=data.courses.find(item=>item.id===enrollment.course_id);if(!course)return null;return <article className="ssa-learning-card" key={enrollment.id}><div className={`ssa-learning-cover ssa-cover-${course.cover}`}><BookOpen size={26}/><span>{enrollment.progress}% COMPLETE</span></div><div className="ssa-learning-card-body"><small>{data.categories.find(item=>item.id===course.category_id)?.name}</small><h2>{course.title}</h2><p>{course.duration} · {data.sections.filter(section=>data.chapters.some(chapter=>chapter.id===section.chapter_id&&data.modules.some(module=>module.id===chapter.module_id&&module.course_id===course.id))).length} sections</p><div className="ssa-progress"><span style={{width:`${enrollment.progress}%`}}/></div><button className="ssa-button ssa-button-orange" onClick={()=>onOpen(course.id)}>Continue learning <ArrowRight size={15}/></button></div></article>})}{enrollments.length===0&&<div className="ssa-empty">No active enrollments yet. Explore the catalog and choose your next pathway.</div>}</div><button className="ssa-link-button" onClick={onStudio}>Open learning studio <ArrowRight size={15}/></button></div>
+}
+
+const studioNav:{label:StudioTab;icon:LucideIcon;permission?:string}[]=[
+  {label:'Overview',icon:LayoutDashboard},{label:'Courses',icon:BookOpen},{label:'Curriculum',icon:Layers3,permission:'curriculum.write'},
+  {label:'People',icon:Users,permission:'users.write'},{label:'Enrollments',icon:GraduationCap,permission:'enrollments.write'},
+  {label:'Imports',icon:Upload,permission:'imports.write'},{label:'Assignments',icon:ClipboardList,permission:'assignments.write'},
+  {label:'Clients',icon:BriefcaseBusiness,permission:'clients.write'},{label:'Audit log',icon:ShieldCheck},
+]
+function Studio({tab,onTab,search,setSearch,notify,openDialog,openLifecycle,onPreview}:{tab:StudioTab;onTab:(t:StudioTab)=>void;search:string;setSearch:(s:string)=>void;notify:(s:string)=>void;openDialog:(kind:NonNullable<Dialog>['kind'],id?:string)=>void;openLifecycle:(kind:'publish'|'unpublish',id:string)=>void;onPreview:(courseId:string,sectionId:string)=>void}) {
+  const {data,role,mutate}=useStore()
+  const [selectedCourse,setSelectedCourse]=useState(data.courses[0]?.id??'')
+  const [expanded,setExpanded]=useState<string[]>(['m1','ch1'])
+  const [peopleFilter,setPeopleFilter]=useState('all')
+  const [enrollmentFilter,setEnrollmentFilter]=useState('all')
+  const [gradingId,setGradingId]=useState<string|null>(null)
+  const [score,setScore]=useState('')
+  const [feedback,setFeedback]=useState('')
+  const [submissionText,setSubmissionText]=useState('')
+  const [submissionFile,setSubmissionFile]=useState('')
+  const [contentType,setContentType]=useState('text')
+  const availableNav=studioNav.filter(item=>!item.permission||roleCan(role,item.permission))
+  const currentCourse=data.courses.find(item=>item.id===selectedCourse)??data.courses[0]
+  const filteredCourses=data.courses.filter(item=>`${item.title} ${item.status}`.toLowerCase().includes(search.toLowerCase()))
+  const toggleExpand=(id:string)=>setExpanded(current=>current.includes(id)?current.filter(value=>value!==id):[...current,id])
+  const addCurriculum=(kind:'module'|'chapter'|'section',parentId:string)=>{
+    if(!roleCan(role,'curriculum.write'))return notify('Your role cannot edit curriculum')
+    const title=window.prompt(`Name the new ${kind}`)
+    if(!title?.trim())return
+    if(kind==='module')mutate('modules',[...data.modules,{id:uid('module'),course_id:parentId,title:title.trim(),position:data.modules.filter(row=>row.course_id===parentId).length+1}],'module_created',parentId,title.trim())
+    if(kind==='chapter')mutate('chapters',[...data.chapters,{id:uid('chapter'),module_id:parentId,title:title.trim(),position:data.chapters.filter(row=>row.module_id===parentId).length+1}],'chapter_created',parentId,title.trim())
+    if(kind==='section')mutate('sections',[...data.sections,{id:uid('section'),chapter_id:parentId,title:title.trim(),content_type:contentType,content:`New ${contentType} learning content.`,asset_url:'',duration:'5 min',position:data.sections.filter(row=>row.chapter_id===parentId).length+1}],'section_created',parentId,`${title.trim()} · ${contentType}`)
+    notify(`${kind[0].toUpperCase()+kind.slice(1)} added`)
+  }
+  const renameNode=(table:'modules'|'chapters'|'sections',id:string,title:string)=>{
+    if(!roleCan(role,'curriculum.write'))return notify('Your role cannot edit curriculum')
+    const next=window.prompt(`Rename ${title}`,title)
+    if(!next?.trim())return
+    mutate(table,data[table].map(row=>row.id===id?{...row,title:next.trim()}:row),`${table.slice(0,-1)}_updated`,id,next.trim())
+  }
+  const deleteNode=(table:'modules'|'chapters'|'sections',id:string,title:string)=>{
+    if(!roleCan(role,'curriculum.write'))return notify('Your role cannot edit curriculum')
+    if(!window.confirm(`Delete “${title}” and its nested curriculum?`))return
+    if(table==='sections')mutate('sections',data.sections.filter(row=>row.id!==id),'section_deleted',id,title)
+    if(table==='chapters'){
+      const children=data.sections.filter(row=>row.chapter_id===id)
+      mutate('chapters',data.chapters.filter(row=>row.id!==id),'chapter_deleted',id,title)
+      if(children.length)mutate('sections',data.sections.filter(row=>row.chapter_id!==id),'chapter_sections_deleted',id,`${children.length} sections`)
+    }
+    if(table==='modules'){
+      const chapterIds=data.chapters.filter(row=>row.module_id===id).map(row=>row.id)
+      const sectionIds=data.sections.filter(row=>chapterIds.includes(row.chapter_id)).map(row=>row.id)
+      mutate('modules',data.modules.filter(row=>row.id!==id),'module_deleted',id,title)
+      mutate('chapters',data.chapters.filter(row=>row.module_id!==id),'module_chapters_deleted',id,`${chapterIds.length} chapters`)
+      mutate('sections',data.sections.filter(row=>!sectionIds.includes(row.id)),'module_sections_deleted',id,`${sectionIds.length} sections`)
+    }
+  }
+  const submitAssignment=(assignment:Row)=>{
+    if(role!=='STUDENT')return notify('Switch to Student to submit learner work')
+    if(!currentCourse)return
+    const learner=data.users.find(user=>user.role_id==='STUDENT')
+    if(data.courses.find(course=>course.id===assignment.course_id)?.status!=='published')return notify('This course is unpublished. Assignment access is paused.')
+    if(!data.student_enrollments.some(enrollment=>enrollment.student_id===learner?.id&&enrollment.course_id===assignment.course_id&&enrollment.enrollment_status==='active'))return notify('An active enrollment is required before submitting this course assignment')
+    if(!learner||(!submissionText.trim()&&!submissionFile))return notify('Add written work or attach a file before submitting')
+    const previous=data.assignment_submissions.find(row=>row.assignment_id===assignment.id&&row.student_id===learner.id)
+    const row={id:previous?.id??uid('submission'),assignment_id:assignment.id,student_id:learner.id,submission_text:submissionText.trim(),file_name:submissionFile,submitted_at:new Date().toISOString(),status:'submitted',grade:null,feedback:''}
+    mutate('assignment_submissions',previous?data.assignment_submissions.map(item=>item.id===previous.id?row:item):[...data.assignment_submissions,row],previous?'assignment_resubmitted':'assignment_submitted',row.id,assignment.title)
+    setSubmissionText('');setSubmissionFile('');notify('Your assignment was submitted')
+  }
+  const gradeSubmission=(submission:Row)=>{
+    if(!roleCan(role,'grading.write'))return notify('Your role cannot grade submissions')
+    const assignment=data.assignments.find(item=>item.id===submission.assignment_id)
+    const value=Number(score)
+    if(!Number.isFinite(value)||value<0||value>(assignment?.points??100))return notify(`Enter a score from 0 to ${assignment?.points??100}`)
+    mutate('assignment_submissions',data.assignment_submissions.map(item=>item.id===submission.id?{...item,status:'graded',grade:value,feedback:feedback.trim(),graded_at:new Date().toISOString(),graded_by:data.users.find(user=>user.role_id===role)?.id}:item),'assignment_graded',submission.id,`${personName(data.users.find(user=>user.id===submission.student_id))} · ${value}/${assignment?.points}`)
+    setScore('');setFeedback('');setGradingId(null);notify('Grade and feedback saved')
+  }
+  const removeCourse=(item:Row)=>{
+    if(!roleCan(role,'courses.write'))return notify('Your role cannot delete courses')
+    if(item.status!=='draft')return notify('Only a draft or unpublished course can be deleted; unpublish a live course first')
+    if(data.student_enrollments.some(enrollment=>enrollment.course_id===item.id))return notify('This course has enrollment history. Keep it unpublished to preserve the record.')
+    if(!window.confirm(`Delete the draft “${item.title}”?`))return
+    mutate('courses',data.courses.filter(course=>course.id!==item.id),'course_deleted',item.id,item.title)
+    notify('Draft course deleted')
+  }
+  const unenroll=(enrollment:Row)=>{
+    if(!roleCan(role,'enrollments.write'))return notify('Your role cannot update enrollment status')
+    const next=enrollment.enrollment_status==='active'?'inactive':'active'
+    mutate('student_enrollments',data.student_enrollments.map(item=>item.id===enrollment.id?{...item,enrollment_status:next}:item),next==='inactive'?'student_unenrolled':'student_enrollment_reactivated',enrollment.id,`Progress retained at ${enrollment.progress}%`)
+    notify(next==='inactive'?'Enrollment paused. Progress and grades were retained.':'Enrollment restored with prior progress and grades.')
+  }
+  const handleCourseSelection=(id:string)=>{setSelectedCourse(id);setExpanded([])}
+  const pageTitle:Record<StudioTab,string>={Overview:'LMS Studio',Courses:'Course management',Curriculum:'Curriculum builder',People:'People directory',Enrollments:'Student enrollments',Imports:'Bulk learner import',Assignments:'Assignments & submissions',Clients:'SSA clients','Audit log':'Immutable audit log'}
+  return <div className="ssa-studio">
+    <aside className="ssa-studio-sidebar"><div className="ssa-sidebar-label">LEARNING MANAGEMENT</div>{availableNav.map(item=>{const Icon=item.icon;return <button key={item.label} className={tab===item.label?'active':''} onClick={()=>onTab(item.label)}><Icon size={17}/>{item.label}{item.label==='Assignments'&&<span className="ssa-nav-count">{data.assignment_submissions.filter(row=>row.status==='submitted').length}</span>}</button>})}<div className="ssa-sidebar-bottom"><CircleHelp size={15}/> Need a hand? <button onClick={()=>notify('SSA help center preview')}>Help & support</button></div></aside>
+    <div className="ssa-studio-main"><div className="ssa-studio-title"><div><span className="ssa-kicker">SUBHANU SKILL ACADEMY · LMS STUDIO</span><h1>{pageTitle[tab]}</h1><p>{tab==='Overview'?'A clear view of your technology pathways, courses, and learner progress.':`Manage SSA ${tab.toLowerCase()} and learner progress.`}</p></div><div className="ssa-studio-actions">{tab==='Courses'&&roleCan(role,'courses.write')&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('course')}><Plus size={15}/> Create course</button>}{tab==='People'&&roleCan(role,'users.write')&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('user')}><Plus size={15}/> Add person</button>}{tab==='Enrollments'&&roleCan(role,'enrollments.write')&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('enroll')}><Plus size={15}/> Enroll student</button>}{tab==='Assignments'&&roleCan(role,'assignments.write')&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('assignment')}><Plus size={15}/> New assignment</button>}{tab==='Clients'&&role==='PROGRAM_MANAGER'&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('client')}><Plus size={15}/> Add client</button>}</div></div>
+    {tab==='Overview'&&<StudioOverview data={data} onTab={onTab}/>}
+    {tab==='Courses'&&<section className="ssa-studio-panel"><div className="ssa-tools"><label className="ssa-search"><Search size={15}/><input placeholder="Search courses..." value={search} onChange={event=>setSearch(event.target.value)}/></label><span>{filteredCourses.length} courses</span></div><div className="ssa-admin-course-list">{filteredCourses.map(item=><article className="ssa-admin-course" key={item.id}><div className={`ssa-admin-course-art ssa-cover-${item.cover}`}><BookOpen size={22}/></div><div className="ssa-admin-course-copy"><div><span className={`ssa-status status-${item.status}`}>{item.status==='draft'?'unpublished':item.status}</span><span className="ssa-soft-label">{data.categories.find(row=>row.id===item.category_id)?.name}</span></div><h3>{item.title}</h3><p>{item.description}</p><small>{item.learner_count} learners · {data.modules.filter(row=>row.course_id===item.id).length} modules · {personName(data.users.find(row=>row.id===item.trainer_id))}</small></div><div className="ssa-admin-course-actions">{roleCan(role,'courses.write')&&<button className="ssa-button ssa-button-quiet" onClick={()=>openDialog('course',item.id)}><Pencil size={13}/> Edit</button>}{item.status==='draft'&&role==='PROGRAM_MANAGER'&&<button className="ssa-button ssa-button-orange" onClick={()=>openLifecycle('publish',item.id)}>Publish</button>}{item.status==='published'&&role==='PROGRAM_MANAGER'&&<button className="ssa-button ssa-button-quiet" onClick={()=>openLifecycle('unpublish',item.id)}><EyeOff size={14}/> Unpublish</button>}{item.status==='draft'&&roleCan(role,'courses.write')&&<button className="ssa-icon-btn danger" title="Delete unpublished course without history" onClick={()=>removeCourse(item)}><Trash2 size={14}/></button>}<button className="ssa-button ssa-button-quiet" onClick={()=>{handleCourseSelection(item.id);onTab('Curriculum')}}>Curriculum</button></div></article>)}</div></section>}
+    {tab==='Curriculum'&&<section className="ssa-curriculum-workspace"><div className="ssa-curriculum-toolbar"><label>COURSE <select value={selectedCourse} onChange={event=>handleCourseSelection(event.target.value)}>{data.courses.map(item=><option value={item.id} key={item.id}>{item.title} · {item.status}</option>)}</select></label><span>Course → Module → Chapter → Section</span></div><div className="ssa-curriculum-grid"><div className="ssa-curriculum-tree"><div className="ssa-tree-head"><div><b>{currentCourse?.title}</b><small>Curriculum structure · {data.modules.filter(row=>row.course_id===selectedCourse).length} modules</small></div>{roleCan(role,'curriculum.write')&&<button className="ssa-icon-btn" title="Add module" onClick={()=>addCurriculum('module',selectedCourse)}><Plus size={16}/></button>}</div>{data.modules.filter(row=>row.course_id===selectedCourse).map((module,index)=><div className="ssa-tree-level" key={module.id}><div className="ssa-tree-row"><button onClick={()=>toggleExpand(module.id)}>{expanded.includes(module.id)?'▾':'▸'}</button><span className="ssa-tree-number">{String(index+1).padStart(2,'0')}</span><b onDoubleClick={()=>renameNode('modules',module.id,module.title)}>{module.title}</b>{roleCan(role,'curriculum.write')&&<><button className="ssa-icon-btn" title="Add chapter" onClick={()=>addCurriculum('chapter',module.id)}><Plus size={14}/></button><button className="ssa-icon-btn" title="Rename module" onClick={()=>renameNode('modules',module.id,module.title)}><Pencil size={13}/></button><button className="ssa-icon-btn danger" title="Delete module" onClick={()=>deleteNode('modules',module.id,module.title)}><Trash2 size={13}/></button></>}</div>{expanded.includes(module.id)&&data.chapters.filter(row=>row.module_id===module.id).map(chapter=><div className="ssa-tree-child" key={chapter.id}><div className="ssa-tree-row"><button onClick={()=>toggleExpand(chapter.id)}>{expanded.includes(chapter.id)?'▾':'▸'}</button><span className="ssa-tree-dot"/><b onDoubleClick={()=>renameNode('chapters',chapter.id,chapter.title)}>{chapter.title}</b>{roleCan(role,'curriculum.write')&&<><button className="ssa-icon-btn" title="Add section" onClick={()=>addCurriculum('section',chapter.id)}><Plus size={14}/></button><button className="ssa-icon-btn" title="Rename chapter" onClick={()=>renameNode('chapters',chapter.id,chapter.title)}><Pencil size={13}/></button><button className="ssa-icon-btn danger" title="Delete chapter" onClick={()=>deleteNode('chapters',chapter.id,chapter.title)}><Trash2 size={13}/></button></>}</div>{expanded.includes(chapter.id)&&data.sections.filter(row=>row.chapter_id===chapter.id).map(section=><div className="ssa-tree-section" key={section.id}><button className="ssa-section-select" onClick={()=>onPreview(selectedCourse,section.id)}><span className={`ssa-section-type type-${section.content_type}`}>{section.content_type==='youtube'?<Video size={13}/>:section.content_type==='url'?<ExternalLink size={13}/>:section.content_type==='quiz'?<ListChecks size={13}/>:<FileText size={13}/>}</span>{section.title}</button>{roleCan(role,'curriculum.write')&&<><button className="ssa-icon-btn" title="Edit section" onClick={()=>renameNode('sections',section.id,section.title)}><Pencil size={12}/></button><button className="ssa-icon-btn danger" title="Delete section" onClick={()=>deleteNode('sections',section.id,section.title)}><Trash2 size={12}/></button></>}</div>)}</div>)}</div>)}</div><div className="ssa-section-editor"><div><span className="ssa-kicker">FOUR-LEVEL CURRICULUM</span><h3>Course → Module → Chapter → Section</h3><p>Choose a section to open the full-screen learner viewer. All modules and chapters are expanded in the drawer.</p></div><label>New section content type<select value={contentType} onChange={event=>setContentType(event.target.value)}>{['url','youtube','quiz','text'].map(type=><option key={type}>{type}</option>)}</select></label><p className="ssa-muted">Use the + action at module or chapter level to add curriculum. Every change is audited.</p></div></div></section>}
+    {tab==='People'&&<PeopleTable search={search} setSearch={setSearch} filter={peopleFilter} setFilter={setPeopleFilter} notify={notify}/>}
+    {tab==='Enrollments'&&<EnrollmentTable filter={enrollmentFilter} setFilter={setEnrollmentFilter} unenroll={unenroll}/>}
+    {tab==='Imports'&&<ImportPanel data={data} notify={notify} onImport={()=>openDialog('import')}/>}
+    {tab==='Assignments'&&<Assignments data={data} role={role} openDialog={openDialog} notify={notify} submit={submitAssignment} submissionText={submissionText} setSubmissionText={setSubmissionText} submissionFile={submissionFile} setSubmissionFile={setSubmissionFile} gradingId={gradingId} setGradingId={setGradingId} score={score} setScore={setScore} feedback={feedback} setFeedback={setFeedback} gradeSubmission={gradeSubmission}/>}
+    {tab==='Clients'&&<Clients data={data} role={role} openDialog={openDialog} notify={notify}/>}
+    {tab==='Audit log'&&<AuditTable data={data}/>}
+    </div></div>
+}
+
+function StudioOverview({data,onTab}:{data:ReturnType<typeof useStore>['data'];onTab:(t:StudioTab)=>void}) {
+  const due=data.assignment_submissions.filter(item=>item.status==='submitted').length
+  return <div className="ssa-overview">
+    <div className="ssa-stats-grid"><Stat title="Active learners" value={data.users.filter(user=>user.role_id==='STUDENT'&&user.status==='active').length} icon={Users}/><Stat title="Published pathways" value={data.courses.filter(course=>course.status==='published').length} icon={BookOpen}/><Stat title="Active enrollments" value={data.student_enrollments.filter(item=>item.enrollment_status==='active').length} icon={GraduationCap}/><Stat title="Submissions to review" value={due} icon={ClipboardList}/></div>
+    <div className="ssa-overview-grid"><section className="ssa-studio-panel"><div className="ssa-panel-title"><div><h2>SSA learning pathways</h2><p>Current course activity</p></div><button className="ssa-link-button" onClick={()=>onTab('Courses')}>Manage courses <ArrowRight size={14}/></button></div>{data.courses.filter(item=>item.status==='published').slice(0,4).map(course=><div className="ssa-overview-course" key={course.id}><div className={`ssa-small-course-icon ssa-cover-${course.cover}`}><BookOpen size={17}/></div><div><b>{course.title}</b><small>{course.learner_count} learners · {data.categories.find(item=>item.id===course.category_id)?.name}</small></div><span className="ssa-status status-published">Published</span></div>)}</section><section className="ssa-studio-panel"><div className="ssa-panel-title"><div><h2>Needs your attention</h2><p>Keep your learners moving forward</p></div><Sparkles size={17}/></div><button className="ssa-attention-row" onClick={()=>onTab('Assignments')}><span><ClipboardList size={17}/></span><div><b>{due} assignments ready for review</b><small>Share feedback with your learners</small></div><ChevronRight size={15}/></button><button className="ssa-attention-row" onClick={()=>onTab('Enrollments')}><span><Users size={17}/></span><div><b>{data.student_enrollments.filter(item=>item.enrollment_status==='inactive').length} paused enrollment(s)</b><small>Reactivate while preserving progress</small></div><ChevronRight size={15}/></button><button className="ssa-attention-row" onClick={()=>onTab('Audit log')}><span><ShieldCheck size={17}/></span><div><b>Audit trail is up to date</b><small>{data.audit_logs.length} immutable activity records</small></div><ChevronRight size={15}/></button></section></div>
+    <section className="ssa-studio-panel ssa-schema-panel"><div className="ssa-panel-title"><div><h2>StellarX v3.3 data model</h2><p>All 19 named tables · local demo records</p></div><span className="ssa-status status-active">CLIENT-SIDE ONLY</span></div><div className="ssa-schema-grid">{tableNames.map(name=><div key={name}><span>{tableLabels[name]}</span><code>{name}</code><b>{data[name].length}</b></div>)}</div></section>
+    <div className="ssa-table-caption">SSA LMS · StellarX v3.3 mock workspace <span>{tableNames.length} client-side data tables</span></div>
+  </div>
+}
+function Stat({title,value,icon:Icon}:{title:string;value:number;icon:LucideIcon}){return <div className="ssa-stat"><span>{title}</span><div><b>{value.toString().padStart(2,'0')}</b><i><Icon size={17}/></i></div><small>SSA learning community</small></div>}
+
+function PeopleTable({search,setSearch,filter,setFilter,notify}:{search:string;setSearch:(s:string)=>void;filter:string;setFilter:(s:string)=>void;notify:(s:string)=>void}) {
+  const {data,role,mutate}=useStore()
+  const rows=data.users.filter(user=>(filter==='all'||user.role_id===filter)&&`${personName(user)} ${user.email}`.toLowerCase().includes(search.toLowerCase()))
+  const editUser=(user:Row)=>{
+    if(!roleCan(role,'users.write'))return notify('Your role cannot edit user records')
+    const next=window.prompt('Update user full name',personName(user))
+    if(!next?.trim())return
+    const names=next.trim().split(/\s+/)
+    mutate('users',data.users.map(row=>row.id===user.id?{...row,first_name:names[0],last_name:names.slice(1).join(' ')||'Learner',avatar:initials(next)}:row),'user_updated',user.id,next.trim())
+  }
+  const deactivate=(user:Row)=>{
+    if(!roleCan(role,'users.write'))return notify('Your role cannot update users')
+    const status=user.status==='active'?'inactive':'active'
+    mutate('users',data.users.map(row=>row.id===user.id?{...row,status}:row),status==='inactive'?'user_deactivated':'user_reactivated',user.id,personName(user))
+  }
+  const remove=(user:Row)=>{
+    if(!roleCan(role,'users.write'))return notify('Your role cannot delete users')
+    if(data.student_enrollments.some(item=>item.student_id===user.id)||data.assignment_submissions.some(item=>item.student_id===user.id)||data.student_batches.some(item=>item.student_id===user.id))return notify('This user has learning history. Deactivate the account to preserve records.')
+    if(window.confirm(`Delete ${personName(user)} from the SSA directory?`))mutate('users',data.users.filter(item=>item.id!==user.id),'user_deleted',user.id,personName(user))
+  }
+  return <section className="ssa-studio-panel"><div className="ssa-tools"><label className="ssa-search"><Search size={15}/><input placeholder="Search SSA people..." value={search} onChange={event=>setSearch(event.target.value)}/></label><select value={filter} onChange={event=>setFilter(event.target.value)}><option value="all">All roles</option>{roleIds.map(id=><option key={id} value={id}>{roleLabels[id]}</option>)}</select><span>{rows.length} records</span></div><div className="ssa-table-scroll"><table className="ssa-table"><thead><tr><th>PERSON</th><th>EMAIL</th><th>ROLE ID</th><th>STATUS</th><th>ENROLLMENTS</th><th>ACTIONS</th></tr></thead><tbody>{rows.map(user=><tr key={user.id}><td><div className="ssa-person"><span>{user.avatar}</span><b>{personName(user)}</b></div></td><td>{user.email}</td><td><code>{user.role_id}</code></td><td><span className={`ssa-status status-${user.status}`}>{user.status}</span></td><td>{data.student_enrollments.filter(item=>item.student_id===user.id&&item.enrollment_status==='active').length}</td><td className="ssa-row-actions"><button title="Edit full name" onClick={()=>editUser(user)}><Pencil size={14}/></button><button title="Deactivate or reactivate" onClick={()=>deactivate(user)}><RotateCcw size={14}/></button><button title="Delete user with no learning history" onClick={()=>remove(user)}><Trash2 size={14}/></button></td></tr>)}</tbody></table></div></section>
+}
+function EnrollmentTable({filter,setFilter,unenroll}:{filter:string;setFilter:(s:string)=>void;unenroll:(row:Row)=>void}) {
+  const {data,role}=useStore()
+  const rows=data.student_enrollments.filter(row=>filter==='all'||row.enrollment_status===filter)
+  return <section className="ssa-studio-panel"><div className="ssa-tools"><div><b>{rows.length} enrollment records</b><small>Unenrollment preserves completed sections, progress, and grades.</small></div><select value={filter} onChange={event=>setFilter(event.target.value)}><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Paused</option></select></div><div className="ssa-table-scroll"><table className="ssa-table"><thead><tr><th>STUDENT</th><th>COURSE</th><th>ENROLLED</th><th>PROGRESS</th><th>GRADE</th><th>STATUS</th><th/></tr></thead><tbody>{rows.map(row=><tr key={row.id}><td>{personName(data.users.find(user=>user.id===row.student_id))}</td><td>{data.courses.find(course=>course.id===row.course_id)?.title}</td><td>{row.enrolled_at}</td><td><div className="ssa-progress"><span style={{width:`${row.progress}%`}}/></div>{row.progress}%</td><td>{row.grade??'—'}</td><td><span className={`ssa-status status-${row.enrollment_status}`}>{row.enrollment_status}</span></td><td><button className="ssa-text-action" disabled={!roleCan(role,'enrollments.write')} onClick={()=>unenroll(row)}>{row.enrollment_status==='active'?'Pause':'Reactivate'}</button></td></tr>)}</tbody></table></div></section>
+}
+function ImportPanel({data,notify,onImport}:{data:ReturnType<typeof useStore>['data'];notify:(s:string)=>void;onImport:()=>void}) {
+  return <section className="ssa-studio-panel"><div className="ssa-import-header"><div className="ssa-upload-symbol"><Upload size={23}/></div><div><h2>Bring your cohort together</h2><p>Import a CSV with a full name and email address for each learner. Existing email addresses are skipped automatically.</p></div><button className="ssa-button ssa-button-orange" onClick={onImport}><Upload size={15}/> Import learner CSV</button></div><div className="ssa-csv-example">Full name,Email<br/>Aarav Joshi,aarav@example.org<br/>Tara Sen,tara@example.org</div><div className="ssa-tools"><b>Recent import batches</b><button className="ssa-button ssa-button-quiet" onClick={()=>notify('CSV import history is client-side demo data')}>Import guidance <CircleHelp size={14}/></button></div><div className="ssa-table-scroll"><table className="ssa-table"><thead><tr><th>FILE</th><th>IMPORTED</th><th>RECORDS SEEN</th><th>ADDED</th><th>DUPLICATES SKIPPED</th><th>STATUS</th></tr></thead><tbody>{data.bulk_import_batches.map(row=><tr key={row.id}><td>{row.file_name}</td><td>{row.imported_at}</td><td>{row.records_seen}</td><td>{row.records_added}</td><td>{row.duplicates_skipped}</td><td><span className="ssa-status status-active">{row.status}</span></td></tr>)}</tbody></table></div></section>
+}
+function Assignments({data,role,openDialog,notify,submit,submissionText,setSubmissionText,submissionFile,setSubmissionFile,gradingId,setGradingId,score,setScore,feedback,setFeedback,gradeSubmission}:{data:ReturnType<typeof useStore>['data'];role:RoleId;openDialog:(kind:NonNullable<Dialog>['kind'],id?:string)=>void;notify:(s:string)=>void;submit:(row:Row)=>void;submissionText:string;setSubmissionText:(s:string)=>void;submissionFile:string;setSubmissionFile:(s:string)=>void;gradingId:string|null;setGradingId:(s:string|null)=>void;score:string;setScore:(s:string)=>void;feedback:string;setFeedback:(s:string)=>void;gradeSubmission:(row:Row)=>void}) {
+  const [courseFilter,setCourseFilter]=useState('all')
+  const learner=data.users.find(user=>user.role_id==='STUDENT')
+  const activeCourseIds=data.student_enrollments.filter(enrollment=>enrollment.student_id===learner?.id&&enrollment.enrollment_status==='active'&&data.courses.some(course=>course.id===enrollment.course_id&&course.status==='published')).map(enrollment=>enrollment.course_id)
+  const rows=data.assignments.filter(row=>(courseFilter==='all'||row.course_id===courseFilter)&&(role!=='STUDENT'||activeCourseIds.includes(row.course_id)))
+  return <div className="ssa-assignment-stack"><div className="ssa-tools ssa-studio-panel"><select value={courseFilter} onChange={event=>setCourseFilter(event.target.value)}><option value="all">All course pathways</option>{data.courses.map(course=><option key={course.id} value={course.id}>{course.title}</option>)}</select><span>{rows.length} assignments · {data.assignment_submissions.filter(row=>row.status==='submitted').length} to review</span><button className="ssa-button ssa-button-quiet" onClick={()=>notify('Assignment list is ready to print')}>Export grades <ArrowDownToLine size={14}/></button></div>{rows.map(assignment=><section className="ssa-studio-panel ssa-assignment-card" key={assignment.id}><div className="ssa-assignment-head"><div><span className="ssa-kicker">{data.courses.find(course=>course.id===assignment.course_id)?.title}</span><h2>{assignment.title}</h2><p>{assignment.instructions}</p><small>Due {assignment.due_date} · {assignment.points} points · {assignment.status}</small></div><span className="ssa-assignment-icon"><ClipboardList size={19}/></span></div>{role==='STUDENT'?<div className="ssa-submit-form"><textarea value={submissionText} onChange={event=>setSubmissionText(event.target.value)} placeholder="Write your response or reflection..." rows={3}/><div className="ssa-file-row"><label className="ssa-file-button"><Upload size={14}/> Attach a file<input type="file" onChange={event=>setSubmissionFile(event.target.files?.[0]?.name??'')}/></label><span>{submissionFile||'Files stay in this local demo'}</span><button className="ssa-button ssa-button-orange" onClick={()=>submit(assignment)}><Send size={14}/> Submit work</button></div>{data.assignment_submissions.filter(row=>row.assignment_id===assignment.id&&row.student_id===learner?.id).map(row=><div className="ssa-feedback" key={row.id}><b>{row.status==='graded'?'Trainer feedback':'Submitted'} · {row.status==='graded'?`${row.grade}/${assignment.points}`:row.submitted_at.slice(0,10)}</b>{row.feedback&&<p>{row.feedback}</p>}</div>)}</div>:<div className="ssa-submission-list">{data.assignment_submissions.filter(row=>row.assignment_id===assignment.id).map(row=><div className="ssa-submission" key={row.id}><div className="ssa-person"><span>{initials(personName(data.users.find(user=>user.id===row.student_id)))}</span><b>{personName(data.users.find(user=>user.id===row.student_id))}</b></div><div className="ssa-submission-copy"><small>{row.submitted_at.slice(0,10)} · {row.file_name||'Written response'}</small><p>{row.submission_text||'File attachment submitted.'}</p>{row.status==='graded'&&<div className="ssa-feedback"><b>Grade {row.grade}/{assignment.points}</b><p>{row.feedback||'No written feedback yet.'}</p></div>}</div>{row.status==='graded'?<span className="ssa-status status-active">Graded</span>:roleCan(role,'grading.write')?<button className="ssa-button ssa-button-orange" onClick={()=>setGradingId(gradingId===row.id?null:row.id)}>Grade work</button>:<span className="ssa-status status-inactive">Submitted</span>}{gradingId===row.id&&<div className="ssa-grade-form"><label>Score<input type="number" min="0" max={assignment.points} value={score} onChange={event=>setScore(event.target.value)}/></label><label>Feedback<textarea value={feedback} onChange={event=>setFeedback(event.target.value)} rows={2} placeholder="Share specific, encouraging feedback."/></label><button className="ssa-button ssa-button-orange" onClick={()=>gradeSubmission(row)}>Save grade & feedback <Check size={14}/></button></div>}</div>)}{data.assignment_submissions.filter(row=>row.assignment_id===assignment.id).length===0&&<p className="ssa-muted">No submissions yet.</p>}</div>}</section>)}</div>
+}
+function Clients({data,role,openDialog,notify}:{data:ReturnType<typeof useStore>['data'];role:RoleId;openDialog:(kind:NonNullable<Dialog>['kind'],id?:string)=>void;notify:(s:string)=>void}) {
+  const {mutate}=useStore()
+  const edit=(client:Row)=>{
+    if(role!=='PROGRAM_MANAGER')return notify('Only PROGRAM_MANAGER can edit clients')
+    const name=window.prompt('Update SSA client name',client.name)
+    if(!name?.trim())return
+    const email=window.prompt('Update client contact email',client.contact_email)
+    mutate('clients',data.clients.map(row=>row.id===client.id?{...row,name:name.trim(),slug:name.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-'),contact_email:email||client.contact_email}:row),'client_updated',client.id,name.trim())
+  }
+  const remove=(client:Row)=>{
+    if(role!=='PROGRAM_MANAGER')return notify('Only PROGRAM_MANAGER can remove clients')
+    if(data.programs.some(program=>program.client_id===client.id)||data.courses.some(course=>course.client_id===client.id))return notify('Client has linked SSA programs or courses; keep the record to preserve relationships')
+    if(window.confirm(`Delete client “${client.name}”?`))mutate('clients',data.clients.filter(row=>row.id!==client.id),'client_deleted',client.id,client.name)
+  }
+  const toggleStatus=(client:Row)=>{
+    if(role!=='PROGRAM_MANAGER')return notify('Only PROGRAM_MANAGER can change client status')
+    const status=client.status==='active'?'inactive':'active'
+    mutate('clients',data.clients.map(row=>row.id===client.id?{...row,status}:row),status==='inactive'?'client_deactivated':'client_reactivated',client.id,client.name)
+    notify(`Client ${status==='inactive'?'deactivated':'reactivated'}; relationships retained`)
+  }
+  return <section className="ssa-studio-panel"><div className="ssa-tools"><div><b>SSA partner clients</b><small>Only PROGRAM_MANAGER can create or change client records.</small></div>{role==='PROGRAM_MANAGER'&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('client')}><Plus size={14}/> Add client</button>}</div><div className="ssa-client-grid">{data.clients.map(client=><article key={client.id}><div className="ssa-client-avatar">{initials(client.name)}</div><div><h3>{client.name}</h3><p>{client.contact_email}</p><small>{client.slug} · {client.status}</small></div>{role==='PROGRAM_MANAGER'&&<div className="ssa-row-actions"><button title="Edit client" onClick={()=>edit(client)}><Pencil size={14}/></button><button title="Deactivate or reactivate client" onClick={()=>toggleStatus(client)}><RotateCcw size={14}/></button><button title="Delete unlinked client" onClick={()=>remove(client)}><Trash2 size={14}/></button></div>}</article>)}</div></section>
+}
+function AuditTable({data}:{data:ReturnType<typeof useStore>['data']}) {
+  return <section className="ssa-studio-panel"><div className="ssa-audit-note"><LockKeyhole size={17}/><span><b>Immutable event trail</b><small>Every create, update, lifecycle, enrollment, import, submission, and grading action is appended.</small></span><span>{data.audit_logs.length} EVENTS</span></div><div className="ssa-table-scroll"><table className="ssa-table"><thead><tr><th>TIME</th><th>ACTOR</th><th>ROLE ID</th><th>ACTION</th><th>ENTITY</th><th>DETAILS</th></tr></thead><tbody>{data.audit_logs.map(row=><tr key={row.id}><td>{new Date(row.created_at).toLocaleString()}</td><td>{personName(data.users.find(user=>user.id===row.actor_id))}</td><td><code>{row.actor_role}</code></td><td><b>{row.action}</b></td><td>{row.entity}</td><td>{row.details}</td></tr>)}</tbody></table></div></section>
+}
+
+function DialogForm({dialog,onClose,onSubmit,data}:{dialog:NonNullable<Dialog>;onClose:()=>void;onSubmit:(event:FormEvent<HTMLFormElement>,csv:string,file:string)=>void;data:ReturnType<typeof useStore>['data']}) {
+  const [csv,setLocalCsv]=useState('')
+  const [file,setLocalFile]=useState('')
+  const [content,setContent]=useState('')
+  const chosen=data.courses.find(course=>course.id===dialog.id)
+  const heading:Record<string,string>={client:'Add SSA client',user:'Add a learner or team member',course:dialog.id?'Edit course details':'Create a course draft',enroll:'Enroll a student',import:'Import SSA learners',assignment:'Create an assignment',publish:'Publish course pathway',unpublish:'Unpublish course pathway'}
+  const submit=(event:FormEvent<HTMLFormElement>)=>onSubmit(event,csv,file)
+  const options=data.courses.filter(course=>course.status==='published')
+  return <div className="ssa-modal-shade" onMouseDown={event=>{if(event.target===event.currentTarget)onClose()}}><motion.section className="ssa-modal" initial={{opacity:0,y:14,scale:.98}} animate={{opacity:1,y:0,scale:1}} role="dialog" aria-modal="true"><div className="ssa-modal-head"><span className="ssa-modal-icon">{dialog.kind==='client'?<BriefcaseBusiness size={18}/>:dialog.kind==='user'?<Users size={18}/>:dialog.kind==='course'?<BookOpen size={18}/>:dialog.kind==='enroll'?<GraduationCap size={18}/>:dialog.kind==='import'?<Upload size={18}/>:dialog.kind==='assignment'?<ClipboardList size={18}/>:dialog.kind==='unpublish'?<EyeOff size={18}/>:<CheckCircle2 size={18}/>}</span><div><h2>{heading[dialog.kind]}</h2><p>{dialog.kind==='publish'?'Confirm this pathway is ready for Subhanu Skill Academy learners.':dialog.kind==='unpublish'?'Unpublishing removes the course from the public catalog and pauses enrolled students’ access. Enrollment history, progress, grades, and submissions are preserved.':'Changes are saved to this browser’s SSA demo workspace.'}</p></div><button className="ssa-icon-btn" onClick={onClose}><X size={18}/></button></div>
+    {(dialog.kind==='publish'||dialog.kind==='unpublish')?<div className="ssa-lifecycle-confirm"><div className={`ssa-lifecycle-art ssa-cover-${chosen?.cover}`}><BookOpen size={28}/></div><b>{chosen?.title}</b><p>{dialog.kind==='publish'?'This course will appear in the public catalog and become available for student enrollment.':`Students will immediately lose access to ${chosen?.title??'this course'} and its assignments while it is unpublished. Enrollment records, completed sections, grades, and submissions remain unchanged.`}</p><div><CheckCircle2 size={15}/>{dialog.kind==='publish'?'Course has a module, chapter, and section':'Enrollment history and learner progress will be retained'}</div><form onSubmit={submit}><div className="ssa-modal-actions"><button type="button" className="ssa-button ssa-button-quiet" onClick={onClose}>Cancel</button><button className="ssa-button ssa-button-orange">{dialog.kind==='publish'?'Confirm publish':'Unpublish course'} <ArrowRight size={15}/></button></div></form></div>:<form onSubmit={submit}><div className="ssa-modal-fields">
+      {dialog.kind==='client'&&<><label>Client name<input name="name" autoFocus required placeholder="e.g. SSA Community Partner"/></label><label>Contact email<input name="contact_email" type="email" required placeholder="contact@example.org"/></label><div className="ssa-permission-hint"><ShieldCheck size={15}/> Client record writes are restricted to PROGRAM_MANAGER.</div></>}
+      {dialog.kind==='user'&&<><label>Full name<input name="full_name" autoFocus required placeholder="e.g. Tara Kumari Sen"/></label><label>Email address<input name="email" type="email" required placeholder="name@example.org"/></label><label>Role<select name="role_id" defaultValue="STUDENT">{roleIds.map(id=><option value={id} key={id}>{roleLabels[id]}</option>)}</select></label><div className="ssa-permission-hint"><LockKeyhole size={15}/> No password is collected; this is a local demo record.</div></>}
+      {dialog.kind==='course'&&<><label>Course title<input name="title" autoFocus required defaultValue={chosen?.title??''} placeholder="A practical SSA learning pathway"/></label><label>Course description<textarea name="description" rows={3} defaultValue={chosen?.description??''} placeholder="What will learners explore and practice?"/></label><div className="ssa-form-pair"><label>Category<select name="category_id" defaultValue={chosen?.category_id??data.categories[0]?.id}>{data.categories.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}</select></label><label>Program<select name="program_id" defaultValue={chosen?.program_id??data.programs[0]?.id}>{data.programs.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}</select></label></div><div className="ssa-form-pair"><label>Client<select name="client_id" defaultValue={chosen?.client_id??data.clients[0]?.id}>{data.clients.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}</select></label><label>Trainer<select name="trainer_id" defaultValue={chosen?.trainer_id??data.users.find(item=>item.role_id==='TRAINER')?.id}>{data.users.filter(item=>['TRAINER','LEAD_TRAINER'].includes(item.role_id)).map(item=><option value={item.id} key={item.id}>{personName(item)}</option>)}</select></label></div><div className="ssa-permission-hint"><BookOpen size={15}/>{chosen?'Course details are updated in place.':'New courses start as drafts.'} Only PROGRAM_MANAGER can publish.</div></>}
+      {dialog.kind==='enroll'&&<><label>Student<select name="student_id">{data.users.filter(user=>user.role_id==='STUDENT'&&user.status==='active').map(user=><option value={user.id} key={user.id}>{personName(user)} · {user.email}</option>)}</select></label><label>Published course<select name="course_id" required>{options.map(course=><option value={course.id} key={course.id}>{course.title}</option>)}</select></label><div className="ssa-permission-hint"><CheckCircle2 size={15}/> Active duplicates are blocked; reactivation retains progress and grades.</div></>}
+      {dialog.kind==='import'&&<><label className="ssa-dropzone"><Upload size={23}/><b>{file||'Choose an SSA learner CSV'}</b><small>or paste name,email rows below · duplicate emails are skipped</small><input type="file" accept=".csv,text/csv" onChange={event=>{const selected=event.target.files?.[0];if(!selected)return;setLocalFile(selected.name);const reader=new FileReader();reader.onload=()=>setLocalCsv(String(reader.result??''));reader.readAsText(selected)}}/></label><label>CSV data<textarea rows={5} value={csv} onChange={event=>setLocalCsv(event.target.value)} placeholder={'Full name,Email\nAarav Joshi,aarav@example.org'}/></label></>}
+      {dialog.kind==='assignment'&&<><label>Assignment title<input name="title" required placeholder="A reflection, project, or portfolio task"/></label><label>Course pathway<select name="course_id">{data.courses.filter(item=>item.status==='published').map(item=><option value={item.id} key={item.id}>{item.title}</option>)}</select></label><label>Instructions<textarea name="instructions" rows={3} placeholder="Explain the task and what success looks like."/></label><div className="ssa-form-pair"><label>Due date<input name="due_date" type="date" defaultValue="2026-12-15"/></label><label>Points<input name="points" type="number" min="1" defaultValue="20"/></label></div></>}
+    </div><div className="ssa-modal-actions"><button type="button" className="ssa-button ssa-button-quiet" onClick={onClose}>Cancel</button><button className="ssa-button ssa-button-orange">{dialog.kind==='client'?'Create client':dialog.kind==='user'?'Add person':dialog.kind==='course'?(dialog.id?'Save course changes':'Save course draft'):dialog.kind==='enroll'?'Enroll student':dialog.kind==='import'?'Import learners':'Create assignment'} <ArrowRight size={15}/></button></div></form>}
+  </motion.section></div>
+}
+function Confirm({title,body,confirm,onCancel,onConfirm}:{title:string;body:string;confirm:string;onCancel:()=>void;onConfirm:()=>void}) {return <div className="ssa-modal-shade"><section className="ssa-modal ssa-confirm"><span className="ssa-modal-icon"><RotateCcw size={18}/></span><h2>{title}</h2><p>{body}</p><div className="ssa-modal-actions"><button className="ssa-button ssa-button-quiet" onClick={onCancel}>Cancel</button><button className="ssa-button ssa-button-orange" onClick={onConfirm}>{confirm}</button></div></section></div>}
+
+function courseOutline(data:ReturnType<typeof useStore>['data'],courseId:string) {
+  return data.modules.filter(module=>module.course_id===courseId).flatMap(module=>data.chapters.filter(chapter=>chapter.module_id===module.id).flatMap(chapter=>data.sections.filter(section=>section.chapter_id===chapter.id).map(section=>({module,chapter,section}))))
+}
+function parseCsv(value:string) {
+  return value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map((line,index)=>{
+    const cells=line.split(',').map(cell=>cell.trim().replace(/^"|"$/g,''))
+    if(index===0&&cells.some(cell=>['email','email address','e-mail','e-mail address'].includes(cell.toLowerCase())))return null
+    const email=cells.find(cell=>cell.includes('@'));const name=cells.find(cell=>cell&&!cell.includes('@'))
+    return email&&name?{email,name}:null
+  }).filter((row):row is {email:string;name:string}=>Boolean(row))
+}

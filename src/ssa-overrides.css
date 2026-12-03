@@ -1,0 +1,1364 @@
+:root {
+  --ssa-navy: #0B1F3F;
+  --ssa-card: #122A52;
+  --ssa-orange: #EE5B00;
+  --ssa-cyan: #22D3EE;
+  --ssa-muted: #9AA7BC;
+  --ssa-text: #EEF2F8;
+}
+
+.ssa-brand {
+  gap: 12px;
+}
+
+.ssa-brand > span:last-child {
+  gap: 4px;
+}
+
+.ssa-brand b {
+  color: #0B1F3F;
+  font-size: 11px;
+  letter-spacing: .55px;
+  white-space: nowrap;
+}
+
+.ssa-brand small {
+  color: #75849A;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.ssa-fullscreen-brand b {
+  font-size: 10px;
+  letter-spacing: .45px;
+}
+
+.ssa-fullscreen-brand i {
+  color: #22D3EE;
+}
+
+.ssa-app {
+  --ink: #0B1F3F;
+  --muted: #9AA7BC;
+  --paper: #F7F8F7;
+  --orange: #EE5B00;
+  --navy: #0B1F3F;
+  --cyan: #22D3EE;
+  --card: #122A52;
+  font-family: Inter, "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.ssa-app h1,
+.ssa-app h2,
+.ssa-app h3,
+.ssa-app .ssa-brand b,
+.ssa-app .ssa-studio-heading,
+.ssa-app .ssa-detail-copy {
+  font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+}
+
+.ssa-course-card,
+.ssa-learning-card,
+.ssa-outline-card,
+.ssa-viewer-panel,
+.ssa-detail-hero,
+.ssa-modal,
+.ssa-stat,
+.ssa-studio-panel,
+.ssa-curriculum-tree,
+.ssa-section-editor,
+.ssa-course-progress {
+  border-radius: 22px;
+}
+
+.ssa-course-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ssa-search {
+  max-width: 520px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+}
+
+.ssa-search input {
+  font-size: 11px;
+}
+
+.ssa-course-card {
+  border-color: #e4e8e8;
+  box-shadow: 0 8px 26px #0B1F3F0a;
+}
+
+.ssa-card-art {
+  height: 190px;
+}
+
+.ssa-card-art-caption {
+  position: absolute;
+  right: 15px;
+  bottom: 13px;
+  z-index: 2;
+  color: #EEF2F8bb;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.ssa-card-art-caption b {
+  color: #22D3EE;
+}
+
+.ssa-card-body {
+  padding: 19px 20px 17px;
+}
+
+.ssa-card-badges,
+.ssa-card-chips,
+.ssa-skill-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ssa-card-badges {
+  justify-content: space-between;
+}
+
+.ssa-card-badges > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: #EEF2F8;
+  color: #52657D;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.ssa-card-badges > span:first-child {
+  background: #FFF0E8;
+  color: #B94716;
+}
+
+.ssa-card-body h3 {
+  min-height: 0;
+  margin: 13px 0 7px;
+  color: #0B1F3F;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.ssa-card-body > p {
+  min-height: 0;
+  margin: 0 0 14px;
+  color: #65758B;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.ssa-card-chips {
+  margin: 0 0 13px;
+}
+
+.ssa-card-chips > span,
+.ssa-skill-tags > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 9px;
+  border: 1px solid #E1E6ED;
+  border-radius: 999px;
+  color: #52657D;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.ssa-card-chips > span:last-child {
+  border-color: #22D3EE55;
+  background: #E8FAFC;
+  color: #176F7D;
+}
+
+.ssa-skill-tags {
+  min-height: 27px;
+  margin-bottom: 4px;
+}
+
+.ssa-skill-tags > span {
+  padding: 5px 8px;
+  border-color: transparent;
+  background: #F6F7F9;
+  color: #748197;
+  font-size: 7px;
+}
+
+.ssa-card-bottom {
+  margin-top: 13px;
+  padding-top: 12px;
+}
+
+.ssa-card-bottom b {
+  color: #EE5B00;
+  font-size: 9px;
+}
+
+.ssa-section-heading .ssa-kicker {
+  color: #EE5B00;
+}
+
+.ssa-section-heading h2 {
+  color: #0B1F3F;
+  font-size: clamp(26px, 3.2vw, 36px);
+  letter-spacing: -1.2px;
+}
+
+.ssa-section-heading p {
+  max-width: 710px;
+  color: #69798F;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ssa-total {
+  white-space: nowrap;
+}
+
+.ssa-footer > b {
+  color: #0B1F3F;
+  font-size: 11px;
+  letter-spacing: .35px;
+}
+
+.ssa-footer > b i {
+  color: #EE5B00;
+}
+
+.ssa-course-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ssa-course-badges > span {
+  padding: 6px 9px;
+  border: 1px solid #ffffff3a;
+  border-radius: 20px;
+  background: #0B1F3F38;
+  color: #EEF2F8;
+  font-size: 8px;
+  letter-spacing: .3px;
+}
+
+.ssa-course-badges .ssa-live-course {
+  border-color: #22D3EE66;
+  background: #22D3EE20;
+  color: #B5F5FB;
+  font-weight: 700;
+}
+
+.ssa-course-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0 22px;
+  overflow: hidden;
+  border: 1px solid #e4e8e8;
+  border-radius: 22px;
+  background: #fff;
+}
+
+.ssa-detail-hero {
+  min-height: 330px;
+  gap: clamp(20px, 4vw, 48px);
+  border-radius: 22px;
+}
+
+.ssa-detail-hero-copy {
+  min-width: 0;
+  max-width: 57%;
+  flex: 1;
+}
+
+.ssa-detail-hero-copy h1 {
+  color: #EEF2F8;
+}
+
+.ssa-detail-hero-copy > p {
+  max-width: 540px;
+}
+
+.ssa-detail-hero .ssa-media-panel {
+  width: min(390px, 40%);
+  flex: 0 0 min(390px, 40%);
+  margin: 0;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 45px #06152b45;
+}
+
+.ssa-detail-hero .ssa-media-panel-art {
+  min-height: 145px;
+}
+
+.ssa-detail-hero .ssa-media-panel-copy {
+  padding: 14px 16px;
+}
+
+.ssa-detail-hero .ssa-media-panel-copy h2 {
+  font-size: 13px;
+}
+
+.ssa-detail-hero .ssa-media-panel-copy p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ssa-detail-hero .ssa-media-panel-copy small {
+  color: #75849A;
+}
+
+.ssa-course-metrics > div {
+  display: grid;
+  gap: 6px;
+  padding: 14px 18px;
+  border-right: 1px solid #edf0ef;
+}
+
+.ssa-course-metrics > div:last-child {
+  border-right: 0;
+}
+
+.ssa-course-metrics span {
+  color: #7d8b96;
+  font-size: 8px;
+  letter-spacing: .4px;
+}
+
+.ssa-course-metrics b {
+  color: #0B1F3F;
+  font-size: 12px;
+}
+
+.ssa-course-tabs {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  border-bottom: 1px solid #e4e8e8;
+}
+
+.ssa-course-tabs button {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 12px 15px;
+  border: 0;
+  background: transparent;
+  color: #71808e;
+  font-size: 9px;
+}
+
+.ssa-course-tabs button.active {
+  color: #0B1F3F;
+  font-weight: 700;
+}
+
+.ssa-course-tabs button.active::after {
+  position: absolute;
+  right: 12px;
+  bottom: -1px;
+  left: 12px;
+  height: 2px;
+  background: #EE5B00;
+  content: "";
+}
+
+.ssa-syllabus,
+.ssa-detail-content-panel {
+  margin-top: 20px;
+}
+
+.ssa-syllabus-heading,
+.ssa-content-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 15px;
+}
+
+.ssa-syllabus-heading h2,
+.ssa-content-heading h2 {
+  margin: 7px 0;
+  color: #0B1F3F;
+  font-size: 21px;
+  letter-spacing: -.5px;
+}
+
+.ssa-syllabus-heading p,
+.ssa-content-heading p {
+  max-width: 700px;
+  margin: 0;
+  color: #718096;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.ssa-syllabus-heading > span {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid #E1E6ED;
+  border-radius: 999px;
+  color: #64748B;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.ssa-syllabus-module,
+.ssa-syllabus-chapter,
+.ssa-syllabus-section {
+  overflow: hidden;
+  border: 1px solid #E2E7ED;
+  background: #fff;
+}
+
+.ssa-syllabus-module {
+  margin: 10px 0;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px #0B1F3F08;
+}
+
+.ssa-syllabus-module > summary,
+.ssa-syllabus-chapter > summary,
+.ssa-syllabus-section > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.ssa-syllabus-module > summary::-webkit-details-marker,
+.ssa-syllabus-chapter > summary::-webkit-details-marker,
+.ssa-syllabus-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ssa-syllabus-module > summary {
+  min-height: 64px;
+  padding: 13px 17px;
+  background: #fff;
+}
+
+.ssa-syllabus-number,
+.ssa-syllabus-chapter > summary > span:first-child {
+  flex: 0 0 auto;
+  color: #EE5B00;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.ssa-syllabus-module > summary > b,
+.ssa-syllabus-chapter > summary > b {
+  flex: 1;
+  color: #0B1F3F;
+  font-size: 11px;
+}
+
+.ssa-syllabus-module > summary > small,
+.ssa-syllabus-chapter > summary > small {
+  color: #8793A5;
+  font-size: 8px;
+}
+
+.ssa-syllabus-module-content {
+  display: grid;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.ssa-syllabus-chapter {
+  border-radius: 11px;
+  background: #F7F9FB;
+}
+
+.ssa-syllabus-chapter > summary {
+  min-height: 45px;
+  padding: 10px 12px;
+}
+
+.ssa-syllabus-chapter > summary > span:first-child {
+  color: #6B7E98;
+}
+
+.ssa-syllabus-section-list {
+  display: grid;
+  gap: 6px;
+  padding: 0 9px 9px;
+}
+
+.ssa-syllabus-section {
+  border-radius: 9px;
+  background: #fff;
+}
+
+.ssa-syllabus-section > summary {
+  min-height: 42px;
+  padding: 8px 10px;
+}
+
+.ssa-syllabus-section-index {
+  color: #9AA7BC;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.ssa-syllabus-section > summary > b {
+  flex: 1;
+  color: #314760;
+  font-size: 9px;
+}
+
+.ssa-syllabus-section > summary > small {
+  color: #8793A5;
+  font-size: 8px;
+}
+
+.ssa-syllabus-section-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px 13px 33px;
+  border-top: 1px solid #EDF0F3;
+}
+
+.ssa-syllabus-section-content > p {
+  margin: 0;
+  color: #718096;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.ssa-syllabus-section-content .ssa-button {
+  min-height: 30px;
+  font-size: 8px;
+}
+
+.ssa-viewer-panel {
+  margin-top: 16px;
+}
+
+.ssa-detail-content-panel {
+  padding: 22px;
+  border: 1px solid #E2E7ED;
+  border-radius: 22px;
+  background: #fff;
+}
+
+.ssa-capstone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.ssa-capstone-card,
+.ssa-outcome-card {
+  padding: 17px;
+  border: 1px solid #E6EAF0;
+  border-radius: 15px;
+  background: #FBFCFD;
+}
+
+.ssa-capstone-index {
+  color: #EE5B00;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.ssa-capstone-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  margin: 12px 0;
+  place-items: center;
+  border-radius: 10px;
+  background: #EEF2F8;
+  color: #0B1F3F;
+}
+
+.ssa-capstone-card h3,
+.ssa-outcome-card h3 {
+  margin: 0 0 7px;
+  color: #0B1F3F;
+  font-size: 12px;
+}
+
+.ssa-capstone-card > p,
+.ssa-outcome-card > p {
+  color: #718096;
+  font-size: 9px;
+  line-height: 1.65;
+}
+
+.ssa-capstone-card > div:last-child {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #E8ECF1;
+}
+
+.ssa-capstone-card > div:last-child b {
+  color: #536780;
+  font-size: 8px;
+}
+
+.ssa-capstone-card > div:last-child span {
+  color: #76869A;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.ssa-skills-careers-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.ssa-outcome-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.ssa-outcome-tags span {
+  padding: 7px 10px;
+  border: 1px solid #22D3EE55;
+  border-radius: 999px;
+  background: #F0FBFC;
+  color: #286979;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.ssa-outcome-card ul {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ssa-outcome-card li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #40566F;
+  font-size: 9px;
+}
+
+.ssa-outcome-card li svg {
+  flex: 0 0 auto;
+  color: #328D73;
+}
+
+.ssa-media-panel {
+  overflow: hidden;
+  border: 1px solid #e4e8e8;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 8px 25px #0B1F3F0a;
+}
+
+.ssa-media-panel-art {
+  position: relative;
+  display: grid;
+  min-height: 190px;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 30%, #22D3EE38, transparent 30%),
+    linear-gradient(135deg, #0B1F3F, #122A52);
+  color: #EEF2F8;
+}
+
+.ssa-media-panel-art::before,
+.ssa-media-panel-art::after {
+  position: absolute;
+  width: 280px;
+  height: 100px;
+  border: 1px solid #ffffff24;
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-24deg);
+}
+
+.ssa-media-panel-art::after {
+  width: 220px;
+  transform: rotate(28deg);
+}
+
+.ssa-media-play {
+  z-index: 1;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #ffffff20;
+  color: #EEF2F8;
+}
+
+.ssa-media-panel-art > span {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  color: #9AA7BC;
+  font-size: 7px;
+  letter-spacing: 1.4px;
+}
+
+.ssa-media-panel-copy {
+  padding: 17px;
+}
+
+.ssa-media-panel-copy .ssa-kicker {
+  color: #EE5B00;
+}
+
+.ssa-media-panel-copy h2 {
+  margin: 8px 0;
+  color: #0B1F3F;
+  font-size: 15px;
+}
+
+.ssa-media-panel-copy p {
+  color: #71808e;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.ssa-media-panel-copy small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #9AA7BC;
+  font-size: 8px;
+}
+
+.ssa-media-tab,
+.ssa-enrol-panel {
+  margin-top: 20px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid #e4e8e8;
+  border-radius: 22px;
+  background: #fff;
+}
+
+.ssa-enrol-form {
+  display: grid;
+  width: min(100%, 340px);
+  flex: 0 0 min(100%, 340px);
+  gap: 10px;
+}
+
+.ssa-enrol-form label {
+  display: grid;
+  gap: 5px;
+  color: #66778C;
+  font-size: 8px;
+}
+
+.ssa-enrol-form input {
+  width: 100%;
+  height: 35px;
+  padding: 0 10px;
+  border: 1px solid #DDE4EA;
+  border-radius: 7px;
+  background: #F8FAFC;
+  color: #314760;
+  font-size: 9px;
+}
+
+.ssa-enrol-form small {
+  color: #8290A2;
+  font-size: 8px;
+}
+
+.ssa-enrol-badge.inactive {
+  color: #B05E34;
+}
+
+.ssa-media-tab-heading h2,
+.ssa-enrol-panel h2 {
+  margin: 8px 0;
+  color: #0B1F3F;
+  font-size: 19px;
+}
+
+.ssa-media-tab-heading p,
+.ssa-enrol-panel p {
+  max-width: 650px;
+  color: #71808e;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.ssa-media-tab > .ssa-button {
+  margin-top: 15px;
+}
+
+.ssa-enrol-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ssa-enrol-panel > div {
+  min-width: 0;
+}
+
+.ssa-enrol-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #328d73;
+  font-size: 8px;
+}
+
+.ssa-detail-copy h2 em {
+  color: #EE5B00;
+}
+
+.ssa-quiz-empty svg {
+  flex: 0 0 auto;
+}
+
+.ssa-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #EEF2F8;
+  background: #0B1F3F;
+}
+
+.ssa-fullscreen-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 68px;
+  padding: 0 clamp(16px, 4vw, 48px);
+  border-bottom: 1px solid #ffffff18;
+  background: #0B1F3F;
+}
+
+.ssa-fullscreen-menu,
+.ssa-fullscreen-close,
+.ssa-fullscreen-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  background: transparent;
+  color: #EEF2F8;
+}
+
+.ssa-fullscreen-menu {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffffff24;
+  border-radius: 10px;
+}
+
+.ssa-fullscreen-brand {
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.ssa-fullscreen-brand .ssa-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.ssa-fullscreen-brand b {
+  font-size: 13px;
+}
+
+.ssa-fullscreen-brand i {
+  color: #9AA7BC;
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 1px;
+}
+
+.ssa-fullscreen-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  color: #9AA7BC;
+  font-size: 10px;
+}
+
+.ssa-fullscreen-location span,
+.ssa-fullscreen-location b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ssa-fullscreen-location b {
+  color: #EEF2F8;
+}
+
+.ssa-fullscreen-close {
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 8px 11px;
+  color: #EEF2F8;
+  font-size: 10px;
+}
+
+.ssa-fullscreen-progress {
+  height: 3px;
+  background: #ffffff13;
+}
+
+.ssa-fullscreen-progress span {
+  display: block;
+  height: 100%;
+  background: #EE5B00;
+  transition: width 180ms ease;
+}
+
+.ssa-fullscreen-main {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 38px 22px 55px;
+}
+
+.ssa-fullscreen-content {
+  width: min(100%, 850px);
+  margin: 0 auto;
+}
+
+.ssa-fullscreen-eyebrow,
+.ssa-fullscreen-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #9AA7BC;
+  font-size: 9px;
+}
+
+.ssa-fullscreen-eyebrow > span {
+  color: #22D3EE;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ssa-fullscreen-eyebrow i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #EE5B00;
+}
+
+.ssa-fullscreen-title {
+  justify-content: space-between;
+  margin-top: 32px;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.ssa-fullscreen-content > h1 {
+  margin: 12px 0 24px;
+  color: #EEF2F8;
+  font-size: clamp(26px, 4vw, 38px);
+  letter-spacing: -1px;
+}
+
+.ssa-fullscreen .ssa-type-pill {
+  color: #22D3EE;
+  background: #22D3EE18;
+}
+
+.ssa-fullscreen .ssa-viewer-panel,
+.ssa-fullscreen .ssa-render-media,
+.ssa-fullscreen .ssa-activity,
+.ssa-fullscreen .ssa-quiz-view,
+.ssa-fullscreen .ssa-render-text,
+.ssa-fullscreen .ssa-render-image {
+  color: #EEF2F8;
+  background: #122A52;
+  border-color: #ffffff20;
+}
+
+.ssa-fullscreen .ssa-viewer-panel {
+  padding: 22px;
+}
+
+.ssa-fullscreen .ssa-render-text > p,
+.ssa-fullscreen .ssa-viewer-heading h2,
+.ssa-fullscreen .ssa-viewer-heading p,
+.ssa-fullscreen .ssa-render-media b,
+.ssa-fullscreen .ssa-render-media p,
+.ssa-fullscreen .ssa-render-media small,
+.ssa-fullscreen .ssa-question b,
+.ssa-fullscreen .ssa-question label,
+.ssa-fullscreen .ssa-quiz-view > p {
+  color: #EEF2F8;
+}
+
+.ssa-fullscreen .ssa-question,
+.ssa-fullscreen .ssa-activity textarea,
+.ssa-fullscreen .ssa-quiz-view textarea {
+  border-color: #ffffff24;
+  background: #0B1F3F;
+  color: #EEF2F8;
+}
+
+.ssa-fullscreen-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.ssa-fullscreen-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.ssa-fullscreen-pagination button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #122A52;
+  color: #EEF2F8;
+  font-size: 10px;
+}
+
+.ssa-fs-drawer-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: #020a18a8;
+}
+
+.ssa-fs-drawer {
+  display: flex;
+  flex-direction: column;
+  width: min(390px, 90vw);
+  height: 100%;
+  overflow: hidden;
+  border-right: 1px solid #ffffff20;
+  background: #0B1F3F;
+  box-shadow: 20px 0 60px #0006;
+}
+
+.ssa-fs-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 18px;
+  border-bottom: 1px solid #ffffff1a;
+}
+
+.ssa-fs-drawer-head > span {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ssa-fs-drawer-head small {
+  color: #22D3EE;
+  font-size: 8px;
+  letter-spacing: 1.3px;
+}
+
+.ssa-fs-drawer-head b {
+  overflow: hidden;
+  color: #EEF2F8;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ssa-fs-drawer-head button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #ffffff24;
+  border-radius: 8px;
+  background: transparent;
+  color: #EEF2F8;
+}
+
+.ssa-fs-outline {
+  overflow-y: auto;
+  padding: 9px 12px 24px;
+}
+
+.ssa-fs-module {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 6px 8px;
+  color: #EEF2F8;
+}
+
+.ssa-fs-module > span {
+  color: #22D3EE;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.ssa-fs-module b {
+  font-size: 10px;
+}
+
+.ssa-fs-chapter {
+  margin-left: 15px;
+  padding: 3px 0 6px 11px;
+  border-left: 1px solid #ffffff20;
+}
+
+.ssa-fs-chapter > b {
+  display: block;
+  padding: 7px 4px;
+  color: #9AA7BC;
+  font-size: 8px;
+}
+
+.ssa-fs-chapter > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #B9C4D5;
+  text-align: left;
+  font-size: 9px;
+}
+
+.ssa-fs-chapter > button > span:first-child {
+  display: grid;
+  width: 18px;
+  place-items: center;
+  color: #9AA7BC;
+}
+
+.ssa-fs-chapter > button.active {
+  background: #122A52;
+  color: #EEF2F8;
+}
+
+.ssa-fs-chapter > button.active > span:first-child {
+  color: #22D3EE;
+}
+
+.ssa-current-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #EE5B00;
+}
+
+.ssa-locked-content {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 40px 18px;
+  border: 1px solid #e6e9ed;
+  border-radius: 12px;
+  background: #fff;
+  color: #556878;
+  text-align: center;
+}
+
+.ssa-locked-content > svg {
+  color: #EE5B00;
+}
+
+.ssa-locked-content b {
+  color: #203b50;
+  font-size: 12px;
+}
+
+.ssa-locked-content > span {
+  max-width: 390px;
+  color: #7d8a95;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.ssa-fullscreen .ssa-locked-content {
+  border-color: #ffffff24;
+  background: #122A52;
+}
+
+.ssa-fullscreen .ssa-locked-content b,
+.ssa-fullscreen .ssa-locked-content > span {
+  color: #EEF2F8;
+}
+
+.ssa-quiz-empty {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px dashed #b6c4ca;
+  border-radius: 9px;
+  color: #758592;
+  font-size: 9px;
+}
+
+.ssa-quiz-empty b {
+  color: #526b7a;
+}
+
+@media (max-width: 680px) {
+  .ssa-brand b {
+    font-size: 9px;
+    letter-spacing: .2px;
+  }
+
+  .ssa-brand small {
+    font-size: 6px;
+    letter-spacing: .6px;
+  }
+
+  .ssa-course-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ssa-card-art {
+    height: 165px;
+  }
+
+  .ssa-card-body {
+    padding: 16px;
+  }
+
+  .ssa-course-metrics > div {
+    padding: 11px 9px;
+  }
+
+  .ssa-course-metrics b {
+    font-size: 10px;
+  }
+
+  .ssa-course-metrics span {
+    font-size: 7px;
+  }
+
+  .ssa-enrol-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ssa-detail-hero {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ssa-detail-hero-copy {
+    max-width: 100%;
+  }
+
+  .ssa-detail-hero .ssa-media-panel {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .ssa-syllabus-heading,
+  .ssa-content-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ssa-syllabus-module > summary,
+  .ssa-syllabus-chapter > summary {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .ssa-syllabus-section > summary {
+    flex-wrap: wrap;
+  }
+
+  .ssa-syllabus-section-content {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-left: 12px;
+  }
+
+  .ssa-capstone-grid,
+  .ssa-skills-careers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ssa-enrol-form {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .ssa-fullscreen-header {
+    gap: 9px;
+    min-height: 60px;
+    padding: 0 12px;
+  }
+
+  .ssa-fullscreen-brand b {
+    display: none;
+  }
+
+  .ssa-fullscreen-location {
+    font-size: 8px;
+  }
+
+  .ssa-fullscreen-close {
+    padding: 8px;
+  }
+
+  .ssa-fullscreen-close span {
+    display: none;
+  }
+
+  .ssa-fullscreen-main {
+    padding: 25px 14px 40px;
+  }
+}
