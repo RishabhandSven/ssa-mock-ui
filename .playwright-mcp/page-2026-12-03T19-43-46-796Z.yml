@@ -1,0 +1,186 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - button "Subhanu Skill Academy home" [ref=e5] [cursor=pointer]:
+      - generic [ref=e6]: S
+      - generic [ref=e7]:
+        - generic [ref=e8]: SUBHANU SKILL ACADEMY
+        - generic [ref=e9]: SSA · IT TRAINING & INTERNSHIPS
+    - navigation [ref=e10]:
+      - button "Explore courses" [ref=e11] [cursor=pointer]
+      - button "My learning" [ref=e12] [cursor=pointer]
+      - button "LMS Studio" [active] [ref=e13] [cursor=pointer]
+    - generic [ref=e14]:
+      - button "Program Manager" [ref=e16] [cursor=pointer]
+      - button "Reset demo" [ref=e20] [cursor=pointer]
+      - button "AS" [ref=e24] [cursor=pointer]
+      - button "Open navigation" [ref=e25] [cursor=pointer]
+  - main [ref=e27]:
+    - generic [ref=e1146]:
+      - complementary [ref=e1147]:
+        - generic [ref=e1148]: LEARNING MANAGEMENT
+        - button "Overview" [ref=e1149] [cursor=pointer]
+        - button "Courses" [ref=e1155] [cursor=pointer]
+        - button "Curriculum" [ref=e1158] [cursor=pointer]
+        - button "People" [ref=e1163] [cursor=pointer]
+        - button "Enrollments" [ref=e1169] [cursor=pointer]
+        - button "Imports" [ref=e1173] [cursor=pointer]
+        - button "Assignments 1" [ref=e1177] [cursor=pointer]:
+          - text: Assignments
+          - generic [ref=e1181]: "1"
+        - button "Clients" [ref=e1182] [cursor=pointer]
+        - button "Audit log" [ref=e1187] [cursor=pointer]
+        - generic [ref=e1191]:
+          - text: Need a hand?
+          - button "Help & support" [ref=e1195] [cursor=pointer]
+      - generic [ref=e1196]:
+        - generic [ref=e1198]:
+          - generic [ref=e1199]: SUBHANU SKILL ACADEMY · LMS STUDIO
+          - heading "LMS Studio" [level=1] [ref=e1200]
+          - paragraph [ref=e1201]: A clear view of your technology pathways, courses, and learner progress.
+        - generic [ref=e1202]:
+          - generic [ref=e1203]:
+            - generic [ref=e1204]:
+              - text: Active learners
+              - generic [ref=e1205]: "03"
+              - text: SSA learning community
+            - generic [ref=e1213]:
+              - text: Published pathways
+              - generic [ref=e1214]: "06"
+              - text: SSA learning community
+            - generic [ref=e1219]:
+              - text: Active enrollments
+              - generic [ref=e1220]: "03"
+              - text: SSA learning community
+            - generic [ref=e1226]:
+              - text: Submissions to review
+              - generic [ref=e1227]: "01"
+              - text: SSA learning community
+          - generic [ref=e1233]:
+            - generic [ref=e1234]:
+              - generic [ref=e1235]:
+                - generic [ref=e1236]:
+                  - heading "SSA learning pathways" [level=2] [ref=e1237]
+                  - paragraph [ref=e1238]: Current course activity
+                - button "Manage courses" [ref=e1239] [cursor=pointer]
+              - generic [ref=e1242]:
+                - generic [ref=e1246]:
+                  - generic [ref=e1247]: Python Programming
+                  - generic [ref=e1248]: 124 learners · Python Programming
+                - generic [ref=e1249]: Published
+              - generic [ref=e1250]:
+                - generic [ref=e1254]:
+                  - generic [ref=e1255]: Agentic AI & Swarms
+                  - generic [ref=e1256]: 86 learners · Artificial Intelligence
+                - generic [ref=e1257]: Published
+              - generic [ref=e1258]:
+                - generic [ref=e1262]:
+                  - generic [ref=e1263]: DevSecOps & Cloud
+                  - generic [ref=e1264]: 97 learners · Cloud & Security
+                - generic [ref=e1265]: Published
+              - generic [ref=e1266]:
+                - generic [ref=e1270]:
+                  - generic [ref=e1271]: Data Analytics
+                  - generic [ref=e1272]: 143 learners · Data Analytics
+                - generic [ref=e1273]: Published
+            - generic [ref=e1274]:
+              - generic [ref=e1276]:
+                - heading "Needs your attention" [level=2] [ref=e1277]
+                - paragraph [ref=e1278]: Keep your learners moving forward
+              - button "1 assignments ready for review Share feedback with your learners" [ref=e1282] [cursor=pointer]:
+                - generic [ref=e1287]:
+                  - generic [ref=e1288]: 1 assignments ready for review
+                  - generic [ref=e1289]: Share feedback with your learners
+              - button "1 paused enrollment(s) Reactivate while preserving progress" [ref=e1292] [cursor=pointer]:
+                - generic [ref=e1299]:
+                  - generic [ref=e1300]: 1 paused enrollment(s)
+                  - generic [ref=e1301]: Reactivate while preserving progress
+              - button "Audit trail is up to date 1 immutable activity records" [ref=e1304] [cursor=pointer]:
+                - generic [ref=e1309]:
+                  - generic [ref=e1310]: Audit trail is up to date
+                  - generic [ref=e1311]: 1 immutable activity records
+          - generic [ref=e1314]:
+            - generic [ref=e1315]:
+              - generic [ref=e1316]:
+                - heading "StellarX v3.3 data model" [level=2] [ref=e1317]
+                - paragraph [ref=e1318]: All 19 named tables · local demo records
+              - generic [ref=e1319]: CLIENT-SIDE ONLY
+            - generic [ref=e1320]:
+              - generic [ref=e1321]:
+                - generic [ref=e1322]: Clients
+                - code [ref=e1323]: clients
+                - generic [ref=e1324]: "2"
+              - generic [ref=e1325]:
+                - generic [ref=e1326]: Academic grades
+                - code [ref=e1327]: academic_grades
+                - generic [ref=e1328]: "4"
+              - generic [ref=e1329]:
+                - generic [ref=e1330]: Categories
+                - code [ref=e1331]: categories
+                - generic [ref=e1332]: "6"
+              - generic [ref=e1333]:
+                - generic [ref=e1334]: Programs
+                - code [ref=e1335]: programs
+                - generic [ref=e1336]: "6"
+              - generic [ref=e1337]:
+                - generic [ref=e1338]: Batches
+                - code [ref=e1339]: batches
+                - generic [ref=e1340]: "2"
+              - generic [ref=e1341]:
+                - generic [ref=e1342]: Users
+                - code [ref=e1343]: users
+                - generic [ref=e1344]: "7"
+              - generic [ref=e1345]:
+                - generic [ref=e1346]: Courses
+                - code [ref=e1347]: courses
+                - generic [ref=e1348]: "6"
+              - generic [ref=e1349]:
+                - generic [ref=e1350]: Modules
+                - code [ref=e1351]: modules
+                - generic [ref=e1352]: "7"
+              - generic [ref=e1353]:
+                - generic [ref=e1354]: Chapters
+                - code [ref=e1355]: chapters
+                - generic [ref=e1356]: "8"
+              - generic [ref=e1357]:
+                - generic [ref=e1358]: Sections
+                - code [ref=e1359]: sections
+                - generic [ref=e1360]: "11"
+              - generic [ref=e1361]:
+                - generic [ref=e1362]: Student enrollments
+                - code [ref=e1363]: student_enrollments
+                - generic [ref=e1364]: "4"
+              - generic [ref=e1365]:
+                - generic [ref=e1366]: Student batches
+                - code [ref=e1367]: student_batches
+                - generic [ref=e1368]: "3"
+              - generic [ref=e1369]:
+                - generic [ref=e1370]: Batch course enrollments
+                - code [ref=e1371]: batch_course_enrollments
+                - generic [ref=e1372]: "2"
+              - generic [ref=e1373]:
+                - generic [ref=e1374]: MCQ questions
+                - code [ref=e1375]: mcq_questions
+                - generic [ref=e1376]: "2"
+              - generic [ref=e1377]:
+                - generic [ref=e1378]: Bulk import batches
+                - code [ref=e1379]: bulk_import_batches
+                - generic [ref=e1380]: "1"
+              - generic [ref=e1381]:
+                - generic [ref=e1382]: Audit logs
+                - code [ref=e1383]: audit_logs
+                - generic [ref=e1384]: "1"
+              - generic [ref=e1385]:
+                - generic [ref=e1386]: Assignments
+                - code [ref=e1387]: assignments
+                - generic [ref=e1388]: "2"
+              - generic [ref=e1389]:
+                - generic [ref=e1390]: Assignment assets
+                - code [ref=e1391]: assignment_assets
+                - generic [ref=e1392]: "2"
+              - generic [ref=e1393]:
+                - generic [ref=e1394]: Assignment submissions
+                - code [ref=e1395]: assignment_submissions
+                - generic [ref=e1396]: "2"
+          - generic [ref=e1397]:
+            - text: SSA LMS · StellarX v3.3 mock workspace
+            - generic [ref=e1398]: 19 client-side data tables

@@ -1362,3 +1362,2316 @@
     padding: 25px 14px 40px;
   }
 }
+
+/* SSA dark-navy visual theme */
+.ssa-app {
+  --ink: #EEF2F8;
+  --muted: #9AA7BC;
+  --paper: #0B1F3F;
+  --orange: #EE5B00;
+  --navy: #071734;
+  --cyan: #22D3EE;
+  --card: #122A52;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 75% 0%, rgba(24, 53, 100, .32), transparent 42%),
+    #0B1F3F;
+  color: #EEF2F8;
+  font-family: Inter, "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 15px;
+}
+
+.ssa-app h1,
+.ssa-app h2,
+.ssa-app h3,
+.ssa-app .ssa-brand b,
+.ssa-app .ssa-fullscreen-brand b {
+  font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+}
+
+.ssa-topbar {
+  height: 78px;
+  padding-inline: clamp(18px, 5vw, 76px);
+  border-bottom: 1px solid rgba(154, 167, 188, .22);
+  background: rgba(7, 23, 52, .97);
+  box-shadow: 0 8px 26px rgba(2, 10, 25, .16);
+  backdrop-filter: blur(18px);
+}
+
+.ssa-brand {
+  color: #EEF2F8;
+}
+
+.ssa-brand b {
+  color: #EEF2F8;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .45px;
+}
+
+.ssa-brand small {
+  color: #9AA7BC;
+  font-size: 8px;
+  letter-spacing: 1.15px;
+}
+
+.ssa-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #22D3EE, #1689C7 65%, #183564);
+  color: #071734;
+  box-shadow: 0 5px 20px rgba(34, 211, 238, .24);
+}
+
+.ssa-mainnav {
+  gap: clamp(12px, 2.8vw, 30px);
+}
+
+.ssa-mainnav button {
+  color: #B5C2D5;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color .18s ease;
+}
+
+.ssa-mainnav button:hover,
+.ssa-mainnav button.active {
+  color: #EEF2F8;
+}
+
+.ssa-mainnav button.active:after {
+  height: 3px;
+  background: #22D3EE;
+  box-shadow: 0 0 12px rgba(34, 211, 238, .35);
+}
+
+.ssa-role,
+.ssa-reset,
+.ssa-avatar,
+.ssa-menu-button {
+  color: #EEF2F8;
+}
+
+.ssa-role,
+.ssa-reset {
+  min-height: 38px;
+  border: 1px solid rgba(154, 167, 188, .22);
+  border-radius: 999px;
+  background: #122A52;
+}
+
+.ssa-role {
+  padding-inline: 14px;
+  font-size: 12px;
+}
+
+.ssa-role:hover,
+.ssa-reset:hover {
+  border-color: rgba(34, 211, 238, .65);
+  background: #183564;
+  color: #FFFFFF;
+}
+
+.ssa-reset {
+  padding-inline: 14px;
+  color: #D7E0EE;
+  font-size: 11px;
+}
+
+.ssa-avatar {
+  border: 1px solid rgba(34, 211, 238, .4);
+  background: #183564;
+  color: #B5F5FB;
+}
+
+.ssa-menu-button {
+  border: 1px solid rgba(154, 167, 188, .22);
+  border-radius: 10px;
+}
+
+.ssa-main {
+  min-height: calc(100vh - 78px);
+  background: transparent;
+}
+
+.ssa-catalog {
+  max-width: 1480px;
+}
+
+.ssa-hero {
+  min-height: 470px;
+  height: auto;
+  border: 1px solid rgba(154, 167, 188, .18);
+  border-top: 0;
+  border-radius: 0 0 24px 24px;
+  background:
+    radial-gradient(ellipse at 78% 45%, rgba(34, 211, 238, .14), transparent 34%),
+    radial-gradient(ellipse at 90% 100%, rgba(238, 91, 0, .13), transparent 38%),
+    linear-gradient(112deg, #071734 0%, #0B1F3F 54%, #122A52 100%);
+}
+
+.ssa-hero:before {
+  background: linear-gradient(100deg, rgba(7, 23, 52, .16), rgba(11, 31, 63, .18) 48%, rgba(18, 42, 82, .05));
+}
+
+.ssa-hero:after {
+  background: radial-gradient(ellipse, rgba(34, 211, 238, .13), transparent 60%);
+}
+
+.ssa-hero-copy {
+  max-width: 700px;
+  padding-top: 78px;
+  padding-bottom: 72px;
+}
+
+.ssa-hero .ssa-kicker {
+  color: #B5F5FB;
+  font-size: 10px;
+}
+
+.ssa-hero h1 {
+  max-width: 740px;
+  margin: 22px 0 17px;
+  color: #EEF2F8;
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 900;
+  letter-spacing: -2.6px;
+  line-height: 1.04;
+}
+
+.ssa-hero h1 em {
+  color: #22D3EE;
+}
+
+.ssa-hero-copy > p {
+  max-width: 540px;
+  color: #B8C5D8;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.ssa-hero-actions {
+  margin-top: 28px;
+}
+
+.ssa-hero-foot {
+  color: #9AA7BC;
+  font-size: 9px;
+}
+
+.ssa-art-ring {
+  border-color: rgba(154, 167, 188, .26);
+}
+
+.ssa-art-circle {
+  border: 1px solid rgba(34, 211, 238, .45);
+  background:
+    radial-gradient(circle at 30% 26%, #8CF4FA 0%, #22D3EE 20%, #176B9C 55%, #122A52 82%);
+  box-shadow: 0 0 78px rgba(34, 211, 238, .25), inset -15px -18px 30px rgba(7, 23, 52, .55);
+  color: #FFFFFF;
+}
+
+.ssa-impact-strip {
+  border-bottom-color: rgba(154, 167, 188, .22);
+}
+
+.ssa-impact-strip > div > b {
+  color: #22D3EE;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.ssa-impact-strip > div > span,
+.ssa-impact-strip .ssa-impact-note {
+  color: #B1BED1;
+  font-size: 12px;
+}
+
+.ssa-impact-strip .ssa-impact-note {
+  color: #EEF2F8;
+  font-weight: 700;
+}
+
+.ssa-impact-note em {
+  color: #FB923C;
+}
+
+.ssa-catalog-section {
+  padding-block: 66px 72px;
+}
+
+.ssa-section-heading .ssa-kicker,
+.ssa-section-heading .ssa-kicker {
+  color: #22D3EE;
+}
+
+.ssa-section-heading h2 {
+  color: #EEF2F8;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -1.6px;
+}
+
+.ssa-section-heading p {
+  max-width: 760px;
+  color: #9AA7BC;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.ssa-total {
+  border-color: rgba(154, 167, 188, .22);
+  background: rgba(18, 42, 82, .65);
+  color: #B8C5D8;
+  font-size: 10px;
+}
+
+.ssa-catalog-tools {
+  margin-block: 24px 22px;
+}
+
+.ssa-search {
+  max-width: 560px;
+  height: 48px;
+  border-color: rgba(154, 167, 188, .28);
+  background: #071734;
+  color: #9AA7BC;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+}
+
+.ssa-search:focus-within {
+  border-color: #22D3EE;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, .1);
+}
+
+.ssa-search input {
+  color: #EEF2F8;
+  font-size: 13px;
+}
+
+.ssa-search input::placeholder {
+  color: #9AA7BC;
+}
+
+.ssa-categories {
+  gap: 8px;
+  padding-top: 14px;
+}
+
+.ssa-categories button {
+  padding: 8px 13px;
+  border-color: rgba(154, 167, 188, .22);
+  background: #122A52;
+  color: #B8C5D8;
+  font-size: 10px;
+  font-weight: 600;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+}
+
+.ssa-categories button:hover,
+.ssa-categories button.active {
+  border-color: #22D3EE;
+  background: #183564;
+  color: #FFFFFF;
+}
+
+.ssa-course-grid {
+  gap: 22px;
+}
+
+.ssa-course-card {
+  border: 1px solid rgba(154, 167, 188, .22);
+  border-radius: 22px;
+  background: #122A52;
+  box-shadow: 0 10px 28px rgba(2, 10, 25, .16);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.ssa-course-card:hover {
+  border-color: rgba(34, 211, 238, .58);
+  box-shadow: 0 18px 42px rgba(2, 10, 25, .3);
+}
+
+.ssa-card-click {
+  color: #EEF2F8;
+}
+
+.ssa-card-art {
+  height: 205px;
+  background-color: #071734;
+}
+
+.ssa-card-art:before,
+.ssa-card-art:after,
+.ssa-card-orbit {
+  border-color: rgba(154, 167, 188, .28);
+}
+
+.ssa-card-glyph {
+  background: rgba(34, 211, 238, .14);
+  border-color: rgba(34, 211, 238, .45);
+  color: #B5F5FB;
+}
+
+.ssa-card-art > span {
+  border-color: rgba(34, 211, 238, .4);
+  background: rgba(7, 23, 52, .78);
+  color: #B5F5FB;
+  font-size: 9px;
+}
+
+.ssa-card-art-caption {
+  color: rgba(238, 242, 248, .72);
+  font-size: 8px;
+}
+
+.ssa-card-body {
+  padding: 20px 21px 19px;
+  background: #122A52;
+}
+
+.ssa-card-badges > span {
+  border: 1px solid rgba(154, 167, 188, .22);
+  background: #183564;
+  color: #D5E0F0;
+  font-size: 10px;
+}
+
+.ssa-card-badges > span:first-child {
+  border-color: rgba(251, 146, 60, .35);
+  background: rgba(238, 91, 0, .13);
+  color: #FB923C;
+}
+
+.ssa-card-body h3 {
+  margin-top: 14px;
+  color: #EEF2F8;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.45px;
+  line-height: 1.3;
+  transition: color .18s ease;
+}
+
+.ssa-course-card:hover .ssa-card-body h3 {
+  color: #EE5B00;
+}
+
+.ssa-card-body > p {
+  color: #B0BDD0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ssa-card-chips > span,
+.ssa-skill-tags > span {
+  border-color: rgba(154, 167, 188, .22);
+  background: rgba(7, 23, 52, .38);
+  color: #C4D0E0;
+  font-size: 10px;
+}
+
+.ssa-card-chips > span:last-child {
+  border-color: rgba(34, 211, 238, .35);
+  background: rgba(34, 211, 238, .1);
+  color: #8DEBF3;
+}
+
+.ssa-skill-tags > span {
+  border-color: transparent;
+  background: rgba(24, 53, 100, .72);
+  color: #AEBBD0;
+}
+
+.ssa-card-bottom {
+  border-top-color: rgba(154, 167, 188, .18);
+  color: #9AA7BC;
+  font-size: 10px;
+}
+
+.ssa-card-bottom b {
+  color: #FB923C;
+  font-size: 11px;
+}
+
+.ssa-quote {
+  border: 1px solid rgba(154, 167, 188, .2);
+  border-radius: 22px;
+  background: linear-gradient(125deg, #122A52, #071734);
+}
+
+.ssa-quote-mark {
+  color: #22D3EE;
+}
+
+.ssa-quote blockquote {
+  color: #EEF2F8;
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 700;
+}
+
+.ssa-quote-by {
+  color: #9AA7BC;
+}
+
+.ssa-footer {
+  border-top-color: rgba(154, 167, 188, .22);
+  color: #9AA7BC;
+  font-size: 10px;
+}
+
+.ssa-footer > b {
+  color: #EEF2F8;
+  font-size: 12px;
+}
+
+.ssa-footer > b i {
+  color: #22D3EE;
+}
+
+.ssa-featured-chip {
+  border: 1px solid rgba(34, 211, 238, .32);
+  background: #122A52;
+  color: #EEF2F8;
+  box-shadow: 0 8px 25px rgba(2, 10, 25, .35);
+}
+
+.ssa-featured-chip svg:first-child {
+  color: #22D3EE;
+}
+
+/* Course detail: banner, metrics, tab strip, and panels */
+.ssa-detail-page {
+  color: #EEF2F8;
+}
+
+.ssa-breadcrumb,
+.ssa-breadcrumb button {
+  color: #9AA7BC;
+  font-size: 11px;
+}
+
+.ssa-breadcrumb button:hover {
+  color: #22D3EE;
+}
+
+.ssa-detail-hero {
+  border: 1px solid rgba(154, 167, 188, .22);
+  background-color: #0B1F3F;
+  box-shadow: 0 16px 40px rgba(2, 10, 25, .2);
+}
+
+.ssa-detail-hero[class*="ssa-cover-"] {
+  background:
+    radial-gradient(ellipse at 82% 25%, rgba(34, 211, 238, .14), transparent 38%),
+    radial-gradient(ellipse at 18% 100%, rgba(238, 91, 0, .1), transparent 44%),
+    linear-gradient(120deg, #071734, #0B1F3F 58%, #122A52);
+}
+
+.ssa-detail-hero:after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 30%, rgba(34, 211, 238, .12), transparent 42%);
+  content: "";
+  pointer-events: none;
+}
+
+.ssa-detail-hero-copy h1 {
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  line-height: 1.08;
+}
+
+.ssa-detail-hero-copy > p {
+  color: #B8C5D8;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.ssa-course-badges > span {
+  border-color: rgba(154, 167, 188, .25);
+  background: rgba(7, 23, 52, .55);
+  color: #D9E3F0;
+  font-size: 10px;
+}
+
+.ssa-course-badges > span:first-child {
+  border-color: rgba(34, 211, 238, .4);
+  background: rgba(34, 211, 238, .12);
+  color: #B5F5FB;
+}
+
+.ssa-course-badges .ssa-live-course {
+  border-color: rgba(16, 185, 129, .42);
+  background: rgba(16, 185, 129, .13);
+  color: #6EE7B7;
+}
+
+.ssa-detail-hero .ssa-media-panel {
+  border: 1px solid rgba(154, 167, 188, .24);
+  background: #122A52;
+  box-shadow: 0 18px 45px rgba(2, 10, 25, .32);
+}
+
+.ssa-detail-hero .ssa-media-panel-copy h2 {
+  color: #EEF2F8;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ssa-detail-hero .ssa-media-panel-copy p {
+  color: #B0BDD0;
+  font-size: 11px;
+}
+
+.ssa-detail-hero .ssa-media-panel-copy small {
+  color: #9AA7BC;
+}
+
+.ssa-course-metrics {
+  border-color: rgba(154, 167, 188, .22);
+  border-radius: 18px;
+  background: #122A52;
+  box-shadow: 0 8px 24px rgba(2, 10, 25, .16);
+}
+
+.ssa-course-metrics > div {
+  border-right-color: rgba(154, 167, 188, .18);
+}
+
+.ssa-course-metrics span {
+  color: #9AA7BC;
+  font-size: 10px;
+}
+
+.ssa-course-metrics b {
+  color: #EEF2F8;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ssa-course-tabs {
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid rgba(154, 167, 188, .2);
+  border-radius: 999px;
+  background: #071734;
+}
+
+.ssa-course-tabs button {
+  min-height: 40px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  color: #9AA7BC;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+.ssa-course-tabs button:hover {
+  background: #122A52;
+  color: #EEF2F8;
+}
+
+.ssa-course-tabs button.active {
+  background: #183564;
+  color: #B5F5FB;
+}
+
+.ssa-course-tabs button.active::after {
+  display: none;
+}
+
+.ssa-syllabus-heading h2,
+.ssa-content-heading h2,
+.ssa-media-tab-heading h2,
+.ssa-enrol-panel h2 {
+  color: #EEF2F8;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.ssa-syllabus-heading p,
+.ssa-content-heading p,
+.ssa-media-tab-heading p,
+.ssa-enrol-panel p {
+  color: #9AA7BC;
+  font-size: 12px;
+}
+
+.ssa-syllabus-heading > span {
+  border-color: rgba(154, 167, 188, .22);
+  background: #122A52;
+  color: #B8C5D8;
+  font-size: 9px;
+}
+
+.ssa-syllabus-module,
+.ssa-detail-content-panel,
+.ssa-media-tab,
+.ssa-enrol-panel,
+.ssa-outline-card,
+.ssa-viewer-panel {
+  border-color: rgba(154, 167, 188, .22);
+  background: #122A52;
+  color: #EEF2F8;
+  box-shadow: 0 8px 24px rgba(2, 10, 25, .15);
+}
+
+.ssa-syllabus-module {
+  border-radius: 18px;
+}
+
+.ssa-syllabus-module > summary {
+  background: #122A52;
+}
+
+.ssa-syllabus-module > summary > b,
+.ssa-syllabus-chapter > summary > b,
+.ssa-capstone-card h3,
+.ssa-outcome-card h3 {
+  color: #EEF2F8;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ssa-syllabus-number,
+.ssa-syllabus-chapter > summary > span:first-child,
+.ssa-syllabus-section-index {
+  color: #22D3EE;
+}
+
+.ssa-syllabus-module > summary > small,
+.ssa-syllabus-chapter > summary > small,
+.ssa-syllabus-section > summary > small {
+  color: #9AA7BC;
+}
+
+.ssa-syllabus-module-content {
+  background: #122A52;
+}
+
+.ssa-syllabus-chapter {
+  border-color: rgba(154, 167, 188, .18);
+  background: #0B1F3F;
+}
+
+.ssa-syllabus-section {
+  border-color: rgba(154, 167, 188, .16);
+  background: #122A52;
+}
+
+.ssa-syllabus-section > summary > b {
+  color: #DCE5F2;
+  font-size: 11px;
+}
+
+.ssa-syllabus-section-content {
+  border-top-color: rgba(154, 167, 188, .18);
+  background: #102649;
+}
+
+.ssa-syllabus-section-content > p,
+.ssa-capstone-card > p,
+.ssa-outcome-card > p,
+.ssa-capstone-card > div:last-child span {
+  color: #AAB8CB;
+  font-size: 11px;
+}
+
+.ssa-detail-content-panel {
+  border-radius: 22px;
+}
+
+.ssa-capstone-card,
+.ssa-outcome-card {
+  border-color: rgba(154, 167, 188, .2);
+  border-radius: 16px;
+  background: #0B1F3F;
+}
+
+.ssa-capstone-index {
+  color: #FB923C;
+  font-size: 9px;
+}
+
+.ssa-capstone-icon {
+  border: 1px solid rgba(34, 211, 238, .25);
+  background: rgba(34, 211, 238, .12);
+  color: #22D3EE;
+}
+
+.ssa-capstone-card > div:last-child {
+  border-top-color: rgba(154, 167, 188, .18);
+}
+
+.ssa-capstone-card > div:last-child b {
+  color: #C6D3E4;
+  font-size: 10px;
+}
+
+.ssa-outcome-tags span {
+  border-color: rgba(34, 211, 238, .3);
+  background: rgba(34, 211, 238, .1);
+  color: #B5F5FB;
+  font-size: 10px;
+}
+
+.ssa-outcome-card li {
+  color: #D0DBE9;
+  font-size: 11px;
+}
+
+.ssa-outcome-card li svg,
+.ssa-enrol-badge {
+  color: #10B981;
+}
+
+.ssa-media-panel {
+  border-color: rgba(154, 167, 188, .22);
+  background: #122A52;
+}
+
+.ssa-media-panel-copy h2 {
+  color: #EEF2F8;
+}
+
+.ssa-media-panel-copy p {
+  color: #B0BDD0;
+}
+
+.ssa-media-panel-copy small {
+  color: #9AA7BC;
+}
+
+.ssa-media-panel-copy .ssa-kicker,
+.ssa-content-heading .ssa-kicker,
+.ssa-syllabus-heading .ssa-kicker,
+.ssa-media-tab-heading .ssa-kicker,
+.ssa-enrol-panel .ssa-kicker {
+  color: #22D3EE;
+}
+
+.ssa-render-media,
+.ssa-render-text,
+.ssa-quiz-view,
+.ssa-activity {
+  border: 1px solid rgba(154, 167, 188, .18);
+  border-radius: 14px;
+  background: #0B1F3F;
+  color: #EEF2F8;
+}
+
+.ssa-render-media b,
+.ssa-render-image b,
+.ssa-question > b,
+.ssa-quiz-empty b {
+  color: #EEF2F8;
+}
+
+.ssa-render-media p,
+.ssa-render-image p,
+.ssa-render-text > p,
+.ssa-question label,
+.ssa-quiz-view > p {
+  color: #B0BDD0;
+}
+
+.ssa-render-media small {
+  color: #9AA7BC;
+}
+
+.ssa-media-symbol,
+.ssa-activity-icon {
+  background: #183564;
+  color: #22D3EE;
+}
+
+.ssa-question {
+  border-color: rgba(154, 167, 188, .2);
+  border-radius: 12px;
+  background: #122A52;
+}
+
+.ssa-quiz-empty {
+  border-color: rgba(154, 167, 188, .34);
+  color: #9AA7BC;
+}
+
+.ssa-quiz-empty b {
+  color: #EEF2F8;
+}
+
+.ssa-locked-content {
+  border-color: rgba(154, 167, 188, .22);
+  background: #122A52;
+  color: #B8C5D8;
+}
+
+.ssa-locked-content b {
+  color: #EEF2F8;
+}
+
+.ssa-locked-content > span {
+  color: #9AA7BC;
+}
+
+.ssa-section-completion {
+  border-top-color: rgba(154, 167, 188, .18);
+}
+
+.ssa-section-completion > span {
+  color: #B8C5D8;
+}
+
+.ssa-enrol-form label {
+  color: #B8C5D8;
+  font-size: 10px;
+}
+
+.ssa-enrol-form input,
+.ssa-submit-form textarea,
+.ssa-grade-form textarea,
+.ssa-grade-form input,
+.ssa-modal-fields input:not([type=file]),
+.ssa-modal-fields select,
+.ssa-modal-fields textarea,
+.ssa-tools select,
+.ssa-curriculum-toolbar select,
+.ssa-section-editor select,
+.ssa-activity textarea,
+.ssa-quiz-view textarea {
+  border-color: rgba(154, 167, 188, .26);
+  background: #071734;
+  color: #EEF2F8;
+}
+
+.ssa-enrol-form small {
+  color: #9AA7BC;
+}
+
+/* My learning and LMS Studio share the same dark surface system. */
+.ssa-studio {
+  background: #0B1F3F;
+}
+
+.ssa-studio-sidebar {
+  border-right-color: rgba(154, 167, 188, .2);
+  background: #071734;
+}
+
+.ssa-sidebar-label,
+.ssa-sidebar-bottom,
+.ssa-studio-title p,
+.ssa-studio-sidebar > button {
+  color: #9AA7BC;
+}
+
+.ssa-studio-sidebar > button:hover,
+.ssa-studio-sidebar > button.active {
+  background: #183564;
+  color: #EEF2F8;
+}
+
+.ssa-studio-sidebar > button.active {
+  box-shadow: inset 3px 0 #22D3EE;
+}
+
+.ssa-sidebar-bottom {
+  border-top-color: rgba(154, 167, 188, .2);
+}
+
+.ssa-studio-title h1,
+.ssa-panel-title h2,
+.ssa-import-header h2,
+.ssa-assignment-head h2,
+.ssa-tree-head b,
+.ssa-section-editor h3,
+.ssa-client-grid h3 {
+  color: #EEF2F8;
+}
+
+.ssa-studio-title h1 {
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.ssa-studio-title .ssa-kicker,
+.ssa-section-editor .ssa-kicker {
+  color: #22D3EE;
+}
+
+.ssa-studio-panel,
+.ssa-stat,
+.ssa-curriculum-toolbar,
+.ssa-curriculum-tree,
+.ssa-section-editor,
+.ssa-assignment-card,
+.ssa-import-panel,
+.ssa-audit-panel {
+  border-color: rgba(154, 167, 188, .22);
+  border-radius: 18px;
+  background: #122A52;
+  color: #EEF2F8;
+  box-shadow: 0 9px 26px rgba(2, 10, 25, .17);
+}
+
+.ssa-stat {
+  border-radius: 16px;
+}
+
+.ssa-stat > span,
+.ssa-stat > small,
+.ssa-panel-title p,
+.ssa-overview-course small,
+.ssa-attention-row small,
+.ssa-admin-course-copy > small,
+.ssa-tree-head small,
+.ssa-section-editor p,
+.ssa-tools > span,
+.ssa-tools > b,
+.ssa-curriculum-toolbar label,
+.ssa-curriculum-toolbar > span {
+  color: #9AA7BC;
+}
+
+.ssa-stat > div > b {
+  color: #EEF2F8;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.ssa-stat > div > i,
+.ssa-small-course-icon,
+.ssa-attention-row > span,
+.ssa-upload-symbol,
+.ssa-assignment-icon {
+  border: 1px solid rgba(34, 211, 238, .25);
+  background: rgba(34, 211, 238, .1);
+  color: #22D3EE;
+}
+
+.ssa-overview-course,
+.ssa-attention-row,
+.ssa-admin-course,
+.ssa-tree-head,
+.ssa-import-header,
+.ssa-assignment-head,
+.ssa-tools,
+.ssa-modal-head,
+.ssa-modal-actions,
+.ssa-section-completion {
+  border-color: rgba(154, 167, 188, .18);
+}
+
+.ssa-overview-course b,
+.ssa-attention-row b,
+.ssa-admin-course-copy h3,
+.ssa-person b,
+.ssa-table td b,
+.ssa-submission-copy b {
+  color: #EEF2F8;
+}
+
+.ssa-attention-row {
+  background: #122A52;
+}
+
+.ssa-attention-row:hover,
+.ssa-overview-course:hover {
+  background: #183564;
+}
+
+.ssa-status.status-published,
+.ssa-status.status-active,
+.ssa-status.status-graded {
+  border: 1px solid rgba(16, 185, 129, .28);
+  background: rgba(16, 185, 129, .12);
+  color: #6EE7B7;
+}
+
+.ssa-status.status-draft,
+.ssa-status.status-inactive {
+  border: 1px solid rgba(251, 146, 60, .25);
+  background: rgba(251, 146, 60, .1);
+  color: #FDBA74;
+}
+
+.ssa-status.status-archived,
+.ssa-status.status-submitted {
+  border: 1px solid rgba(34, 211, 238, .25);
+  background: rgba(34, 211, 238, .1);
+  color: #8DEBF3;
+}
+
+.ssa-nav-count {
+  background: rgba(238, 91, 0, .2);
+  color: #FDBA74;
+}
+
+.ssa-tools select,
+.ssa-curriculum-toolbar select,
+.ssa-section-editor select {
+  color: #D6E0EE;
+}
+
+.ssa-tools .ssa-search {
+  background: #071734;
+}
+
+.ssa-admin-course-art {
+  border: 1px solid rgba(154, 167, 188, .22);
+  border-radius: 12px;
+}
+
+.ssa-admin-course-copy p,
+.ssa-soft-label,
+.ssa-client-grid p,
+.ssa-client-grid small {
+  color: #9AA7BC;
+}
+
+.ssa-curriculum-toolbar,
+.ssa-curriculum-tree,
+.ssa-section-editor {
+  border-radius: 18px;
+}
+
+.ssa-tree-level {
+  border-bottom-color: rgba(154, 167, 188, .16);
+}
+
+.ssa-tree-child {
+  border-left-color: rgba(154, 167, 188, .24);
+}
+
+.ssa-tree-row > button:first-child,
+.ssa-tree-row > b,
+.ssa-section-select,
+.ssa-icon-btn {
+  color: #B8C5D8;
+}
+
+.ssa-tree-number {
+  background: rgba(238, 91, 0, .14);
+  color: #FB923C;
+}
+
+.ssa-tree-dot {
+  background: #22D3EE;
+}
+
+.ssa-icon-btn:hover,
+.ssa-section-select:hover {
+  background: #183564;
+  color: #FFFFFF;
+}
+
+.ssa-section-type {
+  border: 1px solid rgba(34, 211, 238, .2);
+  background: rgba(34, 211, 238, .1);
+  color: #22D3EE;
+}
+
+.ssa-table {
+  color: #DCE5F2;
+}
+
+.ssa-table th {
+  background: #071734;
+  color: #9AA7BC;
+}
+
+.ssa-table td {
+  border-top-color: rgba(154, 167, 188, .16);
+  color: #B8C5D8;
+}
+
+.ssa-table code,
+.ssa-person > span,
+.ssa-client-avatar {
+  background: #183564;
+  color: #B5F5FB;
+}
+
+.ssa-row-actions button {
+  color: #9AA7BC;
+}
+
+.ssa-row-actions button:hover {
+  background: #183564;
+  color: #22D3EE;
+}
+
+.ssa-import-header p,
+.ssa-assignment-head p,
+.ssa-assignment-head small,
+.ssa-submission-copy small,
+.ssa-submission-copy > p,
+.ssa-file-row > span,
+.ssa-audit-note small {
+  color: #9AA7BC;
+}
+
+.ssa-csv-example,
+.ssa-grade-form,
+.ssa-feedback,
+.ssa-client-grid article,
+.ssa-schema-grid > div,
+.ssa-dropzone {
+  border-color: rgba(154, 167, 188, .2);
+  background: #0B1F3F;
+}
+
+.ssa-csv-example,
+.ssa-grade-form label,
+.ssa-file-button,
+.ssa-feedback {
+  color: #B8C5D8;
+}
+
+.ssa-feedback p {
+  color: #AAB8CB;
+}
+
+.ssa-audit-note {
+  color: #22D3EE;
+}
+
+.ssa-audit-note b,
+.ssa-audit-note > span:last-child {
+  color: #B8C5D8;
+}
+
+.ssa-schema-grid > div > span {
+  color: #C6D3E4;
+}
+
+.ssa-schema-grid code {
+  color: #9AA7BC;
+}
+
+.ssa-schema-grid b,
+.ssa-audit-note svg {
+  color: #10B981;
+}
+
+.ssa-table-caption,
+.ssa-table-caption span {
+  color: #9AA7BC;
+}
+
+.ssa-client-grid article {
+  border-radius: 13px;
+}
+
+.ssa-toast {
+  border: 1px solid rgba(34, 211, 238, .3);
+  background: #122A52;
+  color: #EEF2F8;
+}
+
+/* Dialogs and navigation drawers */
+.ssa-modal {
+  border-color: rgba(154, 167, 188, .25);
+  background: #122A52;
+  color: #EEF2F8;
+}
+
+.ssa-modal-head h2,
+.ssa-confirm h2,
+.ssa-lifecycle-confirm > b {
+  color: #EEF2F8;
+  font-size: 18px;
+}
+
+.ssa-modal-head p,
+.ssa-confirm > p,
+.ssa-lifecycle-confirm > p {
+  color: #9AA7BC;
+  font-size: 11px;
+}
+
+.ssa-modal-fields > label,
+.ssa-dropzone {
+  color: #C6D3E4;
+}
+
+.ssa-modal-fields input:focus,
+.ssa-modal-fields select:focus,
+.ssa-modal-fields textarea:focus {
+  border-color: #22D3EE;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, .12);
+}
+
+.ssa-modal-icon,
+.ssa-permission-hint {
+  border: 1px solid rgba(34, 211, 238, .2);
+  background: rgba(34, 211, 238, .1);
+  color: #B5F5FB;
+}
+
+.ssa-permission-hint svg,
+.ssa-dropzone > svg {
+  color: #22D3EE;
+}
+
+.ssa-modal-actions {
+  border-top-color: rgba(154, 167, 188, .2);
+}
+
+.ssa-lifecycle-confirm > div:nth-of-type(2) {
+  border: 1px solid rgba(16, 185, 129, .2);
+  background: rgba(16, 185, 129, .1);
+  color: #6EE7B7;
+}
+
+.ssa-drawer {
+  border-right: 1px solid rgba(154, 167, 188, .22);
+  background: #071734;
+}
+
+.ssa-drawer-head {
+  border-bottom-color: rgba(154, 167, 188, .2);
+  color: #EEF2F8;
+}
+
+.ssa-drawer-head button,
+.ssa-drawer > button,
+.ssa-drawer-course button {
+  background: transparent;
+  color: #B8C5D8;
+}
+
+.ssa-drawer > button {
+  border-bottom-color: rgba(154, 167, 188, .16);
+}
+
+.ssa-drawer > button:hover,
+.ssa-drawer-course button:hover {
+  background: #122A52;
+  color: #FFFFFF;
+}
+
+.ssa-drawer-course small {
+  color: #22D3EE;
+}
+
+.ssa-empty,
+.ssa-empty-state {
+  border-color: rgba(154, 167, 188, .32);
+  background: #122A52;
+  color: #9AA7BC;
+}
+
+.ssa-button-quiet {
+  border-color: rgba(154, 167, 188, .26);
+  background: #183564;
+  color: #EEF2F8;
+}
+
+.ssa-button-quiet:hover {
+  border-color: #22D3EE;
+  background: #204477;
+  color: #FFFFFF;
+}
+
+.ssa-button-orange {
+  background: #EE5B00;
+  color: #FFFFFF;
+  box-shadow: 0 5px 18px rgba(238, 91, 0, .2);
+}
+
+.ssa-button-orange:hover {
+  background: #FB6A16;
+}
+
+.ssa-fullscreen {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(24, 53, 100, .34), transparent 40%),
+    #0B1F3F;
+}
+
+@media (max-width: 760px) {
+  .ssa-topbar {
+    height: 66px;
+    padding-inline: 14px;
+  }
+
+  .ssa-main {
+    min-height: calc(100vh - 66px);
+  }
+
+  .ssa-hero {
+    min-height: 440px;
+  }
+
+  .ssa-hero-copy {
+    padding-top: 56px;
+  }
+
+  .ssa-hero h1 {
+    font-size: clamp(38px, 10vw, 54px);
+    letter-spacing: -1.8px;
+  }
+
+  .ssa-hero-copy > p {
+    font-size: 13px;
+  }
+
+  .ssa-hero-art {
+    opacity: .42;
+    transform: scale(.72);
+    transform-origin: right center;
+  }
+
+  .ssa-impact-strip {
+    gap: 14px;
+  }
+}
+
+/* Typography and public catalog refinements */
+.ssa-section-heading h2 {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 850;
+  letter-spacing: -2px;
+  line-height: 1.03;
+}
+
+.ssa-section-heading h2 em {
+  color: #EE5B00;
+  font-style: normal;
+}
+
+.ssa-section-heading p {
+  max-width: 570px;
+  margin-top: 16px;
+}
+
+.ssa-course-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 0;
+}
+
+.ssa-course-card:before {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #EE5B00, #FB923C 34%, #22D3EE 100%);
+  content: "";
+}
+
+.ssa-card-art {
+  background-image:
+    radial-gradient(circle at 75% 25%, rgba(34, 211, 238, .24), transparent 30%),
+    linear-gradient(125deg, #071734, #183564);
+}
+
+.ssa-course-card.ssa-cover-orange .ssa-card-art {
+  background-image:
+    radial-gradient(circle at 76% 34%, rgba(251, 146, 60, .4), transparent 32%),
+    linear-gradient(125deg, #071734, #492D3A 62%, #183564);
+}
+
+.ssa-course-card.ssa-cover-purple .ssa-card-art {
+  background-image:
+    radial-gradient(circle at 75% 30%, rgba(167, 139, 250, .36), transparent 32%),
+    linear-gradient(125deg, #071734, #282955 62%, #183564);
+}
+
+.ssa-course-card.ssa-cover-green .ssa-card-art {
+  background-image:
+    radial-gradient(circle at 75% 30%, rgba(16, 185, 129, .32), transparent 32%),
+    linear-gradient(125deg, #071734, #174A51 62%, #183564);
+}
+
+.ssa-card-art .ssa-card-glyph {
+  border-radius: 20px;
+  background: rgba(7, 23, 52, .48);
+  box-shadow: 0 16px 38px rgba(2, 10, 25, .26);
+}
+
+.ssa-card-art .ssa-card-orbit {
+  border-color: rgba(238, 242, 248, .2);
+}
+
+/* My learning cards */
+.ssa-my-learning {
+  color: #EEF2F8;
+}
+
+.ssa-my-learning .ssa-studio-heading h1 {
+  color: #EEF2F8;
+  font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.6px;
+}
+
+.ssa-my-learning .ssa-studio-heading p {
+  color: #9AA7BC;
+  font-size: 13px;
+}
+
+.ssa-role-note {
+  border-color: rgba(34, 211, 238, .24);
+  background: rgba(18, 42, 82, .78);
+  color: #C4D0E0;
+}
+
+.ssa-role-note svg {
+  color: #22D3EE;
+}
+
+.ssa-learning-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ssa-learning-card {
+  overflow: hidden;
+  border: 1px solid rgba(154, 167, 188, .22);
+  border-radius: 22px;
+  background: #122A52;
+  box-shadow: 0 12px 32px rgba(2, 10, 25, .2);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.ssa-learning-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, .5);
+  box-shadow: 0 18px 38px rgba(2, 10, 25, .32);
+}
+
+.ssa-learning-cover {
+  position: relative;
+  min-height: 178px;
+  border-bottom: 1px solid rgba(154, 167, 188, .18);
+  background:
+    radial-gradient(circle at 78% 24%, rgba(34, 211, 238, .3), transparent 31%),
+    linear-gradient(130deg, #071734, #183564);
+  color: #B5F5FB;
+}
+
+.ssa-learning-cover:before,
+.ssa-learning-cover:after {
+  position: absolute;
+  border: 1px solid rgba(238, 242, 248, .18);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.ssa-learning-cover:before {
+  top: -60px;
+  right: 10%;
+  width: 220px;
+  height: 220px;
+}
+
+.ssa-learning-cover:after {
+  top: -22px;
+  right: 20%;
+  width: 144px;
+  height: 144px;
+}
+
+.ssa-learning-cover > svg {
+  position: relative;
+  z-index: 1;
+  width: 58px;
+  height: 58px;
+  padding: 15px;
+  border: 1px solid rgba(34, 211, 238, .35);
+  border-radius: 18px;
+  background: rgba(7, 23, 52, .56);
+  box-shadow: 0 12px 32px rgba(2, 10, 25, .3);
+}
+
+.ssa-learning-cover > span {
+  z-index: 1;
+  border: 1px solid rgba(34, 211, 238, .35);
+  border-radius: 999px;
+  background: rgba(7, 23, 52, .72);
+  color: #B5F5FB;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.ssa-learning-cover.ssa-cover-orange {
+  background:
+    radial-gradient(circle at 78% 25%, rgba(251, 146, 60, .42), transparent 32%),
+    linear-gradient(130deg, #071734, #492D3A 62%, #183564);
+}
+
+.ssa-learning-cover.ssa-cover-purple {
+  background:
+    radial-gradient(circle at 78% 25%, rgba(167, 139, 250, .38), transparent 32%),
+    linear-gradient(130deg, #071734, #282955 62%, #183564);
+}
+
+.ssa-learning-cover.ssa-cover-green {
+  background:
+    radial-gradient(circle at 78% 25%, rgba(16, 185, 129, .36), transparent 32%),
+    linear-gradient(130deg, #071734, #174A51 62%, #183564);
+}
+
+.ssa-learning-card-body {
+  padding: 22px 24px 24px;
+  background: #122A52;
+  color: #EEF2F8;
+}
+
+.ssa-learning-card-body > small {
+  color: #22D3EE;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.ssa-learning-card-body h2 {
+  margin: 8px 0;
+  color: #EEF2F8;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.ssa-learning-card-body p {
+  color: #9AA7BC;
+  font-size: 11px;
+}
+
+.ssa-learning-card .ssa-progress {
+  background: rgba(154, 167, 188, .22);
+}
+
+.ssa-learning-card .ssa-progress > span {
+  background: linear-gradient(90deg, #EE5B00, #FB923C);
+}
+
+.ssa-learning-card .ssa-button-orange {
+  min-height: 40px;
+  margin-top: 16px;
+  border-radius: 999px;
+  background: #EE5B00;
+  color: #FFFFFF;
+}
+
+/* StellarX studio navigation and dense workspaces */
+.ssa-studio {
+  grid-template-columns: 244px minmax(0, 1fr);
+  background: #0B1F3F;
+}
+
+.ssa-studio-sidebar {
+  position: sticky;
+  top: 78px;
+  height: calc(100vh - 78px);
+  min-height: 620px;
+  padding: 20px 14px;
+  overflow-y: auto;
+}
+
+.ssa-sidebar-section {
+  margin-bottom: 18px;
+}
+
+.ssa-sidebar-label {
+  padding: 8px 11px 9px;
+  color: #7185A3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.25px;
+}
+
+.ssa-sidebar-nav {
+  display: flex;
+  width: 100%;
+  min-height: 41px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #AEBBD0;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  transition: color .18s ease, background-color .18s ease;
+}
+
+.ssa-sidebar-nav > span:nth-child(2) {
+  flex: 1;
+}
+
+.ssa-sidebar-nav > svg {
+  flex: 0 0 auto;
+  color: #8EA0BA;
+}
+
+.ssa-sidebar-nav:hover,
+.ssa-sidebar-nav.active {
+  background: #183564;
+  color: #EEF2F8;
+}
+
+.ssa-sidebar-nav.active {
+  box-shadow: inset 3px 0 #22D3EE;
+}
+
+.ssa-sidebar-nav.active > svg,
+.ssa-sidebar-nav:hover > svg {
+  color: #22D3EE;
+}
+
+.ssa-nav-parent.active {
+  background: rgba(24, 53, 100, .55);
+}
+
+.ssa-sidebar-subnav {
+  display: grid;
+  gap: 3px;
+  margin: 3px 0 6px 31px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(154, 167, 188, .2);
+}
+
+.ssa-sidebar-subnav button {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #9AA7BC;
+  cursor: pointer;
+  font-size: 11px;
+  text-align: left;
+}
+
+.ssa-sidebar-subnav button:hover,
+.ssa-sidebar-subnav button.active {
+  background: rgba(34, 211, 238, .1);
+  color: #B5F5FB;
+}
+
+.ssa-sidebar-bottom {
+  margin-top: auto;
+}
+
+.ssa-studio-main {
+  min-width: 0;
+  padding: 30px clamp(22px, 3vw, 44px) 48px;
+}
+
+.ssa-studio-title {
+  max-width: 1600px;
+  margin: 0 auto 25px;
+}
+
+.ssa-studio-title h1 {
+  font-size: clamp(30px, 3vw, 42px);
+}
+
+.ssa-studio-panel {
+  box-shadow: 0 10px 28px rgba(2, 10, 25, .18);
+}
+
+.ssa-directory-email {
+  color: #AFC0D8;
+  text-decoration-color: rgba(34, 211, 238, .35);
+  text-underline-offset: 3px;
+}
+
+.ssa-directory-email:hover {
+  color: #22D3EE;
+}
+
+.ssa-active-count {
+  display: inline-grid;
+  min-width: 28px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid rgba(34, 211, 238, .22);
+  border-radius: 8px;
+  background: rgba(34, 211, 238, .1);
+  color: #B5F5FB;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ssa-table th {
+  white-space: nowrap;
+}
+
+.ssa-table td {
+  vertical-align: middle;
+}
+
+/* Assignment filters and three-column deliverable cards */
+.ssa-assignment-stack {
+  display: grid;
+  gap: 17px;
+}
+
+.ssa-assignment-toolbar {
+  display: grid;
+  gap: 17px;
+  padding: 17px;
+}
+
+.ssa-assignment-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ssa-assignment-filters button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px;
+  border: 1px solid rgba(154, 167, 188, .18);
+  border-radius: 999px;
+  background: #0B1F3F;
+  color: #AEBBD0;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 650;
+  transition: border-color .18s ease, background-color .18s ease, color .18s ease;
+}
+
+.ssa-assignment-filters button:hover,
+.ssa-assignment-filters button.active {
+  border-color: rgba(34, 211, 238, .5);
+  background: #183564;
+  color: #EEF2F8;
+}
+
+.ssa-assignment-filters button b {
+  display: inline-grid;
+  min-width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(154, 167, 188, .14);
+  color: #C5D1E0;
+  font-size: 9px;
+}
+
+.ssa-assignment-filters button.active b {
+  background: rgba(34, 211, 238, .18);
+  color: #B5F5FB;
+}
+
+.ssa-assignment-filter-row {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 11px;
+}
+
+.ssa-assignment-filter-row label {
+  display: grid;
+  gap: 5px;
+  color: #9AA7BC;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+
+.ssa-assignment-filter-row select {
+  min-width: 160px;
+  height: 36px;
+  padding: 0 30px 0 11px;
+  border: 1px solid rgba(154, 167, 188, .22);
+  border-radius: 9px;
+  background: #071734;
+  color: #DCE5F2;
+  font-size: 11px;
+}
+
+.ssa-assignment-filter-row > span {
+  flex: 1;
+  align-self: center;
+  color: #9AA7BC;
+  font-size: 10px;
+}
+
+.ssa-assignment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.ssa-assignment-card {
+  min-width: 0;
+  padding: 19px;
+}
+
+.ssa-assignment-card .ssa-assignment-head {
+  min-height: 152px;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 0 14px;
+}
+
+.ssa-assignment-head h2 {
+  margin: 8px 0;
+  color: #EEF2F8;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.3px;
+}
+
+.ssa-assignment-head p {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #AAB8CB;
+  font-size: 10px;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.ssa-assignment-head small {
+  display: inline-block;
+  margin-top: 8px;
+  color: #9AA7BC;
+  font-size: 9px;
+}
+
+.ssa-assignment-card-meta,
+.ssa-assignment-review-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 0;
+  border-top: 1px solid rgba(154, 167, 188, .15);
+  color: #9AA7BC;
+  font-size: 9px;
+}
+
+.ssa-assignment-progress {
+  display: grid;
+  gap: 8px;
+  padding: 7px 0 13px;
+}
+
+.ssa-assignment-progress > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #9AA7BC;
+  font-size: 9px;
+}
+
+.ssa-assignment-progress > div:first-child b {
+  color: #DCE5F2;
+  font-size: 9px;
+}
+
+.ssa-assignment-progress .ssa-progress {
+  height: 5px;
+  background: rgba(154, 167, 188, .2);
+}
+
+.ssa-assignment-progress .ssa-progress > span {
+  background: linear-gradient(90deg, #EE5B00, #FB923C);
+}
+
+.ssa-assignment-review-heading {
+  border-top: 0;
+  padding: 6px 0 10px;
+}
+
+.ssa-assignment-review-heading b {
+  color: #EEF2F8;
+  font-size: 10px;
+}
+
+.ssa-assignment-review-heading span {
+  text-align: right;
+}
+
+.ssa-assignment-card .ssa-submit-form textarea,
+.ssa-assignment-card .ssa-grade-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid rgba(154, 167, 188, .2);
+  border-radius: 10px;
+  background: #071734;
+  color: #EEF2F8;
+  font: inherit;
+  font-size: 10px;
+}
+
+.ssa-assignment-card .ssa-file-row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ssa-assignment-card .ssa-file-row > span {
+  flex: 1 1 100%;
+}
+
+.ssa-submission-list {
+  display: grid;
+  gap: 9px;
+}
+
+.ssa-submission {
+  grid-template-columns: 1fr auto;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid rgba(154, 167, 188, .16);
+  border-radius: 11px;
+  background: #0B1F3F;
+}
+
+.ssa-submission .ssa-person {
+  grid-column: 1 / -1;
+}
+
+.ssa-submission-copy {
+  grid-column: 1 / -1;
+}
+
+.ssa-submission .ssa-grade-form {
+  grid-column: 1 / -1;
+}
+
+.ssa-grade-directory,
+.ssa-batch-directory {
+  overflow: hidden;
+}
+
+/* Client cards and curriculum tree */
+.ssa-client-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.ssa-client-grid .ssa-client-card {
+  display: grid;
+  grid-template-columns: 48px minmax(190px, 1.3fr) minmax(180px, 1fr) minmax(110px, auto);
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid rgba(154, 167, 188, .18);
+  border-radius: 14px;
+  background: #0B1F3F;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+
+.ssa-client-grid .ssa-client-card:hover {
+  border-color: rgba(34, 211, 238, .38);
+  background: #102649;
+}
+
+.ssa-client-avatar {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 1px solid rgba(34, 211, 238, .24);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #183564, #122A52);
+  color: #B5F5FB;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ssa-client-main {
+  min-width: 0;
+}
+
+.ssa-client-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ssa-client-title h3 {
+  margin: 0;
+  color: #EEF2F8;
+  font-size: 14px;
+}
+
+.ssa-client-main p {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+  color: #AAB8CB;
+  font-size: 10px;
+}
+
+.ssa-client-tags,
+.ssa-client-counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.ssa-client-tags code,
+.ssa-client-tags span {
+  padding: 5px 8px;
+  border: 1px solid rgba(154, 167, 188, .17);
+  border-radius: 999px;
+  background: rgba(18, 42, 82, .8);
+  color: #AEBBD0;
+  font-size: 8px;
+}
+
+.ssa-client-tags code {
+  border-color: rgba(34, 211, 238, .25);
+  color: #B5F5FB;
+}
+
+.ssa-client-counts {
+  justify-content: flex-end;
+  color: #9AA7BC;
+  font-size: 9px;
+}
+
+.ssa-client-counts span {
+  display: grid;
+  gap: 3px;
+  min-width: 58px;
+  text-align: center;
+}
+
+.ssa-client-counts b {
+  color: #EEF2F8;
+  font-size: 14px;
+}
+
+.ssa-client-card .ssa-row-actions {
+  justify-content: flex-end;
+}
+
+.ssa-tree-level {
+  counter-reset: chapter;
+}
+
+.ssa-tree-child {
+  counter-increment: chapter;
+  counter-reset: section;
+}
+
+.ssa-tree-dot {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  place-items: center;
+  border: 1px solid rgba(34, 211, 238, .22);
+  border-radius: 8px;
+  background: rgba(34, 211, 238, .09);
+  color: #8DEBF3;
+}
+
+.ssa-tree-dot:after {
+  content: counter(chapter, decimal-leading-zero);
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.ssa-tree-section {
+  counter-increment: section;
+}
+
+.ssa-tree-section:before {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  border: 1px solid rgba(154, 167, 188, .2);
+  border-radius: 7px;
+  background: #183564;
+  color: #B8C5D8;
+  content: counter(chapter) "." counter(section);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.ssa-section-type {
+  min-width: 30px;
+  justify-content: center;
+  padding-inline: 7px;
+}
+
+.ssa-section-type:after {
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+
+.ssa-section-type.type-text:after { content: "TXT"; }
+.ssa-section-type.type-url:after { content: "URL"; }
+.ssa-section-type.type-youtube:after { content: "VIDEO"; }
+.ssa-section-type.type-quiz:after { content: "QUIZ"; }
+
+.ssa-curriculum-modal {
+  max-width: 500px;
+}
+
+.ssa-curriculum-modal-number {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid rgba(34, 211, 238, .28);
+  border-radius: 12px;
+  background: rgba(34, 211, 238, .11);
+  color: #B5F5FB;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ssa-curriculum-modal .ssa-modal-fields label {
+  gap: 8px;
+}
+
+.ssa-curriculum-modal .ssa-modal-fields select {
+  text-transform: capitalize;
+}
+
+@media (max-width: 1150px) {
+  .ssa-assignment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .ssa-studio {
+    grid-template-columns: 205px minmax(0, 1fr);
+  }
+
+  .ssa-studio-sidebar {
+    top: 66px;
+    height: calc(100vh - 66px);
+  }
+
+  .ssa-studio-main {
+    padding-inline: 18px;
+  }
+
+  .ssa-client-grid .ssa-client-card {
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+  }
+
+  .ssa-client-counts {
+    grid-column: 2 / 3;
+    justify-content: flex-start;
+  }
+
+  .ssa-client-card .ssa-row-actions {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (max-width: 680px) {
+  .ssa-learning-grid,
+  .ssa-assignment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ssa-studio {
+    grid-template-columns: 1fr;
+  }
+
+  .ssa-studio-sidebar {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    padding: 12px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(154, 167, 188, .2);
+  }
+
+  .ssa-sidebar-section {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+  }
+
+  .ssa-sidebar-section .ssa-sidebar-label,
+  .ssa-sidebar-bottom {
+    display: none;
+  }
+
+  .ssa-sidebar-nav {
+    display: flex;
+    width: auto;
+    min-width: max-content;
+    min-height: 36px;
+    padding-inline: 10px;
+  }
+
+  .ssa-sidebar-subnav {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 3px;
+    margin: 0;
+    padding: 0 0 0 5px;
+    border-left: 1px solid rgba(154, 167, 188, .2);
+  }
+
+  .ssa-sidebar-subnav button {
+    min-height: 32px;
+    padding-inline: 8px;
+  }
+
+  .ssa-studio-main {
+    padding: 22px 14px 36px;
+  }
+
+  .ssa-assignment-toolbar {
+    padding: 12px;
+  }
+
+  .ssa-assignment-filter-row > span {
+    flex-basis: 100%;
+  }
+
+  .ssa-client-grid .ssa-client-card {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .ssa-client-avatar {
+    width: 42px;
+    height: 42px;
+  }
+
+  .ssa-client-counts,
+  .ssa-client-card .ssa-row-actions {
+    grid-column: 2;
+    grid-row: auto;
+    justify-content: flex-start;
+  }
+}

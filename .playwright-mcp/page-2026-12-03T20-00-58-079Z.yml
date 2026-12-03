@@ -1,0 +1,135 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - button "Subhanu Skill Academy home" [ref=e5] [cursor=pointer]:
+      - generic [ref=e6]: S
+      - generic [ref=e7]:
+        - generic [ref=e8]: SUBHANU SKILL ACADEMY
+        - generic [ref=e9]: SSA · IT TRAINING & INTERNSHIPS
+    - navigation [ref=e10]:
+      - button "Explore courses" [ref=e11] [cursor=pointer]
+      - button "My learning" [ref=e12] [cursor=pointer]
+      - button "LMS Studio" [ref=e13] [cursor=pointer]
+    - generic [ref=e14]:
+      - button "Program Manager" [ref=e16] [cursor=pointer]
+      - button "Reset demo" [ref=e20] [cursor=pointer]
+      - button "AS" [ref=e24] [cursor=pointer]
+      - button "Open navigation" [ref=e25] [cursor=pointer]
+  - main [ref=e27]:
+    - generic [ref=e305]:
+      - complementary [ref=e306]:
+        - generic [ref=e307]:
+          - generic [ref=e308]: OVERVIEW
+          - button "Dashboard" [ref=e309] [cursor=pointer]
+        - generic [ref=e316]:
+          - generic [ref=e317]: CONTENT
+          - button "Courses" [ref=e318] [cursor=pointer]
+          - button "Curriculum" [ref=e322] [cursor=pointer]
+          - button "Assignments 1" [ref=e328] [cursor=pointer]:
+            - generic [ref=e332]: Assignments
+            - generic [ref=e333]: "1"
+          - button "Grades" [ref=e334] [cursor=pointer]
+        - generic [ref=e339]:
+          - generic [ref=e340]: PEOPLE
+          - button "Users" [expanded] [ref=e341] [cursor=pointer]
+          - generic [ref=e350]:
+            - button "Students" [ref=e351] [cursor=pointer]
+            - button "Trainers" [ref=e352] [cursor=pointer]
+          - button "Batches" [ref=e353] [cursor=pointer]
+          - button "Clients" [ref=e360] [cursor=pointer]
+        - generic [ref=e366]:
+          - generic [ref=e367]: SETTINGS
+          - button "Enrollments" [ref=e368] [cursor=pointer]
+          - button "Imports" [ref=e373] [cursor=pointer]
+          - button "Audit Trail" [ref=e378] [cursor=pointer]
+        - generic [ref=e383]:
+          - text: Need a hand?
+          - button "Help & support" [ref=e387] [cursor=pointer]
+      - generic [ref=e388]:
+        - generic [ref=e389]:
+          - generic [ref=e390]:
+            - generic [ref=e391]: SUBHANU SKILL ACADEMY · LMS STUDIO
+            - heading "Assignments & submissions" [level=1] [ref=e721]
+            - paragraph [ref=e393]: Manage SSA assignments & submissions and learner progress.
+          - button "New assignment" [ref=e722] [cursor=pointer]
+        - generic [ref=e724]:
+          - generic [ref=e725]:
+            - tablist "Filter assignments by status" [ref=e726]:
+              - tab "All Deliverables 2" [selected] [ref=e727] [cursor=pointer]:
+                - generic [ref=e728]: All Deliverables
+                - generic [ref=e729]: "2"
+              - tab "Needs Grading 1" [ref=e730] [cursor=pointer]:
+                - generic [ref=e731]: Needs Grading
+                - generic [ref=e732]: "1"
+              - tab "Graded Deliverables 1" [ref=e733] [cursor=pointer]:
+                - generic [ref=e734]: Graded Deliverables
+                - generic [ref=e735]: "1"
+              - tab "Awaiting Submissions 1" [ref=e736] [cursor=pointer]:
+                - generic [ref=e737]: Awaiting Submissions
+                - generic [ref=e738]: "1"
+            - generic [ref=e739]:
+              - generic [ref=e740]:
+                - text: Target
+                - combobox "Target" [ref=e741]:
+                  - option "All targets" [selected]
+                  - option "Course learners"
+                  - option "Batch cohorts"
+              - generic [ref=e742]:
+                - text: Batch
+                - combobox "Batch" [ref=e743]:
+                  - option "All batches" [selected]
+                  - option "Tech cohort · 2026 A"
+                  - option "Tech cohort · 2026 B"
+              - generic [ref=e744]: 2 deliverables shown
+              - button "Export grades" [ref=e745] [cursor=pointer]
+          - generic [ref=e748]:
+            - generic [ref=e749]:
+              - generic [ref=e751]:
+                - generic [ref=e752]: Python Programming
+                - heading "Python mini-project" [level=2] [ref=e753]
+                - paragraph [ref=e754]: Build a small Python program and explain the problem it solves.
+                - generic [ref=e755]: Due 2026-12-15 · 20 points
+              - generic [ref=e760]:
+                - generic [ref=e761]: 1 to grade
+                - generic [ref=e762]: Batch cohort
+              - generic [ref=e764]:
+                - generic [ref=e765]: Submission progress
+                - generic [ref=e766]: 2 / 2 learners
+              - generic [ref=e769]:
+                - generic [ref=e770]: Submissions & Grading
+                - generic [ref=e771]: 2 submitted · 1 to grade
+              - generic [ref=e772]:
+                - generic [ref=e773]:
+                  - generic [ref=e774]:
+                    - generic [ref=e775]: MI
+                    - generic [ref=e776]: Maya Iyer
+                  - generic [ref=e777]:
+                    - generic [ref=e778]: 2026-12-01 · Written response
+                    - paragraph [ref=e779]: I built a small Python app that organizes my study tasks.
+                  - button "Grade work" [ref=e780] [cursor=pointer]
+                - generic [ref=e781]:
+                  - generic [ref=e782]:
+                    - generic [ref=e783]: AD
+                    - generic [ref=e784]: Arjun Das
+                  - generic [ref=e785]:
+                    - generic [ref=e786]: 2026-11-29 · temperature-tool.py
+                    - paragraph [ref=e787]: My program converts a temperature and explains the result.
+                    - generic [ref=e788]:
+                      - generic [ref=e789]: Grade 18/20
+                      - paragraph [ref=e790]: Thoughtful program structure. Add one more test case to make it even stronger.
+                  - generic [ref=e791]: Graded
+            - generic [ref=e792]:
+              - generic [ref=e794]:
+                - generic [ref=e795]: Agentic AI & Swarms
+                - heading "Agent workflow design" [level=2] [ref=e796]
+                - paragraph [ref=e797]: Describe a useful multi-agent workflow and how you would evaluate it.
+                - generic [ref=e798]: Due 2026-12-18 · 30 points
+              - generic [ref=e803]:
+                - generic [ref=e804]: Awaiting submissions
+                - generic [ref=e805]: Batch cohort
+              - generic [ref=e807]:
+                - generic [ref=e808]: Submission progress
+                - generic [ref=e809]: 0 / 1 learners
+              - generic [ref=e811]:
+                - generic [ref=e812]: Submissions & Grading
+                - generic [ref=e813]: 0 submitted · 0 to grade
+              - paragraph [ref=e815]: No submissions yet.

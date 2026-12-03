@@ -1,0 +1,212 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - button "Subhanu Skill Academy home" [ref=e5] [cursor=pointer]:
+      - generic [ref=e6]: S
+      - generic [ref=e7]:
+        - generic [ref=e8]: SUBHANU SKILL ACADEMY
+        - generic [ref=e9]: SSA · IT TRAINING & INTERNSHIPS
+    - navigation [ref=e10]:
+      - button "Explore courses" [active] [ref=e11] [cursor=pointer]
+      - button "My learning" [ref=e12] [cursor=pointer]
+      - button "LMS Studio" [ref=e13] [cursor=pointer]
+    - generic [ref=e14]:
+      - button "Program Manager" [ref=e16] [cursor=pointer]
+      - button "Reset demo" [ref=e20] [cursor=pointer]
+      - button "AS" [ref=e24] [cursor=pointer]
+      - button "Open navigation" [ref=e25] [cursor=pointer]
+  - main [ref=e27]:
+    - generic [ref=e428]:
+      - generic [ref=e429]:
+        - generic [ref=e431]:
+          - generic [ref=e432]: SUBHANU SKILL ACADEMY · BENGALURU
+          - heading [level=1] [ref=e434]:
+            - text: Industry-ready skills.
+            - emphasis [ref=e435]: Built by doing.
+          - paragraph [ref=e436]: Hands-on IT training and internships in Bengaluru. Build practical technology skills through guided projects, expert instruction, and career-focused mentorship.
+          - generic [ref=e437]:
+            - link "Explore career tracks" [ref=e438] [cursor=pointer]:
+              - /url: "#pathways"
+            - generic [ref=e441]:
+              - generic [ref=e442]: HANDS-ON
+              - text: IT training & internships
+        - generic [ref=e443]:
+          - generic [ref=e446]: ✳
+          - generic [ref=e451]: LEARN · BUILD· LAUNCH
+        - generic [ref=e452]:
+          - generic [ref=e453]: TECHNOLOGY TRAINING · BENGALURU
+          - generic [ref=e454]: EXPLORE CERTIFICATION TRACKS
+      - generic [ref=e457]:
+        - generic [ref=e458]:
+          - generic [ref=e459]: "01"
+          - generic [ref=e460]: Hands-on technicalprojects
+        - generic [ref=e461]:
+          - generic [ref=e462]: "02"
+          - generic [ref=e463]: Industry-alignedcareer tracks
+        - generic [ref=e464]:
+          - generic [ref=e465]: "03"
+          - generic [ref=e466]: Practical IT training& internships
+        - generic [ref=e467]:
+          - text: Build skills that moveyour
+          - emphasis [ref=e468]: career forward.
+      - generic [ref=e469]:
+        - generic [ref=e470]:
+          - generic [ref=e471]:
+            - generic [ref=e472]: INDUSTRY CERTIFICATION CATALOG
+            - heading "Specialized Career Tracks." [level=2] [ref=e473]
+            - paragraph [ref=e474]: Explore hands-on technology certifications and internships in Bengaluru. Learn through guided projects, industry-aligned curriculum, and practical skills for your next career step.
+          - generic [ref=e475]: 06 TRACKS
+        - generic [ref=e476]:
+          - textbox [ref=e481]:
+            - /placeholder: Search certification tracks, skills, or technologies...
+          - generic [ref=e482]:
+            - button "All tracks" [ref=e483] [cursor=pointer]
+            - button "Python Programming" [ref=e484] [cursor=pointer]
+            - button "Artificial Intelligence" [ref=e485] [cursor=pointer]
+            - button "Cloud & Security" [ref=e486] [cursor=pointer]
+            - button "Data Analytics" [ref=e487] [cursor=pointer]
+            - button "Web Development" [ref=e488] [cursor=pointer]
+            - button "Internship" [ref=e489] [cursor=pointer]
+        - generic [ref=e490]:
+          - article [ref=e491]:
+            - 'button "View full course: Python Programming" [ref=e492] [cursor=pointer]':
+              - generic [ref=e493]:
+                - generic [ref=e494]: Python Programming
+                - generic [ref=e500]: SUBHANU SKILL ACADEMY · CAREER TRACK
+              - generic [ref=e501]:
+                - generic [ref=e502]:
+                  - generic [ref=e503]: Python Programming
+                  - generic [ref=e504]: 12 weeks
+                - heading "Python Programming" [level=3] [ref=e508]
+                - paragraph [ref=e509]: Build a strong foundation in Python, problem-solving, and practical software development.
+                - generic [ref=e510]:
+                  - generic [ref=e511]: 2 Modules
+                  - generic [ref=e512]: 3 Projects
+                  - generic [ref=e513]: Beginner friendly
+                - generic [ref=e514]:
+                  - generic [ref=e515]: Python
+                  - generic [ref=e516]: Problem Solving
+                  - generic [ref=e517]: Automation
+                - generic [ref=e518]:
+                  - generic [ref=e519]: 124 learners
+                  - generic [ref=e520]: View full course
+          - article [ref=e523]:
+            - 'button "View full course: Agentic AI & Swarms" [ref=e524] [cursor=pointer]':
+              - generic [ref=e525]:
+                - generic [ref=e526]: Artificial Intelligence
+                - generic [ref=e534]: SUBHANU SKILL ACADEMY · CAREER TRACK
+              - generic [ref=e535]:
+                - generic [ref=e536]:
+                  - generic [ref=e537]: Artificial Intelligence
+                  - generic [ref=e538]: 10 weeks
+                - heading "Agentic AI & Swarms" [level=3] [ref=e542]
+                - paragraph [ref=e543]: Design collaborative AI agents and multi-agent systems for meaningful real-world workflows.
+                - generic [ref=e544]:
+                  - generic [ref=e545]: 1 Module
+                  - generic [ref=e546]: 2 Projects
+                  - generic [ref=e547]: Advanced
+                - generic [ref=e548]:
+                  - generic [ref=e549]: Generative AI
+                  - generic [ref=e550]: AI Agents
+                  - generic [ref=e551]: Multi-Agent Systems
+                - generic [ref=e552]:
+                  - generic [ref=e553]: 86 learners
+                  - generic [ref=e554]: View full course
+          - article [ref=e557]:
+            - 'button "View full course: DevSecOps & Cloud" [ref=e558] [cursor=pointer]':
+              - generic [ref=e559]:
+                - generic [ref=e560]: Cloud & Security
+                - generic [ref=e566]: SUBHANU SKILL ACADEMY · CAREER TRACK
+              - generic [ref=e567]:
+                - generic [ref=e568]:
+                  - generic [ref=e569]: Cloud & Security
+                  - generic [ref=e570]: 14 weeks
+                - heading "DevSecOps & Cloud" [level=3] [ref=e574]
+                - paragraph [ref=e575]: Ship secure, reliable applications with cloud infrastructure and modern DevSecOps practice.
+                - generic [ref=e576]:
+                  - generic [ref=e577]: 1 Module
+                  - generic [ref=e578]: 3 Projects
+                  - generic [ref=e579]: Intermediate
+                - generic [ref=e580]:
+                  - generic [ref=e581]: Cloud
+                  - generic [ref=e582]: DevSecOps
+                  - generic [ref=e583]: Security
+                - generic [ref=e584]:
+                  - generic [ref=e585]: 97 learners
+                  - generic [ref=e586]: View full course
+          - article [ref=e589]:
+            - 'button "View full course: Data Analytics" [ref=e590] [cursor=pointer]':
+              - generic [ref=e591]:
+                - generic [ref=e592]: Data Analytics
+                - generic [ref=e600]: SUBHANU SKILL ACADEMY · CAREER TRACK
+              - generic [ref=e601]:
+                - generic [ref=e602]:
+                  - generic [ref=e603]: Data Analytics
+                  - generic [ref=e604]: 8 weeks
+                - heading "Data Analytics" [level=3] [ref=e608]
+                - paragraph [ref=e609]: Turn raw data into clear insights using analysis, visualization, and evidence-led storytelling.
+                - generic [ref=e610]:
+                  - generic [ref=e611]: 1 Module
+                  - generic [ref=e612]: 2 Projects
+                  - generic [ref=e613]: Beginner friendly
+                - generic [ref=e614]:
+                  - generic [ref=e615]: SQL
+                  - generic [ref=e616]: Data Visualization
+                  - generic [ref=e617]: Analytics
+                - generic [ref=e618]:
+                  - generic [ref=e619]: 143 learners
+                  - generic [ref=e620]: View full course
+          - article [ref=e623]:
+            - 'button "View full course: Full-Stack Web Dev" [ref=e624] [cursor=pointer]':
+              - generic [ref=e625]:
+                - generic [ref=e626]: Web Development
+                - generic [ref=e634]: SUBHANU SKILL ACADEMY · CAREER TRACK
+              - generic [ref=e635]:
+                - generic [ref=e636]:
+                  - generic [ref=e637]: Web Development
+                  - generic [ref=e638]: 16 weeks
+                - heading "Full-Stack Web Dev" [level=3] [ref=e642]
+                - paragraph [ref=e643]: Create responsive, accessible web applications from interface to backend fundamentals.
+                - generic [ref=e644]:
+                  - generic [ref=e645]: 1 Module
+                  - generic [ref=e646]: 3 Projects
+                  - generic [ref=e647]: Intermediate
+                - generic [ref=e648]:
+                  - generic [ref=e649]: HTML & CSS
+                  - generic [ref=e650]: JavaScript
+                  - generic [ref=e651]: Full-Stack
+                - generic [ref=e652]:
+                  - generic [ref=e653]: 118 learners
+                  - generic [ref=e654]: View full course
+          - article [ref=e657]:
+            - 'button "View full course: AI-Native Internship" [ref=e658] [cursor=pointer]':
+              - generic [ref=e659]:
+                - generic [ref=e660]: Internship
+                - generic [ref=e666]: SUBHANU SKILL ACADEMY · CAREER TRACK
+              - generic [ref=e667]:
+                - generic [ref=e668]:
+                  - generic [ref=e669]: Internship
+                  - generic [ref=e670]: 12 weeks
+                - heading "AI-Native Internship" [level=3] [ref=e674]
+                - paragraph [ref=e675]: Apply AI-native tools and technical skills on a mentored, portfolio-building internship.
+                - generic [ref=e676]:
+                  - generic [ref=e677]: 1 Module
+                  - generic [ref=e678]: 1 Project
+                  - generic [ref=e679]: Career pathway
+                - generic [ref=e680]:
+                  - generic [ref=e681]: AI Tools
+                  - generic [ref=e682]: Portfolio
+                  - generic [ref=e683]: Mentorship
+                - generic [ref=e684]:
+                  - generic [ref=e685]: 52 learners
+                  - generic [ref=e686]: View full course
+      - generic [ref=e689]:
+        - generic [ref=e690]: “
+        - blockquote [ref=e691]: Build your career through hands-on technology training, portfolio projects, and industry-focused mentorship.
+        - generic [ref=e692]:
+          - text: THE SUBHANU SKILL ACADEMY APPROACH
+          - generic [ref=e693]: ✳
+      - generic [ref=e694]:
+        - generic [ref=e695]: SUBHANU SKILL ACADEMY (SSA)
+        - generic [ref=e696]: IT Training & Internships · Bengaluru
+        - generic [ref=e697]: © 2026 Subhanu Skill Academy
+      - generic [ref=e698] [cursor=pointer]: FEATURED

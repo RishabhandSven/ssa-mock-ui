@@ -1,0 +1,120 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - button "Subhanu Skill Academy home" [ref=e5] [cursor=pointer]:
+      - generic [ref=e6]: S
+      - generic [ref=e7]:
+        - generic [ref=e8]: SUBHANU SKILL ACADEMY
+        - generic [ref=e9]: SSA · IT TRAINING & INTERNSHIPS
+    - navigation [ref=e10]:
+      - button "Explore courses" [ref=e11] [cursor=pointer]
+      - button "My learning" [ref=e12] [cursor=pointer]
+      - button "LMS Studio" [ref=e13] [cursor=pointer]
+    - generic [ref=e14]:
+      - button "Program Manager" [ref=e16] [cursor=pointer]
+      - button "Reset demo" [ref=e20] [cursor=pointer]
+      - button "AS" [ref=e24] [cursor=pointer]
+      - button "Open navigation" [ref=e25] [cursor=pointer]
+  - main [ref=e27]:
+    - generic [ref=e1019]:
+      - generic [ref=e1020]:
+        - button "Course catalog" [ref=e1021] [cursor=pointer]
+        - generic [ref=e1026]: Python Programming
+      - generic [ref=e1027]:
+        - generic [ref=e1028]:
+          - generic [ref=e1029]:
+            - generic [ref=e1030]: Python Programming
+            - generic [ref=e1031]: Beginner friendly
+            - generic [ref=e1032]: Hybrid
+            - generic [ref=e1033]: PUBLISHED PATHWAY
+          - heading "Python Programming" [level=1] [ref=e1034]
+          - paragraph [ref=e1035]: Build a strong foundation in Python, problem-solving, and practical software development.
+        - generic [ref=e1036]:
+          - generic [ref=e1037]: SSA COURSE PREVIEW
+          - generic [ref=e1042]:
+            - generic [ref=e1043]: START HERE
+            - heading "Welcome to Python" [level=2] [ref=e1044]
+            - paragraph [ref=e1045]: Start coding with variables, expressions, and your first Python program.
+            - generic [ref=e1046]: 8 min
+      - generic [ref=e1050]:
+        - generic [ref=e1051]:
+          - generic [ref=e1052]: Level
+          - generic [ref=e1053]: Beginner friendly
+        - generic [ref=e1054]:
+          - generic [ref=e1055]: Modules
+          - generic [ref=e1056]: "2"
+        - generic [ref=e1057]:
+          - generic [ref=e1058]: Projects
+          - generic [ref=e1059]: "3"
+      - generic [ref=e1060]:
+        - button "Syllabus" [ref=e1061] [cursor=pointer]
+        - button "Capstone projects" [ref=e1062] [cursor=pointer]
+        - button "Skills & careers" [ref=e1063] [cursor=pointer]
+        - button "Enrol" [ref=e1064] [cursor=pointer]
+      - generic [ref=e1065]:
+        - generic [ref=e1066]:
+          - generic [ref=e1067]:
+            - generic [ref=e1068]: COURSE SYLLABUS
+            - heading "Learn by building, one module at a time." [level=2] [ref=e1069]
+            - paragraph [ref=e1070]: Open each module and chapter to explore the section sequence. Select a section to preview its learning content.
+          - generic [ref=e1071]: 6 SECTIONS
+        - group [ref=e1072]:
+          - generic "MODULE 01 Python foundations 2 chapters · 4 sections" [ref=e1073] [cursor=pointer]:
+            - generic [ref=e1074]: MODULE 01
+            - generic [ref=e1075]: Python foundations
+            - generic [ref=e1076]: 2 chapters · 4 sections
+          - generic [ref=e1077]:
+            - group [ref=e1078]:
+              - generic "CHAPTER 1.1 Syntax and first programs 3 sections" [ref=e1079] [cursor=pointer]:
+                - generic [ref=e1080]: CHAPTER 1.1
+                - generic [ref=e1081]: Syntax and first programs
+                - generic [ref=e1082]: 3 sections
+              - generic [ref=e1083]:
+                - group [ref=e1084]:
+                  - generic "01 Welcome to Python youtube 8 min" [ref=e1085] [cursor=pointer]:
+                    - generic [ref=e1086]: "01"
+                    - generic [ref=e1087]: Welcome to Python
+                    - generic [ref=e1088]: youtube
+                    - generic [ref=e1089]: 8 min
+                  - generic [ref=e1090]:
+                    - paragraph [ref=e1091]: Start coding with variables, expressions, and your first Python program.
+                    - button "Open lesson" [ref=e1092] [cursor=pointer]
+                - group [ref=e1095]:
+                  - generic "02 Variables and types text 12 min" [ref=e1096] [cursor=pointer]:
+                    - generic [ref=e1097]: "02"
+                    - generic [ref=e1098]: Variables and types
+                    - generic [ref=e1099]: text
+                    - generic [ref=e1100]: 12 min
+                - group [ref=e1101]:
+                  - generic "03 Python readiness check quiz 5 min" [ref=e1102] [cursor=pointer]:
+                    - generic [ref=e1103]: "03"
+                    - generic [ref=e1104]: Python readiness check
+                    - generic [ref=e1105]: quiz
+                    - generic [ref=e1106]: 5 min
+            - group [ref=e1107]:
+              - generic "CHAPTER 1.2 Data, decisions, and functions 1 sections" [ref=e1108] [cursor=pointer]:
+                - generic [ref=e1109]: CHAPTER 1.2
+                - generic [ref=e1110]: Data, decisions, and functions
+                - generic [ref=e1111]: 1 sections
+        - group [ref=e1112]:
+          - generic "MODULE 02 Build with Python 1 chapters · 2 sections" [ref=e1113] [cursor=pointer]:
+            - generic [ref=e1114]: MODULE 02
+            - generic [ref=e1115]: Build with Python
+            - generic [ref=e1116]: 1 chapters · 2 sections
+        - generic [ref=e1117]:
+          - generic [ref=e1118]:
+            - generic [ref=e1119]:
+              - generic [ref=e1120]: SECTION PREVIEW
+              - heading "Welcome to Python" [level=2] [ref=e1121]
+              - paragraph [ref=e1122]: Python foundations Syntax and first programs
+            - generic [ref=e1124]:
+              - text: youtube
+              - button "Full screen" [ref=e1125] [cursor=pointer]
+          - generic [ref=e1130]:
+            - generic [ref=e1131]: SSA LESSON VIDEO
+            - generic [ref=e1135]:
+              - text: Video lesson
+              - paragraph [ref=e1136]: Start coding with variables, expressions, and your first Python program.
+              - generic [ref=e1137]: Local YouTube preview · ssa-python-introduction · 8 min
+          - generic [ref=e1138]:
+            - generic [ref=e1139]: Section completed
+            - button "Completed" [disabled] [ref=e1143]
