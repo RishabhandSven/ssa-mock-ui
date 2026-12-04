@@ -177,6 +177,9 @@ export default function App() {
   const [category,setCategory]=useState('All pathways')
   const [selectedSection,setSelectedSection]=useState('s1')
   const [fullscreenSection,setFullscreenSection]=useState<string|null>(null)
+  useEffect(()=>{
+    window.scrollTo({top:0,left:0,behavior:'instant' as ScrollBehavior})
+  },[area,tab,showCourseDetail,courseId,fullscreenSection])
   const [drawer,setDrawer]=useState(false)
   const [roleMenu,setRoleMenu]=useState(false)
   const roleHolderRef=useRef<HTMLDivElement>(null)

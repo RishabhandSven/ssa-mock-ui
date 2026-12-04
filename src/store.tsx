@@ -159,7 +159,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return seed
   })
   const dataRef = useRef(data)
-  const [role, setRoleState] = useState<RoleId>('PROGRAM_MANAGER')
+  const [role, setRoleState] = useState<RoleId>('STUDENT')
   const persist = (next: Store) => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
@@ -256,7 +256,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const prev = dataRef.current
     const resetEvent = makeAudit(prev, role, 'demo_data_reset', 'workspace', 'ssa-demo', 'Demo seed restored; previous local demo state cleared.')
     commit({ ...seed, audit_logs: [resetEvent, ...prev.audit_logs] })
-    setRoleState('PROGRAM_MANAGER')
+    setRoleState('STUDENT')
   }
   const value = useMemo(() => ({ data, role, setRole, mutate, log, reset }), [data, role])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
