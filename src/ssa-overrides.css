@@ -5397,3 +5397,47 @@
   font-size: 12px;
   overflow-x: auto;
 }
+
+
+/* Program Manager Workspace: Dark-Navy Tables, Cards & Filter Bars */
+.ssa-studio-panel {
+  background: #122A52;
+  border: 1px solid rgba(238, 242, 248, 0.12);
+  color: #EEF2F8;
+}
+
+.ssa-panel-title h2 {
+  color: #EEF2F8;
+  font-size: 19px;
+}
+
+.ssa-panel-title p {
+  color: #B8C7E0;
+  font-size: 13.5px;
+}
+
+.ssa-table th {
+  color: #B8C7E0;
+  border-bottom-color: rgba(238, 242, 248, 0.12);
+}
+
+.ssa-table td {
+  color: #EEF2F8;
+  border-bottom-color: rgba(238, 242, 248, 0.08);
+}
+
+.ssa-admin-course {
+  background: rgba(24, 53, 100, 0.62);
+  border: 1px solid rgba(238, 242, 248, 0.12);
+  border-radius: 18px;
+}
+
+.ssa-admin-course-copy h3 {
+  color: #EEF2F8;
+  font-size: 18px;
+}
+
+.ssa-admin-course-copy p,
+.ssa-admin-course-copy small {
+  color: #B8C7E0;
+}
