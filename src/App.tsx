@@ -391,6 +391,208 @@ export default function App() {
   </div></MotionConfig>
 }
 
+function CreatureEmblem({ courseId, size = 48 }: { courseId: string; size?: number }) {
+  // Clean geometric creature/emblem SVG per course with fallback
+  const variant =
+    courseId === 'c-python' ? 'hummingbird'
+    : courseId === 'c-agentic' ? 'crane'
+    : courseId === 'c-devsecops' ? 'owl'
+    : courseId === 'c-analytics' ? 'koi'
+    : courseId === 'c-fullstack' ? 'fox'
+    : 'stag'
+
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <circle cx="32" cy="32" r="29" fill="rgba(24, 53, 100, 0.72)" stroke="rgba(238, 242, 248, 0.18)" strokeWidth="1.2" />
+      {variant === 'hummingbird' && (
+        <g>
+          <path d="M18 35C22 25 32 21 41 25C37 31 31 36 22 39L18 35Z" fill="#22D3EE" opacity="0.9" />
+          <path d="M27 26C25 17 31 12 37 14C34 20 32 24 30 27Z" fill="#EE5B00" />
+          <path d="M41 25L53 21L43 28Z" fill="#EEF2F8" />
+          <circle cx="39" cy="24" r="1.4" fill="#0B1F3F" />
+        </g>
+      )}
+      {variant === 'crane' && (
+        <g>
+          <path d="M16 38C24 28 36 26 46 31C39 36 29 39 16 38Z" fill="#EEF2F8" opacity="0.92" />
+          <path d="M32 28L25 14L38 23Z" fill="#EE5B00" />
+          <path d="M46 31L54 27L47 33Z" fill="#22D3EE" />
+        </g>
+      )}
+      {variant === 'owl' && (
+        <g>
+          <ellipse cx="32" cy="35" rx="12" ry="14" fill="#A78BFA" opacity="0.88" />
+          <circle cx="27" cy="29" r="3.5" fill="#EEF2F8" />
+          <circle cx="37" cy="29" r="3.5" fill="#EEF2F8" />
+          <circle cx="27" cy="29" r="1.4" fill="#0B1F3F" />
+          <circle cx="37" cy="29" r="1.4" fill="#0B1F3F" />
+          <path d="M30 33L34 33L32 37Z" fill="#EE5B00" />
+        </g>
+      )}
+      {variant === 'koi' && (
+        <g>
+          <path d="M18 36C22 25 35 22 44 28C41 37 30 42 18 36Z" fill="#EE5B00" opacity="0.92" />
+          <path d="M18 36L12 30L14 41Z" fill="#EEF2F8" opacity="0.85" />
+          <circle cx="38" cy="29" r="1.5" fill="#0B1F3F" />
+        </g>
+      )}
+      {variant === 'fox' && (
+        <g>
+          <path d="M20 22L28 28L22 36Z" fill="#EE5B00" />
+          <path d="M44 22L36 28L42 36Z" fill="#EE5B00" />
+          <path d="M22 32C22 26 42 26 42 32L32 45Z" fill="#EEF2F8" opacity="0.92" />
+          <circle cx="32" cy="43" r="2" fill="#0B1F3F" />
+        </g>
+      )}
+      {variant === 'stag' && (
+        <g>
+          <path d="M25 26L21 15M25 22L28 16M39 26L43 15M39 22L36 16" stroke="#EE5B00" strokeWidth="2" strokeLinecap="round" />
+          <path d="M24 28C24 24 40 24 40 28L36 44H28L24 28Z" fill="#EEF2F8" opacity="0.9" />
+          <circle cx="29" cy="32" r="1.4" fill="#0B1F3F" />
+          <circle cx="35" cy="32" r="1.4" fill="#0B1F3F" />
+        </g>
+      )}
+    </svg>
+  )
+}
+
+function CourseCreatureStage({
+  courses,
+  categories,
+  onOpen,
+}: {
+  courses: Row[]
+  categories: Row[]
+  onOpen: (id: string) => void
+}) {
+  const { data } = useStore()
+  const learner = data.users.find(u => u.role_id === 'STUDENT')
+  const [activeIdx, setActiveIdx] = useState(0)
+
+  if (courses.length === 0) return null
+  const safeIdx = ((activeIdx % courses.length) + courses.length) % courses.length
+  const activeCourse = courses[safeIdx]
+  const enrollment = data.student_enrollments.find(
+    item => item.student_id === learner?.id && item.course_id === activeCourse.id && item.enrollment_status === 'active'
+  )
+  const moduleCount = data.modules.filter(m => m.course_id === activeCourse.id).length
+  const categoryName = categories.find(c => c.id === activeCourse.category_id)?.name ?? 'Career Track'
+
+  const stepCourse = (delta: number) => {
+    setActiveIdx(prev => (prev + delta + courses.length) % courses.length)
+  }
+
+  return (
+    <section className="ssa-creature-stage" aria-label="Interactive course showcase">
+      {/* Stage 1: Course / Subject Selector Carousel */}
+      <div className="ssa-stage-carousel">
+        <button type="button" className="ssa-stage-nav" aria-label="Previous course" onClick={() => stepCourse(-1)}>
+          <ArrowLeft size={16} />
+        </button>
+        <div className="ssa-stage-medallions">
+          {courses.map((course, idx) => {
+            const isSelected = idx === safeIdx
+            const isEnrolled = data.student_enrollments.some(
+              e => e.student_id === learner?.id && e.course_id === course.id && e.enrollment_status === 'active'
+            )
+            return (
+              <motion.button
+                type="button"
+                key={course.id}
+                className={`ssa-medallion ${isSelected ? 'is-active' : ''}`}
+                onClick={() => setActiveIdx(idx)}
+                animate={{ scale: isSelected ? 1.08 : 0.92, opacity: isSelected ? 1 : 0.65 }}
+                transition={{ duration: 0.26, ease: MA_EASE }}
+                aria-pressed={isSelected}
+              >
+                <CreatureEmblem courseId={course.id} size={42} />
+                <span>{course.title.split(' ').slice(0, 2).join(' ')}</span>
+                <small className={isEnrolled ? 'is-enrolled' : ''}>{isEnrolled ? 'Enrolled' : 'Available'}</small>
+              </motion.button>
+            )
+          })}
+        </div>
+        <button type="button" className="ssa-stage-nav" aria-label="Next course" onClick={() => stepCourse(1)}>
+          <ArrowRight size={16} />
+        </button>
+      </div>
+      <div className="ssa-stage-dots" role="tablist" aria-label="Course selector dots">
+        {courses.map((course, idx) => (
+          <button
+            type="button"
+            key={course.id}
+            role="tab"
+            aria-selected={idx === safeIdx}
+            aria-label={`Select ${course.title}`}
+            className={`ssa-stage-dot ${idx === safeIdx ? 'is-active' : ''}`}
+            onClick={() => setActiveIdx(idx)}
+          />
+        ))}
+      </div>
+
+      {/* Stage 2: Creature Enlargement & Scene Expansion */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeCourse.id}
+          className="ssa-stage-showcase"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.34, ease: MA_EASE }}
+        >
+          <motion.div
+            className="ssa-stage-creature-wrap"
+            initial={{ scale: 0.82, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.45, ease: MA_EASE }}
+          >
+            <span className="ssa-stage-halo" aria-hidden="true" />
+            <motion.div
+              className="ssa-stage-creature-float"
+              animate={{ y: [0, -7, 0] }}
+              transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <CreatureEmblem courseId={activeCourse.id} size={142} />
+            </motion.div>
+          </motion.div>
+
+          <div className="ssa-stage-copy">
+            <div className="ssa-stage-badges">
+              <span className="ssa-kicker">{categoryName}</span>
+              <span className={`ssa-status ${enrollment ? 'status-published' : 'status-draft'}`}>
+                {enrollment ? `Enrolled · ${enrollment.progress}%` : 'Available to enroll'}
+              </span>
+            </div>
+            <h2>{activeCourse.title}</h2>
+            <p>{activeCourse.description}</p>
+            <div className="ssa-stage-actions">
+              <button type="button" className="ssa-button ssa-button-orange" onClick={() => onOpen(activeCourse.id)}>
+                {enrollment ? 'Continue learning' : 'Explore & enroll'} <ArrowRight size={15} />
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Stage 3: Sequential 3-Card Content Strip */}
+      <div className="ssa-stage-strip">
+        <motion.div className="ssa-stage-strip-card" initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={MA_VIEWPORT} transition={{ duration: 0.28, ease: MA_EASE }}>
+          <span>01 / OVERVIEW</span>
+          <b>{activeCourse.level} · {activeCourse.duration}</b>
+        </motion.div>
+        <motion.div className="ssa-stage-strip-card" initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={MA_VIEWPORT} transition={{ duration: 0.28, delay: 0.05, ease: MA_EASE }}>
+          <span>02 / CURRICULUM</span>
+          <b>{moduleCount} {moduleCount === 1 ? 'Module' : 'Modules'}</b>
+        </motion.div>
+        <motion.div className="ssa-stage-strip-card" initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={MA_VIEWPORT} transition={{ duration: 0.28, delay: 0.1, ease: MA_EASE }}>
+          <span>03 / COMMUNITY</span>
+          <b>{activeCourse.learner_count} Active Learners</b>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
 function PublicCatalog({courses,categories,search,setSearch,category,setCategory,onOpen}:{courses:Row[];categories:Row[];search:string;setSearch:(s:string)=>void;category:string;setCategory:(s:string)=>void;onOpen:(id:string)=>void}) {
   const featured=courses.find(course=>course.featured)??courses[0]
   const filtered=courses.filter(course=>(category==='All pathways'||categories.find(item=>item.id===course.category_id)?.name===category)&&`${course.title} ${course.description}`.toLowerCase().includes(search.toLowerCase()))
@@ -402,6 +604,7 @@ function PublicCatalog({courses,categories,search,setSearch,category,setCategory
   return <div className="ssa-catalog">
     <section className="ssa-hero" ref={heroRef}><motion.div className="ssa-hero-orbit" style={{y:orbitY,opacity:orbitOpacity}}/><motion.div className="ssa-hero-copy" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:0.42,ease:MA_EASE}}><span className="ssa-kicker"><i/> SUBHANU SKILL ACADEMY · BENGALURU</span><h1>Industry-ready skills.<br/><em>Built by doing.</em></h1><p>Hands-on IT training and internships in Bengaluru. Build practical technology skills through guided projects, expert instruction, and career-focused mentorship.</p><div className="ssa-hero-actions"><a href="#pathways" className="ssa-button ssa-button-orange">Explore career tracks <ArrowRight size={16}/></a><span><span className="ssa-hero-avatars">HANDS-ON</span> IT training &amp; internships</span></div></motion.div><motion.div className="ssa-hero-art" style={{y:artY}} initial={{opacity:0,scale:0.96}} animate={{opacity:1,scale:1}} transition={{duration:0.45,ease:MA_EASE}}><div className="ssa-art-ring ring-one"/><div className="ssa-art-ring ring-two"/><div className="ssa-art-sun">✳</div><div className="ssa-art-circle"><Sparkles size={35}/></div><div className="ssa-art-label">LEARN · BUILD<br/>· LAUNCH</div></motion.div><div className="ssa-hero-foot"><span>TECHNOLOGY TRAINING · BENGALURU</span><span>EXPLORE CERTIFICATION TRACKS <ArrowRight size={13}/></span></div></section>
     <motion.section className="ssa-impact-strip" initial={{opacity:0,y:14}} whileInView={{opacity:1,y:0}} viewport={MA_VIEWPORT} transition={{duration:0.38,ease:MA_EASE}}><div><b>01</b><span>Hands-on technical<br/>projects</span></div><div><b>02</b><span>Industry-aligned<br/>career tracks</span></div><div><b>03</b><span>Practical IT training<br/>&amp; internships</span></div><div className="ssa-impact-note">Build skills that move<br/>your <em>career forward.</em></div></motion.section>
+    <CourseCreatureStage courses={courses} categories={categories} onOpen={onOpen} />
     <section className="ssa-catalog-section" id="pathways"><motion.div className="ssa-section-heading" initial={{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={MA_VIEWPORT} transition={{duration:0.35,ease:MA_EASE}}><div><span className="ssa-kicker">INDUSTRY CERTIFICATION CATALOG</span><h2>Specialized<br/><em>Career Tracks.</em></h2><p>Explore hands-on technology certifications and internships in Bengaluru. Learn through guided projects, industry-aligned curriculum, and practical skills for your next career step.</p></div><span className="ssa-total">{courses.length.toString().padStart(2,'0')} TRACKS</span></motion.div><div className="ssa-catalog-tools"><div className="ssa-search-wrap"><label className="ssa-search"><Search size={16}/><input placeholder="Search certification tracks, skills, or technologies..." value={search} onChange={event=>setSearch(event.target.value)}/>{search&&<motion.button type="button" className="ssa-search-clear" aria-label="Clear search" onClick={()=>setSearch('')} initial={{rotate:-45,opacity:0}} animate={{rotate:0,opacity:1}} exit={{rotate:90,opacity:0}} transition={{duration:0.2,ease:MA_EASE}}><X size={14}/></motion.button>}</label><AnimatePresence>{search.trim().length>0&&<motion.div className="ssa-search-dropdown" initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0,y:4}} transition={{duration:0.2,ease:MA_EASE}}><div className="ssa-search-dropdown-head"><span>{filtered.length} {filtered.length===1?'match':'matches'}</span><small>Quick jump</small></div>{filtered.slice(0,4).map((course,idx)=><motion.button type="button" key={course.id} className="ssa-search-match" onClick={()=>onOpen(course.id)} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} transition={{duration:0.18,delay:idx*0.035,ease:MA_EASE}}><b>{course.title}</b><span>{categories.find(c=>c.id===course.category_id)?.name??'Track'}</span></motion.button>)}</motion.div>}</AnimatePresence></div><div className="ssa-categories">{(['All pathways',...categories.map(item=>item.name)]).map(catName=>{const active=category===catName;return <button className={active?'active':''} key={catName} onClick={()=>setCategory(catName)}>{active&&<motion.span className="ssa-filter-pill" layoutId="catalog-filter-pill" transition={{duration:0.24,ease:MA_EASE}}/>}<span>{catName==='All pathways'?'All tracks':catName}</span></button>})}</div></div><motion.div className="ssa-course-grid" layout><AnimatePresence mode="popLayout">{filtered.map((course,idx)=><CatalogCard key={course.id} course={course} index={idx} categories={categories} onOpen={()=>onOpen(course.id)}/>)}</AnimatePresence></motion.div>{filtered.length===0&&<motion.div className="ssa-empty" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:0.24,ease:MA_EASE}}><span>No tracks match these search or category filters.</span><button className="ssa-button ssa-button-orange" onClick={()=>{setSearch('');setCategory('All pathways')}}>Clear filters <RotateCcw size={14}/></button></motion.div>}</section>
     <motion.section className="ssa-quote" initial={{opacity:0,y:14}} whileInView={{opacity:1,y:0}} viewport={MA_VIEWPORT} transition={{duration:0.4,ease:MA_EASE}}><span className="ssa-quote-mark">“</span><blockquote>Build your career through hands-on technology training, portfolio projects, and industry-focused mentorship.</blockquote><span className="ssa-quote-by">THE SUBHANU SKILL ACADEMY APPROACH <i>✳</i></span></motion.section>
     <footer className="ssa-footer"><b>SUBHANU SKILL ACADEMY <i>(SSA)</i></b><span>IT Training &amp; Internships · Bengaluru</span><span>© 2026 Subhanu Skill Academy</span></footer>
