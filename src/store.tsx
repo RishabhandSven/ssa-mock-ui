@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 export const roleIds = ['PROGRAM_MANAGER', 'TRAINER_COORDINATOR', 'TRAINER', 'LEAD_TRAINER', 'STUDENT'] as const
 export type RoleId = typeof roleIds[number]
@@ -140,7 +140,7 @@ interface ContextValue {
   data: Store
   role: RoleId
   setRole: (role: RoleId) => void
-  mutate: (table: TableName, rows: Row[], action: string, target: string, details?: string) => boolean
+  mutate: (table: TableName, rows: Row[], action: string, target: string, details?: string, confirmed?: boolean) => boolean
   log: (action: string, entity: string, entityId: string, details?: string) => void
   reset: () => void
 }
@@ -156,37 +156,77 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     try { const saved = localStorage.getItem(STORAGE_KEY); if (saved) { const parsed: unknown = JSON.parse(saved); if (validStore(parsed)) return parsed } } catch { /* use fresh local demo seed */ }
     return seed
   })
-  const [role, setRole] = useState<RoleId>('PROGRAM_MANAGER')
-  useEffect(() => { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)) }, [data])
-  const makeAudit = (prev: Store, action: string, entity: string, entityId: string, details: string) => {
-    const actor = prev.users.find(user => user.role_id === role)
-    return { id: `audit-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, actor_id: actor?.id ?? role, actor_role: role, action, entity, entity_id: entityId, details, created_at: new Date().toISOString() }
+  const dataRef = useRef(data)
+  const [role, setRoleState] = useState<RoleId>('PROGRAM_MANAGER')
+  const persist = (next: Store) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+    } catch (error) {
+      throw new Error(`Unable to save SSA demo data to localStorage: ${error instanceof Error ? error.message : String(error)}`)
+    }
+  }
+  const commit = (next: Store) => {
+    persist(next)
+    dataRef.current = next
+    setData(next)
+  }
+  useEffect(() => { persist(dataRef.current) }, [])
+  const makeAudit = (prev: Store, actorRole: RoleId, action: string, entity: string, entityId: string, details: string): Row => {
+    const actor = prev.users.find(user => user.role_id === actorRole)
+    return Object.freeze({ id: `audit-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, actor_id: actor?.id ?? actorRole, actor_role: actorRole, action, entity, entity_id: entityId, details, created_at: new Date().toISOString() })
   }
   const log = (action: string, entity: string, entityId: string, details = '') => {
-    setData(prev => ({ ...prev, audit_logs: [makeAudit(prev, action, entity, entityId, details), ...prev.audit_logs] }))
+    const prev = dataRef.current
+    commit({ ...prev, audit_logs: [makeAudit(prev, role, action, entity, entityId, details), ...prev.audit_logs] })
   }
-  const mutate = (table: TableName, rows: Row[], action: string, target: string, details = '') => {
-    if (table === 'clients' && role !== 'PROGRAM_MANAGER') return false
+  const setRole = (nextRole: RoleId) => {
+    if (nextRole === role) return
+    const prev = dataRef.current
+    commit({ ...prev, audit_logs: [makeAudit(prev, role, 'role_preview_changed', 'users', prev.users.find(user => user.role_id === role)?.id ?? role, `Switched from ${role} to ${nextRole}`), ...prev.audit_logs] })
+    setRoleState(nextRole)
+  }
+  const mutate = (table: TableName, rows: Row[], action: string, target: string, details = '', confirmed = false) => {
+    const prev = dataRef.current
+    const before = prev[table]
+    if (table === 'audit_logs') return false
+    if (table === 'clients' && (role !== 'PROGRAM_MANAGER' || !confirmed)) return false
     if (table === 'sections' && rows.some(section => !['url', 'youtube', 'quiz', 'text'].includes(section.content_type))) return false
-    const before = data[table]
-    if (table === 'courses' && role !== 'PROGRAM_MANAGER') {
-      const attemptsToPublish = rows.some(row => row.status === 'published' && before.find(old => old.id === row.id)?.status !== 'published')
-      const attemptsToUnpublish = before.some(old => old.status === 'published' && rows.find(row => row.id === old.id)?.status !== 'published')
-      if (attemptsToPublish || attemptsToUnpublish) return false
+    if (table === 'courses') {
+      if (rows.some(row => !before.some(old => old.id === row.id) && row.status !== 'draft')) return false
+      const changesLifecycle = rows.some(row => {
+        const old = before.find(item => item.id === row.id)
+        return old?.status !== row.status && (old?.status === 'published' || row.status === 'published')
+      })
+      const removesPublished = before.some(old => old.status === 'published' && !rows.some(row => row.id === old.id))
+      if ((changesLifecycle || removesPublished) && (role !== 'PROGRAM_MANAGER' || !confirmed)) return false
     }
-    setData(prev => {
-      const audit = makeAudit(prev, action, table, target, details)
-      return table === 'audit_logs'
-        ? { ...prev, audit_logs: [audit, ...prev.audit_logs] }
-        : { ...prev, [table]: rows, audit_logs: [audit, ...prev.audit_logs] }
-    })
+    if (table === 'student_enrollments') {
+      const activatesEnrollment = rows.some(row => {
+        const old = before.find(item => item.id === row.id)
+        return row.enrollment_status === 'active' && (!old || old.enrollment_status !== 'active' || old.course_id !== row.course_id)
+      })
+      if (activatesEnrollment && rows.some(row => {
+        const old = before.find(item => item.id === row.id)
+        return row.enrollment_status === 'active' && (!old || old.enrollment_status !== 'active' || old.course_id !== row.course_id) &&
+          prev.courses.find(course => course.id === row.course_id)?.status !== 'published'
+      })) return false
+    }
+    if (table === 'batch_course_enrollments' && rows.some(row => {
+      const old = before.find(item => item.id === row.id)
+      return row.status === 'active' && (!old || old.status !== 'active' || old.course_id !== row.course_id) &&
+        prev.courses.find(course => course.id === row.course_id)?.status !== 'published'
+    })) {
+      return false
+    }
+    const audit = makeAudit(prev, role, action, table, target, details)
+    commit({ ...prev, [table]: rows, audit_logs: [audit, ...prev.audit_logs] })
     return true
   }
   const reset = () => {
-    localStorage.removeItem(STORAGE_KEY)
-    const resetEvent = { id: `audit-${Date.now()}`, actor_id: role, actor_role: role, action: 'demo_data_reset', entity: 'workspace', entity_id: 'ssa-demo', details: 'Demo seed restored; previous local demo state cleared.', created_at: new Date().toISOString() }
-    setData({ ...seed, audit_logs: [resetEvent, ...data.audit_logs] })
-    setRole('PROGRAM_MANAGER')
+    const prev = dataRef.current
+    const resetEvent = makeAudit(prev, role, 'demo_data_reset', 'workspace', 'ssa-demo', 'Demo seed restored; previous local demo state cleared.')
+    commit({ ...seed, audit_logs: [resetEvent, ...prev.audit_logs] })
+    setRoleState('PROGRAM_MANAGER')
   }
   const value = useMemo(() => ({ data, role, setRole, mutate, log, reset }), [data, role])
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

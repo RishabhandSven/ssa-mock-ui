@@ -3675,3 +3675,280 @@
     justify-content: flex-start;
   }
 }
+
+.ssa-app {
+  --paper: #0B1F3F;
+  --ink: #EEF2F8;
+  background: #0B1F3F;
+  color: #EEF2F8;
+}
+
+.ssa-app .ssa-topbar,
+.ssa-app .ssa-role-menu,
+.ssa-app .ssa-role-menu button,
+.ssa-app .ssa-search,
+.ssa-app .ssa-categories button,
+.ssa-app .ssa-course-card,
+.ssa-app .ssa-learning-card,
+.ssa-app .ssa-quote,
+.ssa-app .ssa-studio-panel,
+.ssa-app .ssa-stat,
+.ssa-app .ssa-client-card,
+.ssa-app .ssa-outline-card,
+.ssa-app .ssa-viewer-panel,
+.ssa-app .ssa-syllabus-module,
+.ssa-app .ssa-syllabus-chapter,
+.ssa-app .ssa-syllabus-section,
+.ssa-app .ssa-question,
+.ssa-app .ssa-enrol-panel,
+.ssa-app .ssa-detail-content-panel,
+.ssa-app .ssa-capstone-card,
+.ssa-app .ssa-outcome-card,
+.ssa-app .ssa-fullscreen,
+.ssa-app .ssa-fullscreen-content,
+.ssa-app .ssa-fs-drawer,
+.ssa-app .ssa-modal,
+.ssa-app .ssa-section-editor,
+.ssa-app .ssa-curriculum-tree,
+.ssa-app .ssa-schema-grid > div,
+.ssa-app .ssa-empty {
+  background-color: #122A52;
+  border-color: #254477;
+  color: #EEF2F8;
+}
+
+.ssa-app .ssa-role-menu button:hover,
+.ssa-app .ssa-categories button:hover,
+.ssa-app .ssa-syllabus-chapter,
+.ssa-app .ssa-syllabus-section,
+.ssa-app .ssa-question,
+.ssa-app .ssa-render-media,
+.ssa-app .ssa-render-text,
+.ssa-app .ssa-quiz-view,
+.ssa-app .ssa-activity,
+.ssa-app .ssa-schema-grid > div {
+  background-color: #183564;
+}
+
+.ssa-app .ssa-brand b,
+.ssa-app .ssa-mainnav button.active,
+.ssa-app .ssa-studio-heading h1,
+.ssa-app .ssa-card-body h3,
+.ssa-app .ssa-learning-card-body h2,
+.ssa-app .ssa-client-title h3,
+.ssa-app .ssa-section-heading h2,
+.ssa-app .ssa-course-tabs button.active,
+.ssa-app .ssa-syllabus-module summary b,
+.ssa-app .ssa-syllabus-chapter summary b,
+.ssa-app .ssa-syllabus-section summary b,
+.ssa-app .ssa-fullscreen h1,
+.ssa-app .ssa-modal h2 {
+  color: #EEF2F8;
+}
+
+.ssa-app p,
+.ssa-app small,
+.ssa-app .ssa-mainnav button,
+.ssa-app .ssa-brand small,
+.ssa-app .ssa-studio-heading p,
+.ssa-app .ssa-card-body > p,
+.ssa-app .ssa-learning-card-body p,
+.ssa-app .ssa-section-heading p,
+.ssa-app .ssa-quote-by,
+.ssa-app .ssa-muted,
+.ssa-app .ssa-table-caption,
+.ssa-app .ssa-fullscreen-eyebrow,
+.ssa-app .ssa-fullscreen-title,
+.ssa-app .ssa-course-metrics span {
+  color: #9AA7BC;
+}
+
+.ssa-app .ssa-button-quiet,
+.ssa-app .ssa-reset,
+.ssa-app .ssa-role,
+.ssa-app .ssa-categories button,
+.ssa-app .ssa-course-tabs button,
+.ssa-app .ssa-fullscreen-pagination button,
+.ssa-app .ssa-syllabus-section-content,
+.ssa-app .ssa-tools select,
+.ssa-app select,
+.ssa-app input,
+.ssa-app textarea {
+  background-color: #183564;
+  border-color: #34527F;
+  color: #EEF2F8;
+}
+
+.ssa-app input::placeholder,
+.ssa-app textarea::placeholder {
+  color: #9AA7BC;
+}
+
+.ssa-app .ssa-directory-email {
+  display: block;
+  max-width: 220px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ssa-app .ssa-card-click,
+.ssa-app .ssa-card-body,
+.ssa-app .ssa-learning-card-body,
+.ssa-app .ssa-admin-course-copy,
+.ssa-app .ssa-admin-course-actions,
+.ssa-app .ssa-tree-row,
+.ssa-app .ssa-tree-section,
+.ssa-app .ssa-person,
+.ssa-app .ssa-client-main,
+.ssa-app .ssa-client-title,
+.ssa-app .ssa-fullscreen-location,
+.ssa-app .ssa-syllabus-section summary {
+  min-width: 0;
+}
+
+.ssa-app .ssa-card-body h3,
+.ssa-app .ssa-learning-card-body h2,
+.ssa-app .ssa-admin-course-copy h3,
+.ssa-app .ssa-tree-row b,
+.ssa-app .ssa-tree-section .ssa-section-select,
+.ssa-app .ssa-fullscreen-location > *,
+.ssa-app .ssa-fs-drawer-head b,
+.ssa-app .ssa-fs-module b,
+.ssa-app .ssa-fs-chapter b,
+.ssa-app .ssa-fs-chapter button,
+.ssa-app .ssa-client-title h3,
+.ssa-app .ssa-person b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ssa-app .ssa-card-body h3,
+.ssa-app .ssa-learning-card-body h2,
+.ssa-app .ssa-admin-course-copy h3,
+.ssa-app .ssa-client-title h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+}
+
+.ssa-app .ssa-admin-course-copy,
+.ssa-app .ssa-tree-row,
+.ssa-app .ssa-client-main,
+.ssa-app .ssa-fullscreen-location,
+.ssa-app .ssa-person {
+  flex: 1;
+}
+
+.ssa-app .ssa-table td:not(.ssa-row-actions) {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ssa-app .ssa-row-actions {
+  flex-shrink: 0;
+}
+
+.ssa-app .ssa-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.ssa-app .ssa-empty .ssa-button {
+  width: fit-content;
+}
+
+.ssa-app .ssa-quiz-empty {
+  background: #183564;
+  border: 1px dashed #45628D;
+  color: #9AA7BC;
+}
+
+.ssa-app .ssa-quiz-empty b {
+  color: #EEF2F8;
+}
+
+.ssa-app .ssa-table th,
+.ssa-app .ssa-table td {
+  border-color: #254477;
+}
+
+.ssa-app .ssa-table thead {
+  background: #183564;
+}
+
+.ssa-app .ssa-modal-shade {
+  background: #06152BCC;
+}
+
+.ssa-app .ssa-syllabus-module summary,
+.ssa-app .ssa-syllabus-chapter summary,
+.ssa-app .ssa-syllabus-section summary,
+.ssa-app .ssa-tree-row,
+.ssa-app .ssa-tree-section,
+.ssa-app .ssa-tools {
+  color: #EEF2F8;
+}
+
+.ssa-app .ssa-course-metrics,
+.ssa-app .ssa-media-panel,
+.ssa-app .ssa-locked-content,
+.ssa-app .ssa-table,
+.ssa-app .ssa-syllabus-module > summary,
+.ssa-app .ssa-syllabus-chapter > summary,
+.ssa-app .ssa-syllabus-section > summary,
+.ssa-app .ssa-card-badges > span,
+.ssa-app .ssa-card-chips > span,
+.ssa-app .ssa-skill-tags > span {
+  background-color: #122A52;
+  border-color: #254477;
+  color: #EEF2F8;
+}
+
+.ssa-app .ssa-card-badges > span:first-child {
+  background-color: #183564;
+  color: #EEF2F8;
+}
+
+.ssa-app .ssa-course-metrics > div,
+.ssa-app .ssa-table td,
+.ssa-app .ssa-syllabus-module summary b,
+.ssa-app .ssa-syllabus-chapter summary b,
+.ssa-app .ssa-syllabus-section summary b,
+.ssa-app .ssa-media-panel-copy h2,
+.ssa-app .ssa-locked-content b {
+  color: #EEF2F8;
+}
+
+.ssa-app .ssa-table td,
+.ssa-app .ssa-table th {
+  background-color: #122A52;
+  color: #EEF2F8;
+}
+
+.ssa-app .ssa-syllabus-module > summary:hover,
+.ssa-app .ssa-syllabus-chapter > summary:hover,
+.ssa-app .ssa-syllabus-section > summary:hover {
+  background-color: #183564;
+}
+
+.ssa-app .ssa-syllabus-module summary > b,
+.ssa-app .ssa-syllabus-chapter summary > b,
+.ssa-app .ssa-syllabus-section summary > b {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .ssa-app .ssa-directory-email {
+    max-width: 155px;
+  }
+}
