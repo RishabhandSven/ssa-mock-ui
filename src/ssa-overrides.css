@@ -3676,6 +3676,82 @@
   }
 }
 
+.ssa-syllabus-module > summary,
+.ssa-syllabus-chapter > summary,
+.ssa-syllabus-section > summary {
+  min-width: 0;
+}
+
+.ssa-syllabus-module > summary > b,
+.ssa-syllabus-chapter > summary > b,
+.ssa-syllabus-section > summary > b {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ssa-admin-course,
+.ssa-admin-course-copy,
+.ssa-admin-course-actions,
+.ssa-tree-level,
+.ssa-tree-child,
+.ssa-tree-row,
+.ssa-tree-section,
+.ssa-section-select {
+  min-width: 0;
+}
+
+.ssa-admin-course-copy h3,
+.ssa-tree-row > b,
+.ssa-tree-section .ssa-section-select,
+.ssa-fullscreen-location > span,
+.ssa-fullscreen-location > b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ssa-admin-course-copy h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+}
+
+.ssa-tree-row > b {
+  flex: 1 1 auto;
+}
+
+.ssa-tree-row > button:not(:first-child) {
+  flex: 0 0 auto;
+}
+
+.ssa-tree-section .ssa-section-select {
+  flex: 1 1 auto;
+}
+
+.ssa-admin-course-actions {
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+}
+
+.ssa-quiz-empty .ssa-button {
+  margin-top: 6px;
+}
+
+@media (max-width: 760px) {
+  .ssa-admin-course {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .ssa-admin-course-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+}
+
 .ssa-app {
   --paper: #0B1F3F;
   --ink: #EEF2F8;

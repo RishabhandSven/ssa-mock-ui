@@ -146,6 +146,8 @@ interface ContextValue {
 }
 const Ctx = createContext<ContextValue | null>(null)
 const STORAGE_KEY = 'ssa-stellarx-v33-tech-programs-v2'
+const isPublished = (course?: Row) => String(course?.status ?? '').toLowerCase() === 'published'
+const isActive = (value: unknown) => String(value ?? '').toLowerCase() === 'active'
 function validStore(value: unknown): value is Store {
   if (!value || typeof value !== 'object') return false
   const record = value as Record<string, unknown>
@@ -192,34 +194,62 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (table === 'clients' && (role !== 'PROGRAM_MANAGER' || !confirmed)) return false
     if (table === 'sections' && rows.some(section => !['url', 'youtube', 'quiz', 'text'].includes(section.content_type))) return false
     if (table === 'courses') {
-      if (rows.some(row => !before.some(old => old.id === row.id) && row.status !== 'draft')) return false
-      const changesLifecycle = rows.some(row => {
+      if (rows.some(row => !['draft', 'published'].includes(String(row.status ?? '').toLowerCase()))) return false
+      if (rows.some(row => !before.some(old => old.id === row.id) && String(row.status).toLowerCase() !== 'draft')) return false
+      const lifecycleChanges = rows.flatMap(row => {
         const old = before.find(item => item.id === row.id)
-        return old?.status !== row.status && (old?.status === 'published' || row.status === 'published')
+        const oldStatus = String(old?.status ?? '').toLowerCase()
+        const nextStatus = String(row.status ?? '').toLowerCase()
+        return old && oldStatus !== nextStatus ? [{ oldStatus, nextStatus }] : []
       })
-      const removesPublished = before.some(old => old.status === 'published' && !rows.some(row => row.id === old.id))
-      if ((changesLifecycle || removesPublished) && (role !== 'PROGRAM_MANAGER' || !confirmed)) return false
+      const removesPublished = before.some(old => isPublished(old) && !rows.some(row => row.id === old.id))
+      const invalidTransition = lifecycleChanges.some(({ oldStatus, nextStatus }) =>
+        !((oldStatus === 'draft' && nextStatus === 'published') || (oldStatus === 'published' && nextStatus === 'draft')),
+      )
+      if (invalidTransition || (lifecycleChanges.length > 0 && (role !== 'PROGRAM_MANAGER' || !confirmed)) ||
+        (removesPublished && (role !== 'PROGRAM_MANAGER' || !confirmed))) return false
     }
     if (table === 'student_enrollments') {
-      const activatesEnrollment = rows.some(row => {
+      const activationRows = rows.filter(row => {
         const old = before.find(item => item.id === row.id)
-        return row.enrollment_status === 'active' && (!old || old.enrollment_status !== 'active' || old.course_id !== row.course_id)
+        if (!isActive(row.enrollment_status)) return false
+        if (old && (old.student_id !== row.student_id || old.course_id !== row.course_id)) return true
+        return !old || !isActive(old.enrollment_status)
       })
-      if (activatesEnrollment && rows.some(row => {
+      if (activationRows.some(row => {
         const old = before.find(item => item.id === row.id)
-        return row.enrollment_status === 'active' && (!old || old.enrollment_status !== 'active' || old.course_id !== row.course_id) &&
-          prev.courses.find(course => course.id === row.course_id)?.status !== 'published'
+        return Boolean(old && (old.student_id !== row.student_id || old.course_id !== row.course_id)) ||
+          !isPublished(prev.courses.find(course => course.id === row.course_id))
       })) return false
     }
     if (table === 'batch_course_enrollments' && rows.some(row => {
       const old = before.find(item => item.id === row.id)
-      return row.status === 'active' && (!old || old.status !== 'active' || old.course_id !== row.course_id) &&
-        prev.courses.find(course => course.id === row.course_id)?.status !== 'published'
+      const activating = isActive(row.status) && (!old || !isActive(old.status) || old.course_id !== row.course_id)
+      return activating && (!isPublished(prev.courses.find(course => course.id === row.course_id)) ||
+        (old && old.course_id !== row.course_id))
     })) {
       return false
     }
+    const nextRows = table === 'student_enrollments'
+      ? rows.map(row => {
+        const old = before.find(item => item.id === row.id)
+        if (!old || !isActive(row.enrollment_status) || isActive(old.enrollment_status)) return row
+        return {
+          ...row,
+          student_id: old.student_id,
+          course_id: old.course_id,
+          enrolled_at: old.enrolled_at,
+          progress: old.progress,
+          progress_percentage: old.progress_percentage,
+          completed_sections: old.completed_sections,
+          grade: old.grade,
+          last_active_slide_id: old.last_active_slide_id,
+          last_active_section_title: old.last_active_section_title,
+        }
+      })
+      : rows
     const audit = makeAudit(prev, role, action, table, target, details)
-    commit({ ...prev, [table]: rows, audit_logs: [audit, ...prev.audit_logs] })
+    commit({ ...prev, [table]: nextRows, audit_logs: [audit, ...prev.audit_logs] })
     return true
   }
   const reset = () => {
