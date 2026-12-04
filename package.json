@@ -9,6 +9,7 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
+    "firebase": "^13.4.0",
     "framer-motion": "^14.14.0",
     "lucide-react": "^1.87.0",
     "react": "^19.3.1",

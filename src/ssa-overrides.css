@@ -4028,3 +4028,839 @@
     max-width: 155px;
   }
 }
+
+/* Readable type, calmer rhythm, and responsive card spacing. */
+.ssa-app {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.ssa-app .ssa-card-body > p,
+.ssa-app .ssa-learning-card-body p,
+.ssa-app .ssa-section-heading p,
+.ssa-app .ssa-studio-title p,
+.ssa-app .ssa-studio-heading p,
+.ssa-app .ssa-panel-title p,
+.ssa-app .ssa-import-header p,
+.ssa-app .ssa-assignment-head p,
+.ssa-app .ssa-client-main p,
+.ssa-app .ssa-grade-directory .ssa-tools small,
+.ssa-app .ssa-modal-head p,
+.ssa-app .ssa-confirm > p,
+.ssa-app .ssa-lifecycle-confirm > p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.ssa-app .ssa-panel-title h2,
+.ssa-app .ssa-client-title h3,
+.ssa-app .ssa-assignment-head h2,
+.ssa-app .ssa-learning-card-body h2,
+.ssa-app .ssa-modal-head h2,
+.ssa-app .ssa-confirm h2 {
+  font-size: clamp(18px, 1.45vw, 20px);
+  line-height: 1.4;
+}
+
+.ssa-app .ssa-studio-title h1,
+.ssa-app .ssa-studio-heading h1 {
+  font-size: clamp(28px, 3.1vw, 36px);
+  line-height: 1.2;
+}
+
+.ssa-app .ssa-status,
+.ssa-app .ssa-card-badges > span,
+.ssa-app .ssa-card-chips > span,
+.ssa-app .ssa-client-tags code,
+.ssa-app .ssa-client-tags span,
+.ssa-app .ssa-client-counts,
+.ssa-app .ssa-assignment-head small,
+.ssa-app .ssa-assignment-card-meta,
+.ssa-app .ssa-assignment-review-heading,
+.ssa-app .ssa-assignment-progress > div:first-child {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ssa-app .ssa-overview {
+  gap: 24px;
+}
+
+.ssa-app .ssa-overview-grid {
+  align-items: start;
+  gap: 24px;
+}
+
+.ssa-app .ssa-overview-grid > .ssa-studio-panel,
+.ssa-app .ssa-schema-panel {
+  padding: 24px;
+}
+
+.ssa-app .ssa-panel-title {
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ssa-app .ssa-panel-title > div {
+  min-width: 0;
+}
+
+.ssa-app .ssa-overview-course {
+  min-width: 0;
+  min-height: 78px;
+  gap: 14px;
+  padding: 15px 14px;
+  line-height: 1.55;
+}
+
+.ssa-app .ssa-overview-course > div:nth-child(2) {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.ssa-app .ssa-overview-course b,
+.ssa-app .ssa-attention-row b {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ssa-app .ssa-overview-course small,
+.ssa-app .ssa-attention-row small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ssa-app .ssa-attention-row {
+  min-height: 78px;
+  gap: 14px;
+  padding: 15px;
+  line-height: 1.5;
+}
+
+.ssa-app .ssa-attention-row > div {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.ssa-app .ssa-schema-grid {
+  gap: 12px;
+}
+
+.ssa-app .ssa-schema-grid > div {
+  min-width: 0;
+  gap: 7px;
+  padding: 14px;
+  line-height: 1.5;
+}
+
+.ssa-app .ssa-schema-grid > div > span,
+.ssa-app .ssa-schema-grid code {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ssa-app .ssa-schema-grid > div > b {
+  font-size: 18px;
+}
+
+.ssa-app .ssa-client-grid .ssa-client-card {
+  grid-template-columns: 48px minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 18px;
+  padding: 20px;
+  line-height: 1.55;
+}
+
+.ssa-app .ssa-client-title {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 11px;
+}
+
+.ssa-app .ssa-client-main {
+  display: grid;
+  gap: 7px;
+}
+
+.ssa-app .ssa-client-main p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ssa-app .ssa-client-tags,
+.ssa-app .ssa-client-counts,
+.ssa-app .ssa-row-actions {
+  gap: 10px;
+}
+
+.ssa-app .ssa-client-tags code,
+.ssa-app .ssa-client-tags span {
+  padding: 6px 10px;
+}
+
+.ssa-app .ssa-client-counts span {
+  min-width: 72px;
+  gap: 5px;
+  line-height: 1.45;
+}
+
+.ssa-app .ssa-client-counts b {
+  font-size: 18px;
+}
+
+.ssa-app .ssa-row-actions button {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+}
+
+.ssa-app .ssa-assignment-stack {
+  gap: 22px;
+}
+
+.ssa-app .ssa-assignment-toolbar {
+  gap: 20px;
+  padding: 22px;
+}
+
+.ssa-app .ssa-assignment-filters {
+  gap: 10px;
+}
+
+.ssa-app .ssa-assignment-filters button {
+  min-height: 42px;
+  gap: 10px;
+  padding-inline: 15px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ssa-app .ssa-assignment-filter-row {
+  gap: 14px;
+}
+
+.ssa-app .ssa-assignment-filter-row label {
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ssa-app .ssa-assignment-filter-row select {
+  min-height: 42px;
+  font-size: 14px;
+}
+
+.ssa-app .ssa-assignment-filter-row > span {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ssa-app .ssa-assignment-grid {
+  gap: 20px;
+}
+
+.ssa-app .ssa-assignment-card {
+  padding: 22px;
+  line-height: 1.55;
+}
+
+.ssa-app .ssa-assignment-card .ssa-assignment-head {
+  min-height: 190px;
+  gap: 14px;
+  padding-bottom: 18px;
+}
+
+.ssa-app .ssa-assignment-head p {
+  margin: 10px 0;
+  line-height: 1.65;
+}
+
+.ssa-app .ssa-assignment-head small {
+  margin-top: 10px;
+}
+
+.ssa-app .ssa-assignment-card-meta,
+.ssa-app .ssa-assignment-review-heading {
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding-block: 14px;
+}
+
+.ssa-app .ssa-assignment-card-meta > *,
+.ssa-app .ssa-assignment-review-heading > * {
+  min-width: 0;
+}
+
+.ssa-app .ssa-assignment-progress {
+  gap: 11px;
+  padding-block: 12px 17px;
+}
+
+.ssa-app .ssa-assignment-progress > div:first-child {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 13px;
+}
+
+.ssa-app .ssa-assignment-progress > div:first-child b {
+  font-size: 13px;
+}
+
+.ssa-app .ssa-assignment-review-heading b {
+  font-size: 14px;
+}
+
+.ssa-app .ssa-assignment-card .ssa-submit-form textarea,
+.ssa-app .ssa-assignment-card .ssa-grade-form textarea {
+  min-height: 86px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.ssa-app .ssa-grade-form {
+  gap: 14px;
+  padding: 16px;
+}
+
+.ssa-app .ssa-grade-form label {
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ssa-app .ssa-modal {
+  line-height: 1.55;
+}
+
+.ssa-app .ssa-modal-fields > label,
+.ssa-app .ssa-modal-fields input,
+.ssa-app .ssa-modal-fields select,
+.ssa-app .ssa-modal-fields textarea,
+.ssa-app .ssa-permission-hint {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ssa-app :where(button, a, input, select, textarea, .ssa-studio-panel, .ssa-stat, .ssa-overview-course, .ssa-attention-row, .ssa-client-card, .ssa-assignment-card) {
+  transition-duration: 160ms;
+  transition-timing-function: ease;
+}
+
+@media (max-width: 1100px) {
+  .ssa-app .ssa-client-grid .ssa-client-card {
+    grid-template-columns: 48px minmax(0, 1fr) minmax(120px, auto);
+  }
+
+  .ssa-app .ssa-client-counts {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .ssa-app .ssa-client-card .ssa-row-actions {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .ssa-app .ssa-assignment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .ssa-app .ssa-overview-grid {
+    gap: 16px;
+  }
+
+  .ssa-app .ssa-overview-grid > .ssa-studio-panel,
+  .ssa-app .ssa-schema-panel,
+  .ssa-app .ssa-assignment-toolbar,
+  .ssa-app .ssa-assignment-card {
+    padding: 18px;
+  }
+
+  .ssa-app .ssa-client-grid .ssa-client-card {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .ssa-app .ssa-client-counts {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    padding-left: 2px;
+  }
+
+  .ssa-app .ssa-client-card .ssa-row-actions {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-content: flex-start;
+  }
+
+  .ssa-app .ssa-assignment-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ssa-app .ssa-assignment-card .ssa-assignment-head {
+    min-height: auto;
+  }
+
+  .ssa-app .ssa-assignment-filter-row > span {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ssa-app *,
+  .ssa-app *::before,
+  .ssa-app *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Notosan-inspired Multi-Stage Scroll Story (My Learning) */
+.ssa-story-shell {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0B1F3F 0%, #0E254B 48%, #0B1F3F 100%);
+  color: #EEF2F8;
+  border-radius: 26px;
+  padding: 44px clamp(20px, 4vw, 52px) 64px;
+  margin-bottom: 32px;
+}
+
+.ssa-story-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ssa-story-summit-glow {
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 620px;
+  height: 460px;
+  background: radial-gradient(circle at 65% 35%, rgba(238, 91, 0, 0.34), rgba(238, 91, 0, 0.08) 55%, transparent 75%);
+  filter: blur(18px);
+}
+
+.ssa-story-waterfall {
+  position: absolute;
+  top: 10%;
+  right: clamp(24px, 7vw, 96px);
+  width: 110px;
+  height: 82%;
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.04), rgba(34, 211, 238, 0.18) 30%, rgba(238, 242, 248, 0.14) 70%, rgba(34, 211, 238, 0.02));
+  border-radius: 999px;
+  filter: blur(2px);
+  opacity: 0.65;
+}
+
+.ssa-water-streak {
+  position: absolute;
+  top: -20%;
+  width: 2px;
+  height: 36%;
+  background: linear-gradient(180deg, transparent, rgba(238, 242, 248, 0.65), transparent);
+  animation: ssaWaterFlow 3.4s linear infinite;
+}
+
+.ssa-water-streak.s1 { left: 24%; animation-duration: 3.1s; }
+.ssa-water-streak.s2 { left: 52%; animation-duration: 2.6s; animation-delay: 0.9s; }
+.ssa-water-streak.s3 { left: 78%; animation-duration: 3.6s; animation-delay: 1.7s; }
+
+@keyframes ssaWaterFlow {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.75; }
+  80% { opacity: 0.65; }
+  100% { transform: translateY(320%); opacity: 0; }
+}
+
+.ssa-story-rays {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -32deg,
+    transparent,
+    transparent 64px,
+    rgba(238, 242, 248, 0.04) 64px,
+    rgba(238, 242, 248, 0.04) 96px
+  );
+  mask-image: radial-gradient(ellipse at 70% 45%, black 20%, transparent 78%);
+}
+
+.ssa-story-particles span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(238, 242, 248, 0.45);
+  animation: ssaAirRise 7s ease-in-out infinite;
+}
+
+.ssa-story-particles .p1 { left: 14%; bottom: 18%; animation-delay: 0s; }
+.ssa-story-particles .p2 { left: 38%; bottom: 10%; animation-delay: 1.8s; width: 4px; height: 4px; }
+.ssa-story-particles .p3 { left: 66%; bottom: 24%; animation-delay: 3.2s; }
+.ssa-story-particles .p4 { left: 82%; bottom: 14%; animation-delay: 4.5s; width: 3px; height: 3px; }
+
+@keyframes ssaAirRise {
+  0% { transform: translateY(0) scale(0.9); opacity: 0; }
+  25% { opacity: 0.65; }
+  75% { opacity: 0.45; }
+  100% { transform: translateY(-110px) scale(1.15); opacity: 0; }
+}
+
+.ssa-story-band {
+  position: relative;
+  z-index: 1;
+  padding: 28px 0 56px;
+}
+
+.ssa-story-band + .ssa-story-band {
+  border-top: 1px solid rgba(238, 242, 248, 0.1);
+}
+
+.ssa-story-shell .ssa-kicker {
+  color: #EE5B00;
+  letter-spacing: 0.14em;
+  font-size: 12px;
+}
+
+.ssa-story-shell h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.18;
+  color: #EEF2F8;
+  margin: 8px 0 10px;
+}
+
+.ssa-story-shell h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.25;
+  color: #EEF2F8;
+  margin: 6px 0 8px;
+}
+
+.ssa-story-shell p {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: rgba(238, 242, 248, 0.82);
+  max-width: 60ch;
+}
+
+.ssa-story-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+  max-width: 560px;
+}
+
+.ssa-story-metrics > div {
+  background: rgba(18, 42, 82, 0.78);
+  border: 1px solid rgba(238, 242, 248, 0.12);
+  border-radius: 16px;
+  padding: 14px 18px;
+  backdrop-filter: blur(8px);
+}
+
+.ssa-story-metrics span {
+  display: block;
+  font-size: 12.5px;
+  color: #9AA7BC;
+  margin-bottom: 4px;
+}
+
+.ssa-story-metrics b {
+  font-size: 24px;
+  color: #EEF2F8;
+  font-weight: 700;
+}
+
+.ssa-band-head {
+  margin-bottom: 24px;
+}
+
+.ssa-story-shell .ssa-learning-card {
+  background: rgba(18, 42, 82, 0.88);
+  border: 1px solid rgba(238, 242, 248, 0.14);
+  color: #EEF2F8;
+}
+
+.ssa-story-shell .ssa-learning-card-body h3 {
+  font-size: 19px;
+  line-height: 1.35;
+  color: #EEF2F8;
+  margin: 6px 0;
+}
+
+.ssa-story-shell .ssa-learning-card-body p {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #9AA7BC;
+}
+
+.ssa-story-bird {
+  position: absolute;
+  pointer-events: none;
+  color: rgba(238, 242, 248, 0.55);
+}
+
+.ssa-story-bird-right {
+  top: 22px;
+  right: 18%;
+}
+
+.ssa-story-bird-left {
+  top: 18px;
+  left: 42%;
+}
+
+.ssa-habitat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  gap: 28px;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  .ssa-habitat-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ssa-milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0 22px;
+}
+
+.ssa-milestone-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(24, 53, 100, 0.72);
+  border: 1px solid rgba(238, 242, 248, 0.12);
+  border-radius: 16px;
+}
+
+.ssa-milestone-item b {
+  display: block;
+  font-size: 15.5px;
+  color: #EEF2F8;
+  margin-bottom: 2px;
+}
+
+.ssa-milestone-item small {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #9AA7BC;
+}
+
+.ssa-deer-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 230px;
+  pointer-events: none;
+}
+
+.ssa-deer-svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  filter: drop-shadow(0 16px 28px rgba(4, 12, 28, 0.45));
+}
+
+.ssa-deer-bird {
+  position: absolute;
+  color: rgba(238, 242, 248, 0.6);
+}
+
+.ssa-deer-bird-a {
+  top: 16px;
+  left: 14%;
+}
+
+.ssa-deer-bird-b {
+  top: 44px;
+  right: 12%;
+  transform: scale(0.82);
+}
+
+.ssa-deer-foliage {
+  position: absolute;
+  bottom: 8px;
+  left: 12%;
+  right: 12%;
+  height: 28px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(34, 211, 238, 0.16), transparent 72%);
+}
+
+
+/* Part 1 & Part 2: Catalog Bento, Filter Pill, Course Detail Tabs, Accordion & Reading Flow */
+.ssa-course-card {
+  position: relative;
+  background: #122A52;
+  border: 1px solid rgba(238, 242, 248, 0.12);
+  color: #EEF2F8;
+  transition: border-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ssa-course-card:hover,
+.ssa-course-card:focus-within {
+  border-color: rgba(238, 91, 0, 0.48);
+}
+
+.ssa-card-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 0%, rgba(238, 91, 0, 0.16), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ssa-course-card:hover .ssa-card-glow,
+.ssa-course-card:focus-within .ssa-card-glow {
+  opacity: 1;
+}
+
+.ssa-course-card .ssa-card-body h3 {
+  font-size: 19px;
+  line-height: 1.32;
+  color: #EEF2F8;
+  text-align: left;
+}
+
+.ssa-course-card .ssa-card-body p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(238, 242, 248, 0.78);
+}
+
+.ssa-course-card .ssa-card-bottom b svg {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ssa-course-card:hover .ssa-card-bottom b svg {
+  transform: translateX(4px);
+}
+
+.ssa-categories button {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.ssa-categories button > span:last-child {
+  position: relative;
+  z-index: 2;
+}
+
+.ssa-filter-pill {
+  position: absolute;
+  inset: 0;
+  background: #EE5B00;
+  border-radius: inherit;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ssa-course-tabs button {
+  position: relative;
+}
+
+.ssa-tab-indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2.5px;
+  background: #EE5B00;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.ssa-detail-progress-bar {
+  margin: 14px 0 22px;
+  padding: 14px 18px;
+  background: #122A52;
+  border: 1px solid rgba(238, 242, 248, 0.12);
+  border-radius: 16px;
+}
+
+.ssa-detail-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  color: #EEF2F8;
+  margin-bottom: 8px;
+}
+
+.ssa-detail-progress-bar .ssa-progress,
+.ssa-fullscreen-progress {
+  height: 6px;
+  background: #183564;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ssa-detail-progress-bar .ssa-progress > span,
+.ssa-fullscreen-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #EE5B00;
+  border-radius: 999px;
+}
+
+.ssa-accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ssa-accordion-trigger b {
+  flex: 1;
+  font-size: 16.5px;
+}
+
+.ssa-accordion-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #9AA7BC;
+}
+
+.ssa-reading-flow {
+  max-width: 70ch;
+  font-size: 15.5px;
+  line-height: 1.65;
+}

@@ -1,5 +1,5 @@
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import {
   ArrowDownToLine, ArrowLeft, ArrowRight, BookOpen, BriefcaseBusiness, Check, CheckCircle2,
   ChevronDown, ChevronRight, CircleHelp, Clock3, FileText, GraduationCap, LayoutDashboard,
@@ -29,6 +29,31 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).map(part=>p
 const localDate = () => new Date().toISOString().slice(0,10)
 const uid = (prefix: string) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2,7)}`
 
+const MA_EASE = [0.22, 1, 0.36, 1] as const
+const MA_VIEWPORT = { once: true, amount: 'some' as const }
+
+function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, { stiffness: 280, damping: 32, restDelta: 0.001 })
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{
+        scaleX,
+        transformOrigin: '0% 50%',
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        height: 2,
+        background: 'linear-gradient(90deg, rgba(238, 91, 0, 0.72), #EE5B00)',
+        zIndex: 60,
+        pointerEvents: 'none',
+      }}
+    />
+  )
+}
+
 export default function App() {
   const {data,role,setRole,mutate,log,reset}=useStore()
   const [area,setArea]=useState<'Catalog'|'My learning'|'Studio'>('Catalog')
@@ -41,10 +66,36 @@ export default function App() {
   const [fullscreenSection,setFullscreenSection]=useState<string|null>(null)
   const [drawer,setDrawer]=useState(false)
   const [roleMenu,setRoleMenu]=useState(false)
+  const roleHolderRef=useRef<HTMLDivElement>(null)
   const [dialog,setDialog]=useState<Dialog>(null)
   const [toast,setToast]=useState('')
   const [confirmReset,setConfirmReset]=useState(false)
   const [pendingClientChange,setPendingClientChange]=useState<PendingClientChange|null>(null)
+  useEffect(()=>{
+    if(!roleMenu&&!drawer)return
+    const closeMenus=()=>{setRoleMenu(false);setDrawer(false)}
+    const handlePointerDown=(event:PointerEvent)=>{
+      if(roleHolderRef.current?.contains(event.target as Node))return
+      setRoleMenu(false)
+    }
+    const handleKeyDown=(event:KeyboardEvent)=>{
+      if(event.key==='Escape')closeMenus()
+    }
+    document.addEventListener('pointerdown',handlePointerDown)
+    window.addEventListener('keydown',handleKeyDown)
+    window.addEventListener('scroll',closeMenus,true)
+    return ()=>{
+      document.removeEventListener('pointerdown',handlePointerDown)
+      window.removeEventListener('keydown',handleKeyDown)
+      window.removeEventListener('scroll',closeMenus,true)
+    }
+  },[roleMenu,drawer])
+  useEffect(()=>{
+    if(role==='STUDENT'&&area==='Studio'&&!['Overview','Courses','Grades'].includes(tab)){
+      setTab('Overview')
+      setSearch('')
+    }
+  },[role,area,tab])
   const notify=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(''),3000)}
   const course=data.courses.find(course=>course.id===courseId)??data.courses[0]
   const student=data.users.find(user=>user.role_id==='STUDENT'&&user.status==='active')
@@ -202,11 +253,12 @@ export default function App() {
     notify(`Knowledge check complete · ${pct}%`)
   }
   const navTo=(next:StudioTab)=>{setTab(next);setSearch('');setDrawer(false)}
-  return <div className="ssa-app">
+  return <MotionConfig reducedMotion="user"><div className="ssa-app">
+    <ScrollProgressBar />
     <header className="ssa-topbar">
       <button className="ssa-brand" aria-label="Subhanu Skill Academy home" onClick={()=>changeArea('Catalog')}><span className="ssa-mark">S</span><span><b>SUBHANU SKILL ACADEMY</b><small>SSA · IT TRAINING &amp; INTERNSHIPS</small></span></button>
       <nav className="ssa-mainnav"><button className={area==='Catalog'?'active':''} onClick={()=>changeArea('Catalog')}>Explore courses</button><button className={area==='My learning'?'active':''} onClick={()=>changeArea('My learning')}>My learning</button><button className={area==='Studio'?'active':''} onClick={()=>changeArea('Studio')}>LMS Studio</button></nav>
-      <div className="ssa-top-actions"><div className="ssa-role-holder"><button className="ssa-role" onClick={()=>setRoleMenu(!roleMenu)}><span className="ssa-live"/>{roleLabels[role]}<ChevronDown size={14}/></button>{roleMenu&&<div className="ssa-role-menu">{roleIds.map(id=><button key={id} onClick={()=>{setRole(id);if(id==='STUDENT'&&area==='Studio'){setArea('My learning');setTab('Overview');setSearch('');setShowCourseDetail(false)}setRoleMenu(false);notify(`Previewing ${roleLabels[id]} experience`)}}>{roleLabels[id]}{role===id&&<Check size={14}/>}</button>)}</div>}</div><button className="ssa-reset" onClick={()=>setConfirmReset(true)}><RotateCcw size={14}/> Reset demo</button><button className="ssa-avatar" title={personName(currentUser)}>{currentUser?.avatar??'SSA'}</button><button className="ssa-menu-button" onClick={()=>setDrawer(!drawer)} aria-label="Open navigation"><Menu size={20}/></button></div>
+      <div className="ssa-top-actions"><div className="ssa-role-holder" ref={roleHolderRef}><button className="ssa-role" aria-expanded={roleMenu} aria-haspopup="menu" onClick={()=>setRoleMenu(!roleMenu)}><span className="ssa-live"/>{roleLabels[role]}<ChevronDown size={14}/></button>{roleMenu&&<div className="ssa-role-menu" role="menu">{roleIds.map(id=><button role="menuitem" key={id} onClick={()=>{setRole(id);if(id==='STUDENT'&&area==='Studio'){setArea('My learning');setTab('Overview');setSearch('');setShowCourseDetail(false)}setRoleMenu(false);notify(`Previewing ${roleLabels[id]} experience`)}}>{roleLabels[id]}{role===id&&<Check size={14}/>}</button>)}</div>}</div><button className="ssa-reset" onClick={()=>setConfirmReset(true)}><RotateCcw size={14}/> Reset demo</button><button className="ssa-avatar" title={personName(currentUser)}>{currentUser?.avatar??'SSA'}</button><button className="ssa-menu-button" onClick={()=>setDrawer(!drawer)} aria-label="Open navigation" aria-expanded={drawer}><Menu size={20}/></button></div>
     </header>
     <AnimatePresence>{drawer&&<motion.div className="ssa-drawer-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setDrawer(false)}><motion.aside className="ssa-drawer" initial={{x:-310}} animate={{x:0}} exit={{x:-310}} onClick={event=>event.stopPropagation()}><div className="ssa-drawer-head">Learning menu<button onClick={()=>setDrawer(false)}><X size={18}/></button></div><button onClick={()=>changeArea('Catalog')}>Explore catalog</button><button onClick={()=>changeArea('My learning')}>My learning</button><button onClick={()=>changeArea('Studio')}>Open LMS Studio</button>{course&&<div className="ssa-drawer-course"><small>COURSE OUTLINE</small>{courseOutline(data,course.id).map(item=><button key={item.section.id} onClick={()=>{setArea('Catalog');setShowCourseDetail(true);setCourseId(course.id);setSelectedSection(item.section.id);setDrawer(false)}}>{item.section.title}</button>)}</div>}</motion.aside></motion.div>}</AnimatePresence>
     <main className="ssa-main">
@@ -220,22 +272,27 @@ export default function App() {
     {confirmReset&&<Confirm title="Reset SSA demo data?" body="This restores the original SSA courses, learners, enrollments, imports and audit history in this browser." confirm="Reset everything" onCancel={()=>setConfirmReset(false)} onConfirm={doReset}/>}
     {pendingClientChange&&<Confirm title={pendingClientChange.action==='client_created'?'Create client?':pendingClientChange.action==='client_updated'?'Save client changes?':pendingClientChange.action==='client_deleted'?'Delete client?':pendingClientChange.row.status==='inactive'?'Deactivate client?':'Reactivate client?'} body={`${pendingClientChange.row.name} will be ${pendingClientChange.action==='client_created'?'added to':pendingClientChange.action==='client_updated'?'updated in':pendingClientChange.action==='client_deleted'?'removed from':'updated in'} the SSA client directory. This action is restricted to Program Managers.`} confirm={pendingClientChange.action==='client_created'?'Confirm create':pendingClientChange.action==='client_updated'?'Confirm changes':pendingClientChange.action==='client_deleted'?'Confirm delete':pendingClientChange.row.status==='inactive'?'Confirm deactivate':'Confirm reactivate'} onCancel={()=>setPendingClientChange(null)} onConfirm={confirmClientChange}/>}
     <AnimatePresence>{toast&&<motion.div className="ssa-toast" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:10}}><CheckCircle2 size={17}/>{toast}</motion.div>}</AnimatePresence>
-  </div>
+  </div></MotionConfig>
 }
 
 function PublicCatalog({courses,categories,search,setSearch,category,setCategory,onOpen}:{courses:Row[];categories:Row[];search:string;setSearch:(s:string)=>void;category:string;setCategory:(s:string)=>void;onOpen:(id:string)=>void}) {
   const featured=courses.find(course=>course.featured)??courses[0]
   const filtered=courses.filter(course=>(category==='All pathways'||categories.find(item=>item.id===course.category_id)?.name===category)&&`${course.title} ${course.description}`.toLowerCase().includes(search.toLowerCase()))
+  const heroRef=useRef<HTMLElement>(null)
+  const {scrollYProgress:heroScroll}=useScroll({target:heroRef,offset:['start start','end start']})
+  const orbitY=useTransform(heroScroll,[0,1],[0,36])
+  const orbitOpacity=useTransform(heroScroll,[0,1],[1,0.35])
+  const artY=useTransform(heroScroll,[0,1],[0,24])
   return <div className="ssa-catalog">
-    <section className="ssa-hero"><div className="ssa-hero-orbit"/><div className="ssa-hero-copy"><span className="ssa-kicker"><i/> SUBHANU SKILL ACADEMY · BENGALURU</span><h1>Industry-ready skills.<br/><em>Built by doing.</em></h1><p>Hands-on IT training and internships in Bengaluru. Build practical technology skills through guided projects, expert instruction, and career-focused mentorship.</p><div className="ssa-hero-actions"><a href="#pathways" className="ssa-button ssa-button-orange">Explore career tracks <ArrowRight size={16}/></a><span><span className="ssa-hero-avatars">HANDS-ON</span> IT training &amp; internships</span></div></div><div className="ssa-hero-art"><div className="ssa-art-ring ring-one"/><div className="ssa-art-ring ring-two"/><div className="ssa-art-sun">✳</div><div className="ssa-art-circle"><Sparkles size={35}/></div><div className="ssa-art-label">LEARN · BUILD<br/>· LAUNCH</div></div><div className="ssa-hero-foot"><span>TECHNOLOGY TRAINING · BENGALURU</span><span>EXPLORE CERTIFICATION TRACKS <ArrowRight size={13}/></span></div></section>
-    <section className="ssa-impact-strip"><div><b>01</b><span>Hands-on technical<br/>projects</span></div><div><b>02</b><span>Industry-aligned<br/>career tracks</span></div><div><b>03</b><span>Practical IT training<br/>&amp; internships</span></div><div className="ssa-impact-note">Build skills that move<br/>your <em>career forward.</em></div></section>
-    <section className="ssa-catalog-section" id="pathways"><div className="ssa-section-heading"><div><span className="ssa-kicker">INDUSTRY CERTIFICATION CATALOG</span><h2>Specialized<br/><em>Career Tracks.</em></h2><p>Explore hands-on technology certifications and internships in Bengaluru. Learn through guided projects, industry-aligned curriculum, and practical skills for your next career step.</p></div><span className="ssa-total">{courses.length.toString().padStart(2,'0')} TRACKS</span></div><div className="ssa-catalog-tools"><label className="ssa-search"><Search size={16}/><input placeholder="Search certification tracks, skills, or technologies..." value={search} onChange={event=>setSearch(event.target.value)}/></label><div className="ssa-categories"><button className={category==='All pathways'?'active':''} onClick={()=>setCategory('All pathways')}>All tracks</button>{categories.map(item=><button className={category===item.name?'active':''} key={item.id} onClick={()=>setCategory(item.name)}>{item.name}</button>)}</div></div><div className="ssa-course-grid">{filtered.map(course=><CatalogCard key={course.id} course={course} categories={categories} onOpen={()=>onOpen(course.id)}/>)}</div>{filtered.length===0&&<div className="ssa-empty"><span>No tracks match these search or category filters.</span><button className="ssa-button ssa-button-orange" onClick={()=>{setSearch('');setCategory('All pathways')}}>Clear filters <RotateCcw size={14}/></button></div>}</section>
-    <section className="ssa-quote"><span className="ssa-quote-mark">“</span><blockquote>Build your career through hands-on technology training, portfolio projects, and industry-focused mentorship.</blockquote><span className="ssa-quote-by">THE SUBHANU SKILL ACADEMY APPROACH <i>✳</i></span></section>
+    <section className="ssa-hero" ref={heroRef}><motion.div className="ssa-hero-orbit" style={{y:orbitY,opacity:orbitOpacity}}/><motion.div className="ssa-hero-copy" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:0.42,ease:MA_EASE}}><span className="ssa-kicker"><i/> SUBHANU SKILL ACADEMY · BENGALURU</span><h1>Industry-ready skills.<br/><em>Built by doing.</em></h1><p>Hands-on IT training and internships in Bengaluru. Build practical technology skills through guided projects, expert instruction, and career-focused mentorship.</p><div className="ssa-hero-actions"><a href="#pathways" className="ssa-button ssa-button-orange">Explore career tracks <ArrowRight size={16}/></a><span><span className="ssa-hero-avatars">HANDS-ON</span> IT training &amp; internships</span></div></motion.div><motion.div className="ssa-hero-art" style={{y:artY}} initial={{opacity:0,scale:0.96}} animate={{opacity:1,scale:1}} transition={{duration:0.45,ease:MA_EASE}}><div className="ssa-art-ring ring-one"/><div className="ssa-art-ring ring-two"/><div className="ssa-art-sun">✳</div><div className="ssa-art-circle"><Sparkles size={35}/></div><div className="ssa-art-label">LEARN · BUILD<br/>· LAUNCH</div></motion.div><div className="ssa-hero-foot"><span>TECHNOLOGY TRAINING · BENGALURU</span><span>EXPLORE CERTIFICATION TRACKS <ArrowRight size={13}/></span></div></section>
+    <motion.section className="ssa-impact-strip" initial={{opacity:0,y:14}} whileInView={{opacity:1,y:0}} viewport={MA_VIEWPORT} transition={{duration:0.38,ease:MA_EASE}}><div><b>01</b><span>Hands-on technical<br/>projects</span></div><div><b>02</b><span>Industry-aligned<br/>career tracks</span></div><div><b>03</b><span>Practical IT training<br/>&amp; internships</span></div><div className="ssa-impact-note">Build skills that move<br/>your <em>career forward.</em></div></motion.section>
+    <section className="ssa-catalog-section" id="pathways"><motion.div className="ssa-section-heading" initial={{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={MA_VIEWPORT} transition={{duration:0.35,ease:MA_EASE}}><div><span className="ssa-kicker">INDUSTRY CERTIFICATION CATALOG</span><h2>Specialized<br/><em>Career Tracks.</em></h2><p>Explore hands-on technology certifications and internships in Bengaluru. Learn through guided projects, industry-aligned curriculum, and practical skills for your next career step.</p></div><span className="ssa-total">{courses.length.toString().padStart(2,'0')} TRACKS</span></motion.div><div className="ssa-catalog-tools"><label className="ssa-search"><Search size={16}/><input placeholder="Search certification tracks, skills, or technologies..." value={search} onChange={event=>setSearch(event.target.value)}/></label><div className="ssa-categories">{(['All pathways',...categories.map(item=>item.name)]).map(catName=>{const active=category===catName;return <button className={active?'active':''} key={catName} onClick={()=>setCategory(catName)}>{active&&<motion.span className="ssa-filter-pill" layoutId="catalog-filter-pill" transition={{duration:0.24,ease:MA_EASE}}/>}<span>{catName==='All pathways'?'All tracks':catName}</span></button>})}</div></div><motion.div className="ssa-course-grid" layout><AnimatePresence mode="popLayout">{filtered.map((course,idx)=><CatalogCard key={course.id} course={course} index={idx} categories={categories} onOpen={()=>onOpen(course.id)}/>)}</AnimatePresence></motion.div>{filtered.length===0&&<motion.div className="ssa-empty" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:0.24,ease:MA_EASE}}><span>No tracks match these search or category filters.</span><button className="ssa-button ssa-button-orange" onClick={()=>{setSearch('');setCategory('All pathways')}}>Clear filters <RotateCcw size={14}/></button></motion.div>}</section>
+    <motion.section className="ssa-quote" initial={{opacity:0,y:14}} whileInView={{opacity:1,y:0}} viewport={MA_VIEWPORT} transition={{duration:0.4,ease:MA_EASE}}><span className="ssa-quote-mark">“</span><blockquote>Build your career through hands-on technology training, portfolio projects, and industry-focused mentorship.</blockquote><span className="ssa-quote-by">THE SUBHANU SKILL ACADEMY APPROACH <i>✳</i></span></motion.section>
     <footer className="ssa-footer"><b>SUBHANU SKILL ACADEMY <i>(SSA)</i></b><span>IT Training &amp; Internships · Bengaluru</span><span>© 2026 Subhanu Skill Academy</span></footer>
     {featured&&<div className="ssa-featured-chip" onClick={()=>onOpen(featured.id)}><Sparkles size={15}/> FEATURED <ArrowRight size={13}/></div>}
   </div>
 }
-function CatalogCard({course,categories,onOpen}:{course:Row;categories:Row[];onOpen:()=>void}) {
+function CatalogCard({course,index=0,categories,onOpen}:{course:Row;index?:number;categories:Row[];onOpen:()=>void}) {
   const {data}=useStore()
   const category=categories.find(item=>item.id===course.category_id)?.name??'Learning'
   const moduleCount=data.modules.filter(module=>module.course_id===course.id).length
@@ -249,7 +306,8 @@ function CatalogCard({course,categories,onOpen}:{course:Row;categories:Row[];onO
     'c-fullstack':['HTML & CSS','JavaScript','Full-Stack'],
     'c-internship':['AI Tools','Portfolio','Mentorship'],
   }
-  return <motion.article className={`ssa-course-card ssa-cover-${course.cover}`} whileHover={{y:-4}}>
+  return <motion.article layout className={`ssa-course-card ssa-cover-${course.cover}`} initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} exit={{opacity:0,scale:0.97}} viewport={MA_VIEWPORT} transition={{duration:0.26,delay:Math.min(index*0.05,0.25),ease:MA_EASE}} whileHover={{y:-4}} whileTap={{scale:0.985}}>
+    <span className="ssa-card-glow" aria-hidden="true"/>
     <button className="ssa-card-click" onClick={onOpen} aria-label={`View full course: ${course.title}`}>
       <div className="ssa-card-art"><span>{category}</span><div className="ssa-card-glyph">{course.cover==='orange'?<BriefcaseBusiness size={30}/>:course.cover==='purple'?<Sparkles size={30}/>:course.cover==='green'?<Users size={30}/>:<BookOpen size={30}/>}</div><i className="ssa-card-orbit"/><div className="ssa-card-art-caption">SUBHANU SKILL ACADEMY <b>·</b> CAREER TRACK</div></div>
       <div className="ssa-card-body">
@@ -273,6 +331,7 @@ function CourseDetail({course,onBack,onEnroll,notify,onOpenViewer,selectedSectio
   const category=data.categories.find(item=>item.id===course.category_id)?.name
   const progress=enrolled?.progress??0
   const modules=data.modules.filter(item=>item.course_id===course.id)
+  const [openModuleId,setOpenModuleId]=useState<string>(modules[0]?.id??'')
   const projectCatalog:Record<string,{title:string;summary:string;deliverable:string}[]>={
     'c-python':[
       {title:'Python automation toolkit',summary:'Automate a repetitive workflow with clean, reusable Python code.',deliverable:'Working scripts and a short technical walkthrough'},
@@ -354,28 +413,43 @@ function CourseDetail({course,onBack,onEnroll,notify,onOpenViewer,selectedSectio
       <div><span>Modules</span><b>{modules.length}</b></div>
       <div><span>Projects</span><b>{capstones.length}</b></div>
     </div>
-    <div className="ssa-course-tabs">{(['Syllabus','Capstone projects','Skills & careers','Enrol'] as const).map(item=><button key={item} className={detailTab===item?'active':''} onClick={()=>setDetailTab(item)}>{item}</button>)}</div>
+    <div className="ssa-course-tabs">{(['Syllabus','Capstone projects','Skills & careers','Enrol'] as const).map(item=>{const active=detailTab===item;return <button key={item} className={active?'active':''} onClick={()=>setDetailTab(item)}><span>{item}</span>{active&&<motion.span className="ssa-tab-indicator" layoutId="course-detail-tab" transition={{duration:0.24,ease:MA_EASE}}/>}</button>})}</div>
+    {enrolled&&<div className="ssa-detail-progress-bar"><div className="ssa-detail-progress-head"><span>Course progress</span><b>{progress}% complete</b></div><div className="ssa-progress"><motion.span initial={{scaleX:0}} animate={{scaleX:progress/100}} transition={{duration:0.4,ease:MA_EASE}} style={{transformOrigin:'0% 50%'}}/></div></div>}
+    <AnimatePresence mode="wait">
+    <motion.div key={detailTab} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-4}} transition={{duration:0.24,ease:MA_EASE}}>
     {detailTab==='Syllabus'&&<section className="ssa-syllabus">
       <div className="ssa-syllabus-heading" id="course-syllabus"><div><span className="ssa-kicker">COURSE SYLLABUS</span><h2>Learn by building, one module at a time.</h2><p>Open each module and chapter to explore the section sequence. Select a section to preview its learning content.</p></div><span>{outline.length} SECTIONS</span></div>
       {modules.map((module,moduleIndex)=>{
         const chapters=data.chapters.filter(item=>item.module_id===module.id)
         const moduleSections=chapters.reduce((count,chapter)=>count+data.sections.filter(item=>item.chapter_id===chapter.id).length,0)
-        return <details className="ssa-syllabus-module" key={module.id} open={moduleIndex===0}>
-          <summary><span className="ssa-syllabus-number">MODULE {String(moduleIndex+1).padStart(2,'0')}</span><b>{module.title}</b><small>{chapters.length} chapters · {moduleSections} sections</small></summary>
-          <div className="ssa-syllabus-module-content">{chapters.map((chapter,chapterIndex)=><details className="ssa-syllabus-chapter" key={chapter.id} open={moduleIndex===0&&chapterIndex===0}>
-            <summary><span>CHAPTER {moduleIndex+1}.{chapterIndex+1}</span><b>{chapter.title}</b><small>{data.sections.filter(item=>item.chapter_id===chapter.id).length} sections</small></summary>
-            <div className="ssa-syllabus-section-list">{data.sections.filter(item=>item.chapter_id===chapter.id).map((item,sectionIndex)=><details className="ssa-syllabus-section" key={item.id} open={selectedSection===item.id}>
-              <summary onClick={()=>select(item.id)}><span className="ssa-syllabus-section-index">{String(sectionIndex+1).padStart(2,'0')}</span><b>{item.title}</b><span className={`ssa-type-pill type-${item.content_type}`}>{item.content_type}</span><small>{item.duration}</small></summary>
-              <div className="ssa-syllabus-section-content"><p>{item.content}</p><button className="ssa-button ssa-button-quiet" disabled={!canAccess} onClick={()=>onOpenViewer(item.id)}><Play size={13}/> Open lesson</button></div>
-            </details>)}</div>
-          </details>)}</div>
-        </details>
+        const isOpen=openModuleId===module.id
+        return <div className={`ssa-syllabus-module ${isOpen?'is-open':''}`} key={module.id}>
+          <button type="button" className="ssa-accordion-trigger" aria-expanded={isOpen} onClick={()=>setOpenModuleId(isOpen?'':module.id)}>
+            <span className="ssa-syllabus-number">MODULE {String(moduleIndex+1).padStart(2,'0')}</span>
+            <b>{module.title}</b>
+            <small>{chapters.length} chapters · {moduleSections} sections</small>
+            <motion.span className="ssa-accordion-chevron" animate={{rotate:isOpen?180:0}} transition={{duration:0.26,ease:MA_EASE}}><ChevronDown size={16}/></motion.span>
+          </button>
+          <AnimatePresence initial={false}>
+            {isOpen&&<motion.div className="ssa-syllabus-module-content" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:0.28,ease:MA_EASE}} style={{overflow:'hidden'}}>
+              {chapters.map((chapter,chapterIndex)=><details className="ssa-syllabus-chapter" key={chapter.id} open={moduleIndex===0&&chapterIndex===0}>
+                <summary><span>CHAPTER {moduleIndex+1}.{chapterIndex+1}</span><b>{chapter.title}</b><small>{data.sections.filter(item=>item.chapter_id===chapter.id).length} sections</small></summary>
+                <div className="ssa-syllabus-section-list">{data.sections.filter(item=>item.chapter_id===chapter.id).map((item,sectionIndex)=><details className="ssa-syllabus-section" key={item.id} open={selectedSection===item.id}>
+                  <summary onClick={()=>select(item.id)}><span className="ssa-syllabus-section-index">{String(sectionIndex+1).padStart(2,'0')}</span><b>{item.title}</b><span className={`ssa-type-pill type-${item.content_type}`}>{item.content_type}</span><small>{item.duration}</small></summary>
+                  <div className="ssa-syllabus-section-content"><p>{item.content}</p><button className="ssa-button ssa-button-quiet" disabled={!canAccess} onClick={()=>onOpenViewer(item.id)}><Play size={13}/> Open lesson</button></div>
+                </details>)}</div>
+              </details>)}
+            </motion.div>}
+          </AnimatePresence>
+        </div>
       })}
-      {section&&<section className="ssa-viewer-panel"><div className="ssa-viewer-heading"><div><span className="ssa-kicker">SECTION PREVIEW</span><h2>{section.title}</h2><p>{outline.find(item=>item.section.id===section.id)?.module.title} <i/> {outline.find(item=>item.section.id===section.id)?.chapter.title}</p></div><div className="ssa-viewer-actions"><span className={`ssa-type-pill type-${section.content_type}`}>{section.content_type}</span><button className="ssa-button ssa-button-quiet" disabled={!canAccess} onClick={()=>onOpenViewer(section.id)}>Full screen <ExternalLink size={13}/></button></div></div>{canAccess?<><SectionRenderer section={section} questions={data.mcq_questions.filter(question=>question.section_id===section.id)} answers={answers} setAnswer={(questionId,value)=>setAnswers(previous=>({...previous,[questionId]:value}))} onAnswer={()=>completeQuiz(section,answers)} onEmpty={()=>document.getElementById('course-syllabus')?.scrollIntoView({behavior:'smooth'})}/><div className="ssa-section-completion"><span>{enrolled?.completed_sections.includes(section.id)?<><CheckCircle2 size={15}/> Section completed</>:<><Clock3 size={15}/> Ready when you are</>}</span><button className="ssa-button ssa-button-quiet" disabled={role!=='STUDENT'||!enrolled||enrolled.enrollment_status!=='active'||course.status!=='published'||enrolled.completed_sections.includes(section.id)} onClick={markSectionComplete}>{enrolled?.completed_sections.includes(section.id)?'Completed':'Mark section complete'} <Check size={14}/></button></div></>:<div className="ssa-locked-content"><LockKeyhole size={21}/><b>{course.status!=='published'?'This course is unpublished':'Active enrollment required'}</b><span>{course.status!=='published'?'Your enrollment history is retained, but lesson access is paused until the course is published again.':'Course content is available only to students with an active enrollment.'}</span>{course.status==='published'&&<button className="ssa-button ssa-button-orange" onClick={()=>setDetailTab('Enrol')}>Enrol in this course</button>}</div>}</section>}
+      {section&&<section className="ssa-viewer-panel"><div className="ssa-viewer-heading"><div><span className="ssa-kicker">SECTION PREVIEW</span><h2>{section.title}</h2><p>{outline.find(item=>item.section.id===section.id)?.module.title} <i/> {outline.find(item=>item.section.id===section.id)?.chapter.title}</p></div><div className="ssa-viewer-actions"><span className={`ssa-type-pill type-${section.content_type}`}>{section.content_type}</span><button className="ssa-button ssa-button-quiet" disabled={!canAccess} onClick={()=>onOpenViewer(section.id)}>Full screen <ExternalLink size={13}/></button></div></div>{canAccess?<AnimatePresence mode="wait"><motion.div key={section.id} className="ssa-reading-flow" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-6}} transition={{duration:0.26,ease:MA_EASE}}><SectionRenderer section={section} questions={data.mcq_questions.filter(question=>question.section_id===section.id)} answers={answers} setAnswer={(questionId,value)=>setAnswers(previous=>({...previous,[questionId]:value}))} onAnswer={()=>completeQuiz(section,answers)} onEmpty={()=>document.getElementById('course-syllabus')?.scrollIntoView({behavior:'smooth'})}/><div className="ssa-section-completion"><span>{enrolled?.completed_sections.includes(section.id)?<><CheckCircle2 size={15}/> Section completed</>:<><Clock3 size={15}/> Ready when you are</>}</span><button className="ssa-button ssa-button-quiet" disabled={role!=='STUDENT'||!enrolled||enrolled.enrollment_status!=='active'||course.status!=='published'||enrolled.completed_sections.includes(section.id)} onClick={markSectionComplete}>{enrolled?.completed_sections.includes(section.id)?'Completed':'Mark section complete'} <Check size={14}/></button></div></motion.div></AnimatePresence>:<div className="ssa-locked-content"><LockKeyhole size={21}/><b>{course.status!=='published'?'This course is unpublished':'Active enrollment required'}</b><span>{course.status!=='published'?'Your enrollment history is retained, but lesson access is paused until the course is published again.':'Course content is available only to students with an active enrollment.'}</span>{course.status==='published'&&<button className="ssa-button ssa-button-orange" onClick={()=>setDetailTab('Enrol')}>Enrol in this course</button>}</div>}</section>}
     </section>}
     {detailTab==='Capstone projects'&&<section className="ssa-detail-content-panel"><div className="ssa-content-heading"><span className="ssa-kicker">PORTFOLIO-READY WORK</span><h2>Capstone projects</h2><p>Apply course concepts to practical deliverables you can discuss and showcase.</p></div><div className="ssa-capstone-grid">{capstones.map((project,index)=><article className="ssa-capstone-card" key={project.title}><span className="ssa-capstone-index">PROJECT {String(index+1).padStart(2,'0')}</span><div className="ssa-capstone-icon"><FileImage size={20}/></div><h3>{project.title}</h3><p>{project.summary}</p><div><b>Deliverable</b><span>{project.deliverable}</span></div></article>)}</div></section>}
     {detailTab==='Skills & careers'&&<section className="ssa-detail-content-panel"><div className="ssa-content-heading"><span className="ssa-kicker">CAREER OUTCOMES</span><h2>Skills you can put to work.</h2><p>Build practical capability and explore entry-level roles aligned to this pathway.</p></div><div className="ssa-skills-careers-grid"><article className="ssa-outcome-card"><h3>Skills covered</h3><div className="ssa-outcome-tags">{skills.map(skill=><span key={skill}>{skill}</span>)}</div></article><article className="ssa-outcome-card"><h3>Career pathways</h3><ul>{careers.map(career=><li key={career}><CheckCircle2 size={15}/>{career}</li>)}</ul><p>Career outcomes vary with prior experience, practice, and portfolio depth.</p></article></div></section>}
     {detailTab==='Enrol'&&<section className="ssa-enrol-panel"><div><span className="ssa-kicker">ENROLLMENT STATUS</span><h2>{enrolled?.enrollment_status==='active'&&course.status==='published'?'Your place is ready':enrolled?.enrollment_status==='active'?'Enrollment retained · access paused':enrolled?.enrollment_status==='inactive'?'Reactivate your learning':'Join this SSA pathway'}</h2><p>{enrolled?.enrollment_status==='active'&&course.status==='published'?`You’re enrolled and ${progress}% through the course. Continue from your syllabus.`:course.status!=='published'?'This course is unpublished. Existing enrollment, progress, grades, and submissions are preserved; access resumes if it is published again.':enrolled?.enrollment_status==='inactive'?`Your previous ${progress}% progress and course history are preserved.`:'Enroll to access the syllabus, guided lessons, capstone projects, and career skills.'}</p><span className={`ssa-enrol-badge ${course.status==='published'?'':'inactive'}`}><CheckCircle2 size={15}/>{course.status==='published'?'Published · Enrollment available':'Unpublished · Enrollment unavailable'}</span></div><form className="ssa-enrol-form" onSubmit={handleEnroll}><label>Selected pathway<input value={course.title} readOnly/></label><label>Learning format<input value={`${course.format??'Instructor led'} · ${course.duration}`} readOnly/></label><button className="ssa-button ssa-button-orange" disabled={course.status!=='published'||role!=='STUDENT'}>{enrolled?.enrollment_status==='active'&&course.status==='published'?'Continue to syllabus':enrolled?.enrollment_status==='inactive'?'Reactivate enrollment':'Enroll now'} <ArrowRight size={15}/></button>{role!=='STUDENT'&&<small>Switch to the Student role to enroll in this pathway.</small>}</form></section>}
+    </motion.div>
+    </AnimatePresence>
   </div>
 }
 function SectionRenderer({section,questions,answers,setAnswer,onAnswer,onEmpty}:{section:Row;questions:Row[];answers:Record<string,number>;setAnswer:(questionId:string,n:number)=>void;onAnswer:()=>void;onEmpty:()=>void}) {
@@ -433,17 +507,209 @@ function FullscreenViewer({data,sectionId,onClose,onSelect,onQuiz}:{data:ReturnT
   if(!section||!course)return null
   return <div className="ssa-fullscreen" role="dialog" aria-modal="true" aria-label="Full-screen section viewer">
     <header className="ssa-fullscreen-header"><button className="ssa-fullscreen-menu" onClick={()=>setDrawerOpen(true)} aria-label="Open course outline"><Menu size={21}/></button><button className="ssa-fullscreen-brand" aria-label="Subhanu Skill Academy" onClick={onClose}><span className="ssa-mark">S</span><b>SUBHANU SKILL ACADEMY <i>· SSA</i></b></button><div className="ssa-fullscreen-location"><span>{course.title}</span><ChevronRight size={13}/><b>{section.title}</b></div><button className="ssa-fullscreen-close" onClick={onClose}><X size={18}/><span>Close viewer</span></button></header>
-    <div className="ssa-fullscreen-progress"><span style={{width:`${enrollment?.progress??0}%`}}/></div>
+    <div className="ssa-fullscreen-progress"><motion.span initial={{scaleX:0}} animate={{scaleX:(enrollment?.progress??0)/100}} transition={{duration:0.4,ease:MA_EASE}} style={{transformOrigin:'0% 50%'}}/></div>
     <main className="ssa-fullscreen-main"><div className="ssa-fullscreen-content"><div className="ssa-fullscreen-eyebrow"><span>MODULE {String(data.modules.filter(row=>row.course_id===course.id).findIndex(row=>row.id===module.id)+1).padStart(2,'0')}</span><i/> {module.title}<i/> {chapter.title}</div><div className="ssa-fullscreen-title"><span className={`ssa-type-pill type-${section.content_type}`}>{section.content_type}</span><span>{currentIndex+1} OF {outline.length} SECTIONS</span></div><h1>{section.title}</h1>{canAccess?<><SectionRenderer section={section} questions={questions} answers={answers} setAnswer={(questionId,value)=>setAnswers(previous=>({...previous,[questionId]:value}))} onAnswer={()=>onQuiz(section,answers)} onEmpty={onClose}/>{role==='STUDENT'&&<div className="ssa-fullscreen-actions"><button className="ssa-button ssa-button-quiet" onClick={markComplete} disabled={enrollment?.completed_sections.includes(section.id)}>{enrollment?.completed_sections.includes(section.id)?'Section complete':'Mark section complete'} <Check size={14}/></button></div>}</>:<div className="ssa-locked-content"><LockKeyhole size={23}/><b>Active enrollment required</b><span>Only active students in this pathway can view lesson content.</span></div>}<div className="ssa-fullscreen-pagination"><button disabled={currentIndex<=0} onClick={()=>changeSection(outline[currentIndex-1]?.section.id)}><ArrowLeft size={14}/> Previous section</button><button disabled={currentIndex<0||currentIndex>=outline.length-1} onClick={()=>changeSection(outline[currentIndex+1]?.section.id)}>Next section <ArrowRight size={14}/></button></div></div></main>
     <AnimatePresence>{drawerOpen&&<motion.div className="ssa-fs-drawer-shade" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={event=>{if(event.target===event.currentTarget)setDrawerOpen(false)}}><motion.aside className="ssa-fs-drawer" initial={{x:-360}} animate={{x:0}} exit={{x:-360}}><div className="ssa-fs-drawer-head"><span><small>SSA COURSE OUTLINE</small><b>{course.title}</b></span><button onClick={()=>setDrawerOpen(false)} aria-label="Close outline"><X size={18}/></button></div><div className="ssa-fs-outline">{data.modules.filter(item=>item.course_id===course.id).map((item,moduleIndex)=><section key={item.id}><div className="ssa-fs-module"><span>{String(moduleIndex+1).padStart(2,'0')}</span><b>{item.title}</b></div>{data.chapters.filter(row=>row.module_id===item.id).map((chapterItem,chapterIndex)=><div className="ssa-fs-chapter" key={chapterItem.id}><b>{moduleIndex+1}.{chapterIndex+1} {chapterItem.title}</b>{data.sections.filter(row=>row.chapter_id===chapterItem.id).map((sectionItem,sectionIndex)=><button className={sectionItem.id===sectionId?'active':''} key={sectionItem.id} onClick={()=>changeSection(sectionItem.id)}><span>{sectionItem.content_type==='quiz'?<ListChecks size={13}/>:sectionItem.content_type==='youtube'?<Video size={13}/>:sectionItem.content_type==='url'?<ExternalLink size={13}/>:<FileText size={13}/>}</span>{sectionItem.title}{sectionItem.id===sectionId&&<span className="ssa-current-dot"/>}</button>)}</div>)}</section>)}</div></motion.aside></motion.div>}</AnimatePresence>
   </div>
+}
+
+function BirdGlyph({className=''}:{className?:string}) {
+  return (
+    <svg className={className} width="34" height="16" viewBox="0 0 34 16" fill="none" aria-hidden="true">
+      <path d="M1 10C6.5 3.5 12 3.5 17 8.5C22 3.5 27.5 3.5 33 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  )
+}
+
+function ScrollReactiveDeer({progress}:{progress:ReturnType<typeof useSpring>}) {
+  const headRotate = useTransform(progress, [0, 0.45, 0.85, 1], [28, 22, 2, 0])
+  const headY = useTransform(progress, [0, 0.45, 0.85, 1], [14, 10, 1, 0])
+  const earRotate = useTransform(progress, [0, 0.6, 1], [-8, -2, 4])
+  const birdX1 = useTransform(progress, [0, 1], [-60, 110])
+  const birdX2 = useTransform(progress, [0, 1], [90, -80])
+  const foliageY = useTransform(progress, [0, 1], [12, -8])
+
+  return (
+    <div className="ssa-deer-stage" aria-hidden="true">
+      <motion.div className="ssa-deer-bird ssa-deer-bird-a" style={{x:birdX1}}>
+        <BirdGlyph />
+      </motion.div>
+      <motion.div className="ssa-deer-bird ssa-deer-bird-b" style={{x:birdX2}}>
+        <BirdGlyph />
+      </motion.div>
+      <motion.div className="ssa-deer-foliage" style={{y:foliageY}} />
+      <svg className="ssa-deer-svg" viewBox="0 0 260 210" fill="none">
+        {/* Soft sanctuary ground & stream reflection */}
+        <ellipse cx="135" cy="188" rx="96" ry="12" fill="rgba(34, 211, 238, 0.14)" />
+        {/* Back legs */}
+        <path d="M168 124L174 182" stroke="#9A7254" strokeWidth="8" strokeLinecap="round" />
+        <path d="M188 122L196 182" stroke="#855F43" strokeWidth="8" strokeLinecap="round" />
+        {/* Front legs */}
+        <path d="M104 126L99 182" stroke="#B68B68" strokeWidth="8" strokeLinecap="round" />
+        <path d="M119 128L117 182" stroke="#9A7254" strokeWidth="8" strokeLinecap="round" />
+        {/* Body */}
+        <path d="M92 108C92 88 118 82 152 84C182 86 202 96 202 116C202 132 184 138 152 138C118 138 92 128 92 108Z" fill="#C49A76" />
+        {/* Tail */}
+        <path d="M200 104C211 98 216 108 206 116" fill="#EEF2F8" opacity="0.88" />
+        {/* Spotted coat */}
+        <circle cx="134" cy="100" r="3" fill="#EEF2F8" opacity="0.82" />
+        <circle cx="146" cy="96" r="2.6" fill="#EEF2F8" opacity="0.78" />
+        <circle cx="158" cy="101" r="3.2" fill="#EEF2F8" opacity="0.82" />
+        <circle cx="170" cy="98" r="2.4" fill="#EEF2F8" opacity="0.75" />
+        <circle cx="141" cy="110" r="2.5" fill="#EEF2F8" opacity="0.74" />
+        <circle cx="154" cy="112" r="2.8" fill="#EEF2F8" opacity="0.78" />
+        <circle cx="168" cy="110" r="2.6" fill="#EEF2F8" opacity="0.72" />
+        {/* Articulated Neck & Head (grazing -> looking up/forward) */}
+        <motion.g style={{originX:'102px',originY:'108px',rotate:headRotate,y:headY}}>
+          {/* Neck */}
+          <path d="M94 114C86 92 80 72 78 56L95 54C99 70 105 90 112 108Z" fill="#C49A76" />
+          {/* Ears */}
+          <motion.g style={{originX:'82px',originY:'46px',rotate:earRotate}}>
+            <ellipse cx="88" cy="39" rx="5" ry="12" transform="rotate(18 88 39)" fill="#B68B68" />
+            <ellipse cx="88" cy="39" rx="2.5" ry="7" transform="rotate(18 88 39)" fill="#EE5B00" opacity="0.45" />
+          </motion.g>
+          <ellipse cx="75" cy="40" rx="5" ry="11" transform="rotate(-16 75 40)" fill="#A87E5C" />
+          {/* Head & Snout */}
+          <path d="M62 52C64 42 78 38 92 46C98 50 96 60 88 63L65 62C60 60 60 56 62 52Z" fill="#C9A07D" />
+          {/* Nose & Eye */}
+          <circle cx="63" cy="56" r="2.6" fill="#0B1F3F" />
+          <circle cx="77" cy="50" r="2.3" fill="#0B1F3F" />
+          <circle cx="77.8" cy="49.3" r="0.8" fill="#EEF2F8" />
+        </motion.g>
+      </svg>
+    </div>
+  )
 }
 
 function MyLearning({onOpen,onStudio,onExplore}:{onOpen:(id:string)=>void;onStudio:()=>void;onExplore:()=>void}) {
   const {data,role}=useStore()
   const learner=data.users.find(user=>user.role_id==='STUDENT')
   const enrollments=data.student_enrollments.filter(item=>item.student_id===learner?.id&&item.enrollment_status==='active'&&data.courses.some(course=>course.id===item.course_id&&course.status==='published'))
-  return <div className="ssa-my-learning"><div className="ssa-studio-heading"><span className="ssa-kicker">YOUR SSA JOURNEY</span><h1>Welcome back, {learner?.first_name??'learner'}.</h1><p>Keep learning, one small step at a time.</p></div>{role!=='STUDENT'&&<div className="ssa-role-note"><ShieldCheck size={17}/> You’re previewing the student learning view. Switch roles in the top bar to see a learner account.</div>}<div className="ssa-learning-grid">{enrollments.map(enrollment=>{const course=data.courses.find(item=>item.id===enrollment.course_id);if(!course)return null;return <article className="ssa-learning-card" key={enrollment.id}><div className={`ssa-learning-cover ssa-cover-${course.cover}`}><BookOpen size={26}/><span>{enrollment.progress}% COMPLETE</span></div><div className="ssa-learning-card-body"><small>{data.categories.find(item=>item.id===course.category_id)?.name}</small><h2>{course.title}</h2><p>{course.duration} · {data.sections.filter(section=>data.chapters.some(chapter=>chapter.id===section.chapter_id&&data.modules.some(module=>module.id===chapter.module_id&&module.course_id===course.id))).length} sections</p><div className="ssa-progress"><span style={{width:`${enrollment.progress}%`}}/></div><button className="ssa-button ssa-button-orange" onClick={()=>onOpen(course.id)}>Continue learning <ArrowRight size={15}/></button></div></article>})}{enrollments.length===0&&<div className="ssa-empty"><span>No active enrollments yet. Explore published courses and choose your next pathway.</span><button className="ssa-button ssa-button-orange" onClick={onExplore}>Explore courses <ArrowRight size={15}/></button></div>}</div><button className="ssa-link-button" onClick={onStudio}>Open learning studio <ArrowRight size={15}/></button></div>
+  const submissions=data.assignment_submissions.filter(item=>item.student_id===learner?.id)
+  const avgProgress=enrollments.length?Math.round(enrollments.reduce((sum,item)=>sum+(Number(item.progress)||0),0)/enrollments.length):0
+
+  const storyRef=useRef<HTMLDivElement>(null)
+  const habitatRef=useRef<HTMLElement>(null)
+  const {scrollYProgress:storyScroll}=useScroll({target:storyRef,offset:['start start','end end']})
+  const smoothStory=useSpring(storyScroll,{stiffness:180,damping:28,restDelta:0.001})
+  const {scrollYProgress:habitatScroll}=useScroll({target:habitatRef,offset:['start end','center center']})
+  const smoothHabitat=useSpring(habitatScroll,{stiffness:160,damping:26,restDelta:0.001})
+
+  const summitGlowOpacity=useTransform(smoothStory,[0,0.42],[0.95,0.08])
+  const waterfallStreamY=useTransform(smoothStory,[0,1],[-24,48])
+  const raysOpacity=useTransform(smoothStory,[0.12,0.55,0.95],[0.2,0.75,0.35])
+  const birdGlideRight=useTransform(smoothStory,[0,0.65],[-40,140])
+  const birdGlideLeft=useTransform(smoothStory,[0.15,0.85],[120,-100])
+
+  return (
+    <div className="ssa-my-learning ssa-story-shell" ref={storyRef}>
+      {/* Continuous atmospheric backdrop & waterfall scroll bridge */}
+      <div className="ssa-story-backdrop" aria-hidden="true">
+        <motion.div className="ssa-story-summit-glow" style={{opacity:summitGlowOpacity}} />
+        <motion.div className="ssa-story-waterfall" style={{y:waterfallStreamY}}>
+          <span className="ssa-water-streak s1" />
+          <span className="ssa-water-streak s2" />
+          <span className="ssa-water-streak s3" />
+        </motion.div>
+        <motion.div className="ssa-story-rays" style={{opacity:raysOpacity}} />
+        <div className="ssa-story-particles">
+          <span className="p1" /><span className="p2" /><span className="p3" /><span className="p4" />
+        </div>
+      </div>
+
+      {/* Band 1: 01 / Summit — Overview */}
+      <section className="ssa-story-band ssa-band-summit">
+        <motion.div className="ssa-story-bird ssa-story-bird-right" style={{x:birdGlideRight}} aria-hidden="true">
+          <BirdGlyph />
+        </motion.div>
+        <motion.div className="ssa-studio-heading" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:0.42,ease:MA_EASE}}>
+          <span className="ssa-kicker">01 / SUMMIT · YOUR SSA JOURNEY</span>
+          <h1>Welcome back, {learner?.first_name??'learner'}.</h1>
+          <p>Keep learning, one calm, deliberate step at a time.</p>
+        </motion.div>
+        {role!=='STUDENT'&&<div className="ssa-role-note"><ShieldCheck size={17}/> You’re previewing the student learning view. Switch roles in the top bar to see a learner account.</div>}
+        <motion.div className="ssa-story-metrics" initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:0.42,delay:0.08,ease:MA_EASE}}>
+          <div><span>Active tracks</span><b>{String(enrollments.length).padStart(2,'0')}</b></div>
+          <div><span>Average progress</span><b>{avgProgress}%</b></div>
+          <div><span>Submissions</span><b>{String(submissions.length).padStart(2,'0')}</b></div>
+        </motion.div>
+      </section>
+
+      {/* Band 2: 02 / Waterfall — Active Learning */}
+      <section className="ssa-story-band ssa-band-waterfall">
+        <motion.div className="ssa-story-bird ssa-story-bird-left" style={{x:birdGlideLeft}} aria-hidden="true">
+          <BirdGlyph />
+        </motion.div>
+        <motion.div className="ssa-band-head" initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={MA_VIEWPORT} transition={{duration:0.38,ease:MA_EASE}}>
+          <span className="ssa-kicker">02 / WATERFALL · ACTIVE LEARNING</span>
+          <h2>Your Enrolled Pathways</h2>
+          <p>Steady momentum across your active Subhanu Skill Academy courses.</p>
+        </motion.div>
+        <div className="ssa-learning-grid">
+          {enrollments.map((enrollment,idx)=>{
+            const course=data.courses.find(item=>item.id===enrollment.course_id)
+            if(!course)return null
+            return (
+              <motion.article
+                className="ssa-learning-card"
+                key={enrollment.id}
+                initial={{opacity:0,y:18}}
+                whileInView={{opacity:1,y:0}}
+                viewport={MA_VIEWPORT}
+                transition={{duration:0.36,delay:idx*0.05,ease:MA_EASE}}
+                whileHover={{y:-4}}
+              >
+                <div className={`ssa-learning-cover ssa-cover-${course.cover}`}><BookOpen size={26}/><span>{enrollment.progress}% COMPLETE</span></div>
+                <div className="ssa-learning-card-body">
+                  <small>{data.categories.find(item=>item.id===course.category_id)?.name}</small>
+                  <h3>{course.title}</h3>
+                  <p>{course.duration} · {data.sections.filter(section=>data.chapters.some(chapter=>chapter.id===section.chapter_id&&data.modules.some(module=>module.id===chapter.module_id&&module.course_id===course.id))).length} sections</p>
+                  <div className="ssa-progress"><span style={{width:`${enrollment.progress}%`}}/></div>
+                  <button className="ssa-button ssa-button-orange" onClick={()=>onOpen(course.id)}>Continue learning <ArrowRight size={15}/></button>
+                </div>
+              </motion.article>
+            )
+          })}
+          {enrollments.length===0&&<div className="ssa-empty"><span>No active enrollments yet. Explore published courses and choose your next pathway.</span><button className="ssa-button ssa-button-orange" onClick={onExplore}>Explore courses <ArrowRight size={15}/></button></div>}
+        </div>
+      </section>
+
+      {/* Band 3: 03 / Sanctuary — Milestones & Scroll-Reactive Deer */}
+      <section className="ssa-story-band ssa-band-habitat" ref={habitatRef}>
+        <div className="ssa-habitat-layout">
+          <motion.div className="ssa-habitat-copy" initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={MA_VIEWPORT} transition={{duration:0.4,ease:MA_EASE}}>
+            <span className="ssa-kicker">03 / SANCTUARY · MILESTONES &amp; GRADES</span>
+            <h2>Reflect &amp; Grow</h2>
+            <p>Review your recent assignment submissions, mentor feedback, and course milestones.</p>
+            <div className="ssa-milestone-list">
+              {submissions.slice(0,3).map(sub=>{
+                const assignment=data.assignments.find(a=>a.id===sub.assignment_id)
+                return (
+                  <div className="ssa-milestone-item" key={sub.id}>
+                    <div>
+                      <b>{assignment?.title??'Course Assignment'}</b>
+                      <small>{sub.status==='graded'?`Grade: ${sub.grade??'Reviewed'}`:'Submitted · Awaiting review'}</small>
+                    </div>
+                    <span className={`ssa-status status-${sub.status==='graded'?'published':'draft'}`}>{sub.status}</span>
+                  </div>
+                )
+              })}
+              {submissions.length===0&&(
+                <div className="ssa-milestone-item">
+                  <div>
+                    <b>Ready for your first milestone</b>
+                    <small>Complete a lesson or submit an assignment to track your progress here.</small>
+                  </div>
+                </div>
+              )}
+            </div>
+            <button className="ssa-link-button" onClick={onStudio}>Open learning studio <ArrowRight size={15}/></button>
+          </motion.div>
+          <ScrollReactiveDeer progress={smoothHabitat} />
+        </div>
+      </section>
+    </div>
+  )
 }
 
 const studioSections:{heading:string;items:{tab:StudioTab;label:string;icon:LucideIcon;permission?:string}[]}[]=[
@@ -480,7 +746,7 @@ function Studio({tab,onTab,search,setSearch,notify,openDialog,openLifecycle,requ
   const [curriculumTitle,setCurriculumTitle]=useState('')
   const [curriculumDialogType,setCurriculumDialogType]=useState('text')
   const currentCourse=data.courses.find(item=>item.id===selectedCourse)??data.courses[0]
-  const filteredCourses=data.courses.filter(item=>`${item.title} ${item.status}`.toLowerCase().includes(search.toLowerCase()))
+  const filteredCourses=data.courses.filter(item=>(role!=='STUDENT'||item.status==='published')&&`${item.title} ${item.status}`.toLowerCase().includes(search.toLowerCase()))
   const toggleExpand=(id:string)=>setExpanded(current=>current.includes(id)?current.filter(value=>value!==id):[...current,id])
   const addCurriculum=(kind:'module'|'chapter'|'section',parentId:string)=>{
     if(!roleCan(role,'curriculum.write'))return notify('Your role cannot edit curriculum')
@@ -579,13 +845,13 @@ function Studio({tab,onTab,search,setSearch,notify,openDialog,openLifecycle,requ
           <button className={`ssa-sidebar-nav ssa-nav-parent ${tab==='Students'||tab==='Trainers'?'active':''}`} aria-expanded={usersExpanded} onClick={()=>setUsersExpanded(value=>!value)}><Users size={17}/><span>Users</span>{usersExpanded?<ChevronDown size={14}/>:<ChevronRight size={14}/>}</button>
           {usersExpanded&&<div className="ssa-sidebar-subnav"><button className={tab==='Students'?'active':''} onClick={()=>onTab('Students')}>Students</button><button className={tab==='Trainers'?'active':''} onClick={()=>onTab('Trainers')}>Trainers</button></div>}
         </>}
-        {section.items.filter(item=>(!item.permission||roleCan(role,item.permission))&&(item.tab!=='Grades'||role==='STUDENT'||roleCan(role,'grading.write'))).map(item=>{const Icon=item.icon;return <button key={item.tab} className={`ssa-sidebar-nav ${tab===item.tab?'active':''}`} onClick={()=>onTab(item.tab)}><Icon size={17}/><span>{item.label}</span>{item.tab==='Assignments'&&<span className="ssa-nav-count">{data.assignment_submissions.filter(row=>row.status==='submitted').length}</span>}</button>})}
+        {section.items.filter(item=>role==='STUDENT'?['Overview','Courses','Grades'].includes(item.tab):(!item.permission||roleCan(role,item.permission))&&(item.tab!=='Grades'||roleCan(role,'grading.write'))).map(item=>{const Icon=item.icon;return <button key={item.tab} className={`ssa-sidebar-nav ${tab===item.tab?'active':''}`} onClick={()=>onTab(item.tab)}><Icon size={17}/><span>{item.label}</span>{item.tab==='Assignments'&&<span className="ssa-nav-count">{data.assignment_submissions.filter(row=>row.status==='submitted').length}</span>}</button>})}
       </section>)}
       <div className="ssa-sidebar-bottom"><CircleHelp size={15}/> Need a hand? <button onClick={()=>notify('SSA help center preview')}>Help &amp; support</button></div>
     </aside>
-    <div className="ssa-studio-main"><div className="ssa-studio-title"><div><span className="ssa-kicker">SUBHANU SKILL ACADEMY · LMS STUDIO</span><h1>{pageTitle[tab]}</h1><p>{tab==='Overview'?'A clear view of your technology pathways, courses, and learner progress.':`Manage SSA ${pageTitle[tab].toLowerCase()} and learner progress.`}</p></div><div className="ssa-studio-actions">{tab==='Courses'&&roleCan(role,'courses.write')&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('course')}><Plus size={15}/> Create course</button>}{(tab==='Students'||tab==='Trainers')&&roleCan(role,'users.write')&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('user',undefined,tab==='Trainers'?'TRAINER':'STUDENT')}><Plus size={15}/> Add user</button>}{tab==='Enrollments'&&roleCan(role,'enrollments.write')&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('enroll')}><Plus size={15}/> Enroll student</button>}{tab==='Assignments'&&roleCan(role,'assignments.write')&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('assignment')}><Plus size={15}/> New assignment</button>}{tab==='Clients'&&role==='PROGRAM_MANAGER'&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('client')}><Plus size={15}/> Add client</button>}</div></div>
-    {tab==='Overview'&&<StudioOverview data={data} onTab={onTab}/>}
-    {tab==='Courses'&&<section className="ssa-studio-panel"><div className="ssa-tools"><label className="ssa-search"><Search size={15}/><input placeholder="Search courses..." value={search} onChange={event=>setSearch(event.target.value)}/></label><span>{filteredCourses.length} courses</span></div><div className="ssa-admin-course-list">{filteredCourses.map(item=><article className="ssa-admin-course" key={item.id}><div className={`ssa-admin-course-art ssa-cover-${item.cover}`}><BookOpen size={22}/></div><div className="ssa-admin-course-copy"><div><span className={`ssa-status status-${item.status}`}>{item.status==='draft'?'unpublished':item.status}</span><span className="ssa-soft-label">{data.categories.find(row=>row.id===item.category_id)?.name}</span></div><h3>{item.title}</h3><p>{item.description}</p><small>{item.learner_count} learners · {data.modules.filter(row=>row.course_id===item.id).length} modules · {personName(data.users.find(row=>row.id===item.trainer_id))}</small></div><div className="ssa-admin-course-actions">{roleCan(role,'courses.write')&&<button className="ssa-button ssa-button-quiet" onClick={()=>openDialog('course',item.id)}><Pencil size={13}/> Edit</button>}{item.status==='draft'&&role==='PROGRAM_MANAGER'&&<button className="ssa-button ssa-button-orange" onClick={()=>openLifecycle('publish',item.id)}>Publish</button>}{item.status==='published'&&role==='PROGRAM_MANAGER'&&<button className="ssa-button ssa-button-quiet" onClick={()=>openLifecycle('unpublish',item.id)}><EyeOff size={14}/> Unpublish</button>}{item.status==='draft'&&roleCan(role,'courses.write')&&<button className="ssa-icon-btn danger" title="Delete unpublished course without history" onClick={()=>removeCourse(item)}><Trash2 size={14}/></button>}<button className="ssa-button ssa-button-quiet" onClick={()=>{handleCourseSelection(item.id);onTab('Curriculum')}}>Curriculum</button></div></article>)}</div>{filteredCourses.length===0&&<div className="ssa-empty"><span>No courses match this search.</span><button className="ssa-button ssa-button-orange" onClick={()=>setSearch('')}>Clear search <RotateCcw size={14}/></button></div>}</section>}
+    <div className="ssa-studio-main"><motion.div className="ssa-studio-title" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{duration:0.3,ease:MA_EASE}}><div><span className="ssa-kicker">SUBHANU SKILL ACADEMY · LMS STUDIO</span><h1>{pageTitle[tab]}</h1><p>{tab==='Overview'?'A clear view of your technology pathways, courses, and learner progress.':`Manage SSA ${pageTitle[tab].toLowerCase()} and learner progress.`}</p></div><div className="ssa-studio-actions">{tab==='Courses'&&roleCan(role,'courses.write')&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('course')}><Plus size={15}/> Create course</button>}{(tab==='Students'||tab==='Trainers')&&roleCan(role,'users.write')&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('user',undefined,tab==='Trainers'?'TRAINER':'STUDENT')}><Plus size={15}/> Add user</button>}{tab==='Enrollments'&&roleCan(role,'enrollments.write')&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('enroll')}><Plus size={15}/> Enroll student</button>}{tab==='Assignments'&&roleCan(role,'assignments.write')&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('assignment')}><Plus size={15}/> New assignment</button>}{tab==='Clients'&&role==='PROGRAM_MANAGER'&&<button className="ssa-button ssa-button-orange" onClick={()=>openDialog('client')}><Plus size={15}/> Add client</button>}</div></motion.div>
+    {tab==='Overview'&&<StudioOverview data={data} role={role} onTab={onTab}/>}
+    {tab==='Courses'&&<section className="ssa-studio-panel"><div className="ssa-tools"><label className="ssa-search"><Search size={15}/><input placeholder="Search courses..." value={search} onChange={event=>setSearch(event.target.value)}/></label><span>{filteredCourses.length} courses</span></div><div className="ssa-admin-course-list">{filteredCourses.map(item=><article className="ssa-admin-course" key={item.id}><div className={`ssa-admin-course-art ssa-cover-${item.cover}`}><BookOpen size={22}/></div><div className="ssa-admin-course-copy"><div><span className={`ssa-status status-${item.status}`}>{item.status==='draft'?'unpublished':item.status}</span><span className="ssa-soft-label">{data.categories.find(row=>row.id===item.category_id)?.name}</span></div><h3>{item.title}</h3><p>{item.description}</p><small>{item.learner_count} learners · {data.modules.filter(row=>row.course_id===item.id).length} modules · {personName(data.users.find(row=>row.id===item.trainer_id))}</small></div><div className="ssa-admin-course-actions">{roleCan(role,'courses.write')&&<button className="ssa-button ssa-button-quiet" onClick={()=>openDialog('course',item.id)}><Pencil size={13}/> Edit</button>}{item.status==='draft'&&role==='PROGRAM_MANAGER'&&<button className="ssa-button ssa-button-orange" onClick={()=>openLifecycle('publish',item.id)}>Publish</button>}{item.status==='published'&&role==='PROGRAM_MANAGER'&&<button className="ssa-button ssa-button-quiet" onClick={()=>openLifecycle('unpublish',item.id)}><EyeOff size={14}/> Unpublish</button>}{item.status==='draft'&&roleCan(role,'courses.write')&&<button className="ssa-icon-btn danger" title="Delete unpublished course without history" onClick={()=>removeCourse(item)}><Trash2 size={14}/></button>}{role!=='STUDENT'&&<button className="ssa-button ssa-button-quiet" onClick={()=>{handleCourseSelection(item.id);onTab('Curriculum')}}>Curriculum</button>}</div></article>)}</div>{filteredCourses.length===0&&<div className="ssa-empty"><span>No courses match this search.</span><button className="ssa-button ssa-button-orange" onClick={()=>setSearch('')}>Clear search <RotateCcw size={14}/></button></div>}</section>}
     {tab==='Curriculum'&&<section className="ssa-curriculum-workspace"><div className="ssa-curriculum-toolbar"><label>COURSE <select value={selectedCourse} onChange={event=>handleCourseSelection(event.target.value)}>{data.courses.map(item=><option value={item.id} key={item.id}>{item.title} · {item.status}</option>)}</select></label><span>Course → Module → Chapter → Section</span></div><div className="ssa-curriculum-grid"><div className="ssa-curriculum-tree"><div className="ssa-tree-head"><div><b>{currentCourse?.title}</b><small>Curriculum structure · {data.modules.filter(row=>row.course_id===selectedCourse).length} modules</small></div>{roleCan(role,'curriculum.write')&&<button className="ssa-icon-btn" title="Add module" onClick={()=>addCurriculum('module',selectedCourse)}><Plus size={16}/></button>}</div>{data.modules.filter(row=>row.course_id===selectedCourse).map((module,index)=><div className="ssa-tree-level" key={module.id}><div className="ssa-tree-row"><button onClick={()=>toggleExpand(module.id)}>{expanded.includes(module.id)?'▾':'▸'}</button><span className="ssa-tree-number">{String(index+1).padStart(2,'0')}</span><b onDoubleClick={()=>renameNode('modules',module.id,module.title)}>{module.title}</b>{roleCan(role,'curriculum.write')&&<><button className="ssa-icon-btn" title="Add chapter" onClick={()=>addCurriculum('chapter',module.id)}><Plus size={14}/></button><button className="ssa-icon-btn" title="Rename module" onClick={()=>renameNode('modules',module.id,module.title)}><Pencil size={13}/></button><button className="ssa-icon-btn danger" title="Delete module" onClick={()=>deleteNode('modules',module.id,module.title)}><Trash2 size={13}/></button></>}</div>{expanded.includes(module.id)&&data.chapters.filter(row=>row.module_id===module.id).map(chapter=><div className="ssa-tree-child" key={chapter.id}><div className="ssa-tree-row"><button onClick={()=>toggleExpand(chapter.id)}>{expanded.includes(chapter.id)?'▾':'▸'}</button><span className="ssa-tree-dot"/><b onDoubleClick={()=>renameNode('chapters',chapter.id,chapter.title)}>{chapter.title}</b>{roleCan(role,'curriculum.write')&&<><button className="ssa-icon-btn" title="Add section" onClick={()=>addCurriculum('section',chapter.id)}><Plus size={14}/></button><button className="ssa-icon-btn" title="Rename chapter" onClick={()=>renameNode('chapters',chapter.id,chapter.title)}><Pencil size={13}/></button><button className="ssa-icon-btn danger" title="Delete chapter" onClick={()=>deleteNode('chapters',chapter.id,chapter.title)}><Trash2 size={13}/></button></>}</div>{expanded.includes(chapter.id)&&data.sections.filter(row=>row.chapter_id===chapter.id).map(section=><div className="ssa-tree-section" key={section.id}><button className="ssa-section-select" onClick={()=>onPreview(selectedCourse,section.id)}><span className={`ssa-section-type type-${section.content_type}`}>{section.content_type==='youtube'?<Video size={13}/>:section.content_type==='url'?<ExternalLink size={13}/>:section.content_type==='quiz'?<ListChecks size={13}/>:<FileText size={13}/>}</span>{section.title}</button>{roleCan(role,'curriculum.write')&&<><button className="ssa-icon-btn" title="Edit section" onClick={()=>renameNode('sections',section.id,section.title)}><Pencil size={12}/></button><button className="ssa-icon-btn danger" title="Delete section" onClick={()=>deleteNode('sections',section.id,section.title)}><Trash2 size={12}/></button></>}</div>)}</div>)}</div>)}</div><div className="ssa-section-editor"><div><span className="ssa-kicker">FOUR-LEVEL CURRICULUM</span><h3>Course → Module → Chapter → Section</h3><p>Choose a section to open the full-screen learner viewer. All modules and chapters are expanded in the drawer.</p></div><label>New section content type<select value={contentType} onChange={event=>setContentType(event.target.value)}>{['url','youtube','quiz','text'].map(type=><option key={type}>{type}</option>)}</select></label><p className="ssa-muted">Use the + action at module or chapter level to add curriculum. Every change is audited.</p></div></div></section>}
     {(tab==='Students'||tab==='Trainers')&&<PeopleTable directory={tab==='Students'?'students':'trainers'} search={search} setSearch={setSearch} notify={notify}/>}
     {tab==='Enrollments'&&<EnrollmentTable filter={enrollmentFilter} setFilter={setEnrollmentFilter} unenroll={unenroll}/>}
@@ -599,16 +865,16 @@ function Studio({tab,onTab,search,setSearch,notify,openDialog,openLifecycle,requ
     </div></div>
 }
 
-function StudioOverview({data,onTab}:{data:ReturnType<typeof useStore>['data'];onTab:(t:StudioTab)=>void}) {
+function StudioOverview({data,role,onTab}:{data:ReturnType<typeof useStore>['data'];role:RoleId;onTab:(t:StudioTab)=>void}) {
   const due=data.assignment_submissions.filter(item=>item.status==='submitted').length
   return <div className="ssa-overview">
     <div className="ssa-stats-grid"><Stat title="Active learners" value={data.users.filter(user=>user.role_id==='STUDENT'&&user.status==='active').length} icon={Users}/><Stat title="Published pathways" value={data.courses.filter(course=>course.status==='published').length} icon={BookOpen}/><Stat title="Active enrollments" value={data.student_enrollments.filter(item=>item.enrollment_status==='active').length} icon={GraduationCap}/><Stat title="Submissions to review" value={due} icon={ClipboardList}/></div>
-    <div className="ssa-overview-grid"><section className="ssa-studio-panel"><div className="ssa-panel-title"><div><h2>SSA learning pathways</h2><p>Current course activity</p></div><button className="ssa-link-button" onClick={()=>onTab('Courses')}>Manage courses <ArrowRight size={14}/></button></div>{data.courses.filter(item=>item.status==='published').slice(0,4).map(course=><div className="ssa-overview-course" key={course.id}><div className={`ssa-small-course-icon ssa-cover-${course.cover}`}><BookOpen size={17}/></div><div><b>{course.title}</b><small>{course.learner_count} learners · {data.categories.find(item=>item.id===course.category_id)?.name}</small></div><span className="ssa-status status-published">Published</span></div>)}</section><section className="ssa-studio-panel"><div className="ssa-panel-title"><div><h2>Needs your attention</h2><p>Keep your learners moving forward</p></div><Sparkles size={17}/></div><button className="ssa-attention-row" onClick={()=>onTab('Assignments')}><span><ClipboardList size={17}/></span><div><b>{due} assignments ready for review</b><small>Share feedback with your learners</small></div><ChevronRight size={15}/></button><button className="ssa-attention-row" onClick={()=>onTab('Enrollments')}><span><Users size={17}/></span><div><b>{data.student_enrollments.filter(item=>item.enrollment_status==='inactive').length} paused enrollment(s)</b><small>Reactivate while preserving progress</small></div><ChevronRight size={15}/></button><button className="ssa-attention-row" onClick={()=>onTab('Audit log')}><span><ShieldCheck size={17}/></span><div><b>Audit trail is up to date</b><small>{data.audit_logs.length} immutable activity records</small></div><ChevronRight size={15}/></button></section></div>
-    <section className="ssa-studio-panel ssa-schema-panel"><div className="ssa-panel-title"><div><h2>StellarX v3.3 data model</h2><p>All 19 named tables · local demo records</p></div><span className="ssa-status status-active">CLIENT-SIDE ONLY</span></div><div className="ssa-schema-grid">{tableNames.map(name=><div key={name}><span>{tableLabels[name]}</span><code>{name}</code><b>{data[name].length}</b></div>)}</div></section>
-    <div className="ssa-table-caption">SSA LMS · StellarX v3.3 mock workspace <span>{tableNames.length} client-side data tables</span></div>
+    <div className="ssa-overview-grid"><section className="ssa-studio-panel"><div className="ssa-panel-title"><div><h2>SSA learning pathways</h2><p>Current course activity</p></div><button className="ssa-link-button" onClick={()=>onTab('Courses')}>{role==='STUDENT'?'Browse courses':'Manage courses'} <ArrowRight size={14}/></button></div>{data.courses.filter(item=>item.status==='published').slice(0,4).map(course=><div className="ssa-overview-course" key={course.id}><div className={`ssa-small-course-icon ssa-cover-${course.cover}`}><BookOpen size={17}/></div><div><b>{course.title}</b><small>{course.learner_count} learners · {data.categories.find(item=>item.id===course.category_id)?.name}</small></div><span className="ssa-status status-published">Published</span></div>)}</section><section className="ssa-studio-panel"><div className="ssa-panel-title"><div><h2>Needs your attention</h2><p>{role==='STUDENT'?'Choose a published pathway to continue learning':'Keep your learners moving forward'}</p></div><Sparkles size={17}/></div>{role==='STUDENT'?<button className="ssa-attention-row" onClick={()=>onTab('Courses')}><span><BookOpen size={17}/></span><div><b>Explore published pathways</b><small>Find a course that fits your next step</small></div><ChevronRight size={15}/></button>:<><button className="ssa-attention-row" onClick={()=>onTab('Assignments')}><span><ClipboardList size={17}/></span><div><b>{due} assignments ready for review</b><small>Share feedback with your learners</small></div><ChevronRight size={15}/></button><button className="ssa-attention-row" onClick={()=>onTab('Enrollments')}><span><Users size={17}/></span><div><b>{data.student_enrollments.filter(item=>item.enrollment_status==='inactive').length} paused enrollment(s)</b><small>Reactivate while preserving progress</small></div><ChevronRight size={15}/></button><button className="ssa-attention-row" onClick={()=>onTab('Audit log')}><span><ShieldCheck size={17}/></span><div><b>Audit trail is up to date</b><small>{data.audit_logs.length} immutable activity records</small></div><ChevronRight size={15}/></button></>}</section></div>
+    {role!=='STUDENT'&&<><motion.section className="ssa-studio-panel ssa-schema-panel" initial={{opacity:0,y:14}} whileInView={{opacity:1,y:0}} viewport={MA_VIEWPORT} transition={{duration:0.35,ease:MA_EASE}}><div className="ssa-panel-title"><div><h2>StellarX v3.3 data model</h2><p>All 19 named tables · local demo records</p></div><span className="ssa-status status-active">CLIENT-SIDE ONLY</span></div><div className="ssa-schema-grid">{tableNames.map(name=><div key={name}><span>{tableLabels[name]}</span><code>{name}</code><b>{data[name].length}</b></div>)}</div></motion.section>
+    <div className="ssa-table-caption">SSA LMS · StellarX v3.3 mock workspace <span>{tableNames.length} client-side data tables</span></div></>}
   </div>
 }
-function Stat({title,value,icon:Icon}:{title:string;value:number;icon:LucideIcon}){return <div className="ssa-stat"><span>{title}</span><div><b>{value.toString().padStart(2,'0')}</b><i><Icon size={17}/></i></div><small>SSA learning community</small></div>}
+function Stat({title,value,icon:Icon}:{title:string;value:number;icon:LucideIcon}){return <motion.div className="ssa-stat" initial={{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={MA_VIEWPORT} transition={{duration:0.32,ease:MA_EASE}}><span>{title}</span><div><b>{value.toString().padStart(2,'0')}</b><i><Icon size={17}/></i></div><small>SSA learning community</small></motion.div>}
 
 function PeopleTable({directory,search,setSearch,notify}:{directory:'students'|'trainers';search:string;setSearch:(s:string)=>void;notify:(s:string)=>void}) {
   const {data,role,mutate}=useStore()
