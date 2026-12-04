@@ -4864,3 +4864,24 @@
   font-size: 15.5px;
   line-height: 1.65;
 }
+
+
+/* Studio Bento, Stat & Admin Course Hover Polish */
+.ssa-stat,
+.ssa-studio-panel,
+.ssa-admin-course {
+  transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ssa-stat:hover,
+.ssa-admin-course:hover {
+  border-color: rgba(238, 91, 0, 0.42);
+}
+
+.ssa-attention-row {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ssa-attention-row:hover {
+  transform: translateX(3px);
+}
