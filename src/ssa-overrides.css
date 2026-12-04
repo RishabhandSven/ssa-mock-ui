@@ -5234,3 +5234,166 @@
   border-left: 2px solid rgba(238, 91, 0, 0.72);
   padding-left: 20px;
 }
+
+
+/* Session Lockout Overlay & Account Settings */
+.ssa-lockout-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(11, 31, 63, 0.82);
+  backdrop-filter: blur(14px);
+}
+
+.ssa-lockout-card {
+  width: 100%;
+  max-width: 400px;
+  background: #122A52;
+  border: 1px solid rgba(238, 242, 248, 0.16);
+  border-radius: 22px;
+  padding: 28px;
+  color: #EEF2F8;
+  box-shadow: 0 24px 60px rgba(4, 12, 28, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ssa-lockout-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(238, 91, 0, 0.16);
+  color: #EE5B00;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ssa-lockout-card h2 {
+  font-size: 22px;
+  margin: 0;
+  color: #EEF2F8;
+}
+
+.ssa-lockout-card p {
+  font-size: 14px;
+  color: #B8C7E0;
+  margin: 0 0 4px;
+}
+
+.ssa-lockout-card input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(238, 242, 248, 0.16);
+  background: #183564;
+  color: #EEF2F8;
+  font-size: 14.5px;
+}
+
+.ssa-lockout-error {
+  color: #FCA5A5;
+  font-size: 12.5px;
+}
+
+.ssa-lockout-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.ssa-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.ssa-settings-audit {
+  grid-column: 1 / -1;
+}
+
+.ssa-settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.ssa-settings-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: #B8C7E0;
+}
+
+.ssa-settings-form input,
+.ssa-settings-form select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(238, 242, 248, 0.14);
+  background: #183564;
+  color: #EEF2F8;
+  font-size: 14px;
+}
+
+.ssa-pw-strength {
+  font-size: 12px;
+  font-weight: 600;
+}
+.ssa-pw-strength.is-weak { color: #FCA5A5; }
+.ssa-pw-strength.is-good { color: #FCD34D; }
+.ssa-pw-strength.is-strong { color: #34D399; }
+
+.ssa-settings-msg {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #EEF2F8;
+  font-size: 13px;
+}
+
+.ssa-audit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ssa-audit-row {
+  background: rgba(24, 53, 100, 0.55);
+  border: 1px solid rgba(238, 242, 248, 0.1);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.ssa-audit-row-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+}
+
+.ssa-audit-row-head small {
+  flex: 1;
+  color: #B8C7E0;
+}
+
+.ssa-audit-json {
+  margin: 10px 0 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: #0B1F3F;
+  color: #B8C7E0;
+  font-size: 12px;
+  overflow-x: auto;
+}
