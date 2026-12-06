@@ -5441,3 +5441,17 @@
 .ssa-admin-course-copy small {
   color: #B8C7E0;
 }
+
+
+/* Stitch-Exports Grades Pills & Crisp Navy Borders */
+.ssa-grade-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ssa-studio-panel,
+.ssa-admin-course,
+.ssa-settings-card {
+  border-color: #1E3F73;
+}

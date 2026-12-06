@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Courses — Catalog | Subhanu Skill Academy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="267f16d4b9c2db83===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#EE5B00',
+        'accent-hover': '#FF6F1A',
+        'amber-glow': '#FF6F1A',
+        'forest-teal': '#0E3C42',
+        'deep-navy': '#0B1F3F',
+        'elevated-navy': '#122A52',
+        'steel-navy': '#183564',
+        'navy-border': '#1E3F73',
+        'sunset-plum': '#4A2545',
+        'success': '#10B981',
+        'emerald-bright': '#34D399',
+        'warning': '#EE5B00',
+        'light-primary': '#00252A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E3C42',
+        'light-on-primary-container': '#CFE8EC',
+        'light-secondary': '#526164',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E6E8',
+        'light-on-secondary-container': '#243335',
+        'light-tertiary': '#351A03',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4E2F14',
+        'light-on-tertiary-container': '#EEBD98',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F9',
+        'light-on-background': '#1A1C1C',
+        'light-surface': '#F9F9F9',
+        'light-surface-dim': '#DADADA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F3',
+        'light-surface-container': '#EEEEEE',
+        'light-surface-container-high': '#E8E8E8',
+        'light-surface-container-highest': '#E2E2E2',
+        'light-on-surface': '#1A1C1C',
+        'light-surface-variant': '#DCE4E5',
+        'light-on-surface-variant': '#414849',
+        'light-outline': '#71787A',
+        'light-outline-variant': '#C0C8C9',
+        'light-inverse-surface': '#2F3131',
+        'light-inverse-on-surface': '#F0F1F1',
+        'light-inverse-primary': '#A3CED5',
+        'dark-primary': '#EE5B00',
+        'dark-on-primary': '#0B1F3F',
+        'dark-primary-container': '#183564',
+        'dark-on-primary-container': '#EEF2F8',
+        'dark-secondary': '#B8C7E0',
+        'dark-on-secondary': '#0B1F3F',
+        'dark-secondary-container': '#183564',
+        'dark-on-secondary-container': '#EEF2F8',
+        'dark-tertiary': '#34D399',
+        'dark-on-tertiary': '#0B1F3F',
+        'dark-tertiary-container': '#0E3C42',
+        'dark-on-tertiary-container': '#34D399',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1F3F',
+        'dark-on-background': '#EEF2F8',
+        'dark-surface': '#0B1F3F',
+        'dark-surface-dim': '#0B1F3F',
+        'dark-surface-bright': '#183564',
+        'dark-surface-container-lowest': '#0B1F3F',
+        'dark-surface-container-low': '#122A52',
+        'dark-surface-container': '#122A52',
+        'dark-surface-container-high': '#183564',
+        'dark-surface-container-highest': '#1E3F73',
+        'dark-on-surface': '#EEF2F8',
+        'dark-surface-variant': '#183564',
+        'dark-on-surface-variant': '#B8C7E0',
+        'dark-outline': '#B8C7E0',
+        'dark-outline-variant': '#1E3F73',
+        'dark-inverse-surface': '#EEF2F8',
+        'dark-inverse-on-surface': '#0B1F3F',
+        'dark-inverse-primary': '#0B1F3F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600&amp;family=Red+Hat+Text:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-deep-navy text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-deep-navy" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Exact Shell Parity, Explore courses active) -->
+    <header class="h-16 px-gutter-lg bg-deep-navy border-b border-navy-border flex items-center justify-between gap-gutter-md shrink-0 z-20">
+      <a href="../lms-studio-dashboard/LMSStudioDashboard.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+        <div class="w-9 h-9 rounded-md bg-accent flex items-center justify-center text-deep-navy">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 7h.01"></path>
+            <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"></path>
+            <path d="m20 7 2 .5-2 .5"></path>
+            <path d="M10 18v3"></path>
+            <path d="M14 17.75V21"></path>
+            <path d="M7 18a6 6 0 0 0 3.84-10.61"></path>
+          </svg>
+        </div>
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface tracking-wide uppercase">SUBHANU SKILL ACADEMY</span>
+      </a>
+
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <nav role="tablist" aria-label="Academy workspaces" class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-elevated-navy border border-navy-border">
+          <button role="tab" id="tab-explore" aria-selected="true" tabindex="0" type="button" class="px-gutter-md py-1.5 rounded-full bg-accent text-deep-navy font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Explore courses</span>
+          </button>
+          <a href="../my-learning/MyLearning.html" role="tab" id="tab-learning" aria-selected="false" tabindex="-1" class="px-gutter-md py-1.5 rounded-full text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+            <span data-design-text-token="label-lg">My learning</span>
+          </a>
+          <a href="../lms-studio-dashboard/LMSStudioDashboard.html" role="tab" id="tab-studio" aria-selected="false" tabindex="-1" class="px-gutter-md py-1.5 rounded-full text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+            <span data-design-text-token="label-lg">LMS Studio</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-elevated-navy">
+          <span class="material-symbols-outlined text-[18px] text-accent-hover" aria-hidden="true">school</span>
+          <span data-design-text-token="label-lg">Student</span>
+          <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" id="reset-filters-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-elevated-navy border border-navy-border text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-steel-navy">
+          <span data-design-text-token="label-lg">Reset demo</span>
+        </button>
+
+        <div class="w-9 h-9 rounded-full bg-steel-navy border border-accent text-dark-on-surface flex items-center justify-center font-label text-label-lg shrink-0" title="Instructor Profile (MI)">
+          <span data-design-text-token="label-lg">MI</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace Body -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Left Sidebar (Exact Shell Parity) -->
+      <aside class="w-56 shrink-0 bg-deep-navy border-r border-navy-border p-gutter-md flex flex-col justify-between gap-gutter-lg">
+        <nav aria-label="LMS Studio sidebar" class="flex flex-col gap-gutter-lg">
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase">OVERVIEW</span>
+            <a href="../lms-studio-dashboard/LMSStudioDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-dark-on-surface-variant hover:bg-steel-navy hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase">CONTENT</span>
+            <a href="#catalog" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md bg-steel-navy border-l-2 border-accent text-dark-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px] text-accent-hover" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">Courses</span>
+            </a>
+            <a href="#grades" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-dark-on-surface-variant hover:bg-steel-navy hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grading</span>
+              <span data-design-text-token="label-lg">Grades</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase">PEOPLE</span>
+            <a href="#people" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-dark-on-surface-variant hover:bg-steel-navy hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg">Learners</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase">SETTINGS</span>
+            <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-dark-on-surface-variant hover:bg-steel-navy hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-lg">Studio settings</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="p-gutter-md rounded-md bg-elevated-navy border border-navy-border flex flex-col gap-gutter-xs">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Need a hand?</span>
+          <a href="#support" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-accent-hover hover:underline">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg">Help &amp; support</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Explore Catalog Content -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-md min-w-0 bg-deep-navy">
+
+        <!-- Atmospheric Catalog Banner -->
+        <section aria-label="Course catalog header" class="relative rounded-xl overflow-hidden bg-deep-navy border border-navy-border">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_MY9aibR-3Q6t_2q-Ltc-NIywBVZLWeR5HcTcP7s_hv_G7wxbNJgU0zv788ld8Wjn00mNr5DIGO4PK7Px1BdnMYjludDBR3QVRLY95HX7PkQonRYDib12RTs-ZV1e4Ylv50cYylplCv0PZJz8rkXaD84QZhFlfnjfAZ379fHEsMjmHF3hgySHPWXY37ZrRiiHQBIA6T9RLx1kiw5bJCnoTWV4vNDgXw87DhpmWDE_VXSA5Ms54oJhMJrx5uvY" alt="Layered twilight forest backdrop" class="absolute inset-0 w-full h-full object-cover opacity-65" data-stitch-original-src="1af80f09cb7b11ef===../../images/hero_forest_backdrop.jpg">
+          <div class="absolute inset-0 bg-deep-navy/55"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-deep-navy/90 via-forest-teal/40 to-elevated-navy/90"></div>
+
+          <div class="relative z-10 px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+            <div class="flex items-stretch gap-gutter-md max-w-2xl">
+              <div class="w-1 rounded-full bg-accent shrink-0" aria-hidden="true"></div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent-hover">06 PUBLISHED PATHWAYS</span>
+                <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-dark-on-surface text-balance">
+                  Explore Skill Pathways
+                </h1>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                  Filter by wildlife emblem or discipline to discover hands-on cohorts across AI, engineering, cloud, and data.
+                </p>
+              </div>
+            </div>
+
+            <!-- Search Input -->
+            <div class="w-80 shrink-0">
+              <label for="catalog-search" class="sr-only">Search courses or wildlife emblems</label>
+              <div class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-steel-navy border border-navy-border">
+                <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">search</span>
+                <input id="catalog-search" type="search" placeholder="Search courses or emblems..." class="w-full bg-transparent border-0 p-0 text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Animal Emblem Filters -->
+        <section aria-label="Filter by wildlife emblem" class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div id="emblem-filters" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Animal emblem filters">
+            <button type="button" data-emblem="all" aria-pressed="true" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="emblem-filter-btn inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-accent text-deep-navy border border-accent font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">All emblems (06)</span>
+            </button>
+
+            <button type="button" data-emblem="Kingfisher" aria-pressed="false" class="emblem-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg hover:bg-elevated-navy transition-colors duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAl4LzDoWfgFFKDC62x7Ut3lVIU8uXwYGAzzmAbm0bEPU6dc4FWPS795KZHVXhsKcokK7-DVvTFddk9Qag2WE7oDJilsw4DG-kmitdSjLL4YmF_v8TDN0ZtOowAQgWJDQFdBfPjypPpAmFct3_Ea7Eb2xznxkM_S4hmTu97GrM4549YZWEGMCaM_nwNTGuXSWDj_TJijBysbwSd46oS8wqBgA6tEUBJh8tZyQ_YAqHKRCHNlBFOXMQMlWR-EmQ" alt class="w-5 h-5 rounded-full object-cover" data-stitch-original-src="beec253c5cf81461===../../images/creature_kingfisher.jpg">
+              <span data-design-text-token="label-lg">Kingfisher</span>
+            </button>
+
+            <button type="button" data-emblem="Hummingbird" aria-pressed="false" class="emblem-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg hover:bg-elevated-navy transition-colors duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIhd1X-HGcGtzQt1nUk1W5TZrondBn4mN7Mb0DgzNyrq_pzkCLCb9-nC-KMspEN4I4BtDBIjln566cx-MCRDasbPhoY20YnaFie9Otet0tvrvZNL1mffsKMfsM2U-bfAoHi_bGkyL3zdMZcjXSH5ZIfUmotowfA7_Zr7jU3X0LK1V3Q5YLxNeNWejdNrNJZm8rEmqG-atBSvyI84NG-M649u6TcR6UZCbFslqvTrL7Sw-0D-EbnCdyYRei25WO" alt class="w-5 h-5 rounded-full object-cover" data-stitch-original-src="a2adef6026ecf98e===../../images/creature_hummingbird.jpg">
+              <span data-design-text-token="label-lg">Hummingbird</span>
+            </button>
+
+            <button type="button" data-emblem="Falcon" aria-pressed="false" class="emblem-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg hover:bg-elevated-navy transition-colors duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAP6gTjqVQsUoxwVGqOSV7HUaiT-GMyWl2_rNE3huaBYnLyDo4Zh_pqomFWupNGwkeBKD_1OniRHFgmsdV3mDRJrsqUhSrSx7GTsKSQA5kdL0F3YPBYLEv_ChHUb-o-7vU-426KfV-T2lo8Dd8JTfmfUuf0EzN_DQV-Jp2fRjM4gigsbE7l0c8c1Od5me1vkLuuFxr6Il6n9sDtLbHelDxnVfXQoXVzJwddqyVKBP2eoyr2T8WzjkG8aw" alt class="w-5 h-5 rounded-full object-cover" data-stitch-original-src="febac8e50f1e2223===../../images/creature_falcon.jpg">
+              <span data-design-text-token="label-lg">Falcon</span>
+            </button>
+
+            <button type="button" data-emblem="Snow Owl" aria-pressed="false" class="emblem-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg hover:bg-elevated-navy transition-colors duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrADJe2c0gtFoBp_d1xMXS0sMQ4t6vZq9KxFLehmV8bXiuUHUZE0fTC8bF57QdrReZNYLUZvm0aGBhtnYCKBdmDveamoEiPXv2xZO6Em2U500vApQjZsU78IMuzvQmJMbKASyGtYzqlT70wrN8ILj2X5K6-Nq47BX2d0PbReCKzBkiXoy0Nq4DWNUKwNmQQBghIZ88TngK4WqlAXniSd4d_-UT0wpIFnIgRcF4MTsAg6OR41EakE" alt class="w-5 h-5 rounded-full object-cover" data-stitch-original-src="2dcd92e1cc60fc90===../../images/creature_owl.jpg">
+              <span data-design-text-token="label-lg">Snow Owl</span>
+            </button>
+
+            <button type="button" data-emblem="Red Fox" aria-pressed="false" class="emblem-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg hover:bg-elevated-navy transition-colors duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBhtYxkx5Mx4PeUWgelpHF7bXSrA-SDFTEoKP3wi0j77M62_jIBAMWKIWWNc-loCrFCVweHxsvh52KOQUcxm5FJJN8fVQNX9Oa_dwtRwOXaAGK3kKUgyF_n4ZJRwtIXYd-N92aRNFNCSJI9cS9x8IM8sBGt6vSjmZsmg5bLgaYYTFN1fWZMhk_aqOz3Vyubrfl9syKOECS1L_W6DJNnB8EtUdbnO2MunjE0cxPccOtqnV_Tc356" alt class="w-5 h-5 rounded-full object-cover" data-stitch-original-src="29be3e39449f0741===../../images/creature_fox.jpg">
+              <span data-design-text-token="label-lg">Red Fox</span>
+            </button>
+
+            <button type="button" data-emblem="Sea Turtle" aria-pressed="false" class="emblem-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg hover:bg-elevated-navy transition-colors duration-state-change">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrClz6cLGAtH-BJaDdBnr_znkqAdRU9i924GZFmebpXUAaDgaTMVw8-iqCfpV4w9fgdZe859fB5QiT5kHG3-JInGl1PnPjRqn7FdR7m6yD9mUayWVTK8HhS2XCXPcqno41Q-TQ_NLaWHBzRhWRrDy8mGrsB6CVXiduk2IAGJabL-JFZeUx-DE8p1wyx6m9WDWGR_C4JJQ-NoVw1suL8x8ddpKym31CYLoQot3fBXmho208Dh1V7x5ijo1Q" alt class="w-5 h-5 rounded-full object-cover" data-stitch-original-src="a45aac45746f3770===../../images/creature_turtle.jpg">
+              <span data-design-text-token="label-lg">Sea Turtle</span>
+            </button>
+          </div>
+
+          <span id="catalog-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">Showing 6 of 6 pathways</span>
+        </section>
+
+        <!-- 3-Column Equal-Height Course Catalog Grid -->
+        <section aria-label="Course catalog grid" id="catalog-grid" class="grid grid-cols-3 items-stretch gap-gutter-md">
+          <!-- Rendered by inline script -->
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="beec253c5cf81461===../../images/creature_kingfisher.jpg|||a2adef6026ecf98e===../../images/creature_hummingbird.jpg|||febac8e50f1e2223===../../images/creature_falcon.jpg|||2dcd92e1cc60fc90===../../images/creature_owl.jpg|||29be3e39449f0741===../../images/creature_fox.jpg|||a45aac45746f3770===../../images/creature_turtle.jpg">
+    (function () {
+      const courses = [
+        {
+          num: '01',
+          title: 'Python Programming',
+          emblem: 'Kingfisher',
+          category: 'Core Engineering',
+          learners: '124 learners',
+          duration: '14h · 4 modules',
+          description: 'Master Pythonic data structures, async concurrency, and production APIs with swift precision.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAl4LzDoWfgFFKDC62x7Ut3lVIU8uXwYGAzzmAbm0bEPU6dc4FWPS795KZHVXhsKcokK7-DVvTFddk9Qag2WE7oDJilsw4DG-kmitdSjLL4YmF_v8TDN0ZtOowAQgWJDQFdBfPjypPpAmFct3_Ea7Eb2xznxkM_S4hmTu97GrM4549YZWEGMCaM_nwNTGuXSWDj_TJijBysbwSd46oS8wqBgA6tEUBJh8tZyQ_YAqHKRCHNlBFOXMQMlWR-EmQ'
+        },
+        {
+          num: '02',
+          title: 'Agentic AI & Swarms',
+          emblem: 'Hummingbird',
+          category: 'Artificial Intelligence',
+          learners: '86 learners',
+          duration: '18h · 4 modules',
+          description: 'Architect autonomous multi-agent systems, tool-calling loops, and coordinated swarm workflows.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCIhd1X-HGcGtzQt1nUk1W5TZrondBn4mN7Mb0DgzNyrq_pzkCLCb9-nC-KMspEN4I4BtDBIjln566cx-MCRDasbPhoY20YnaFie9Otet0tvrvZNL1mffsKMfsM2U-bfAoHi_bGkyL3zdMZcjXSH5ZIfUmotowfA7_Zr7jU3X0LK1V3Q5YLxNeNWejdNrNJZm8rEmqG-atBSvyI84NG-M649u6TcR6UZCbFslqvTrL7Sw-0D-EbnCdyYRei25WO'
+        },
+        {
+          num: '03',
+          title: 'DevSecOps & Cloud',
+          emblem: 'Falcon',
+          category: 'Cloud Security',
+          learners: '97 learners',
+          duration: '16h · 4 modules',
+          description: 'Build zero-trust CI/CD pipelines, hardened Kubernetes clusters, and automated compliance guardrails.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAP6gTjqVQsUoxwVGqOSV7HUaiT-GMyWl2_rNE3huaBYnLyDo4Zh_pqomFWupNGwkeBKD_1OniRHFgmsdV3mDRJrsqUhSrSx7GTsKSQA5kdL0F3YPBYLEv_ChHUb-o-7vU-426KfV-T2lo8Dd8JTfmfUuf0EzN_DQV-Jp2fRjM4gigsbE7l0c8c1Od5me1vkLuuFxr6Il6n9sDtLbHelDxnVfXQoXVzJwddqyVKBP2eoyr2T8WzjkG8aw'
+        },
+        {
+          num: '04',
+          title: 'Data Analytics',
+          emblem: 'Snow Owl',
+          category: 'Data Intelligence',
+          learners: '143 learners',
+          duration: '15h · 4 modules',
+          description: 'Turn raw telemetry into executive clarity using SQL modeling, statistical forecasting, and visual storytelling.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrADJe2c0gtFoBp_d1xMXS0sMQ4t6vZq9KxFLehmV8bXiuUHUZE0fTC8bF57QdrReZNYLUZvm0aGBhtnYCKBdmDveamoEiPXv2xZO6Em2U500vApQjZsU78IMuzvQmJMbKASyGtYzqlT70wrN8ILj2X5K6-Nq47BX2d0PbReCKzBkiXoy0Nq4DWNUKwNmQQBghIZ88TngK4WqlAXniSd4d_-UT0wpIFnIgRcF4MTsAg6OR41EakE'
+        },
+        {
+          num: '05',
+          title: 'Full-Stack Web Dev',
+          emblem: 'Red Fox',
+          category: 'Product Engineering',
+          learners: '118 learners',
+          duration: '17h · 4 modules',
+          description: 'Ship resilient TypeScript interfaces, accessible design systems, and edge-cached backend services.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBhtYxkx5Mx4PeUWgelpHF7bXSrA-SDFTEoKP3wi0j77M62_jIBAMWKIWWNc-loCrFCVweHxsvh52KOQUcxm5FJJN8fVQNX9Oa_dwtRwOXaAGK3kKUgyF_n4ZJRwtIXYd-N92aRNFNCSJI9cS9x8IM8sBGt6vSjmZsmg5bLgaYYTFN1fWZMhk_aqOz3Vyubrfl9syKOECS1L_W6DJNnB8EtUdbnO2MunjE0cxPccOtqnV_Tc356'
+        },
+        {
+          num: '06',
+          title: 'AI-Native Internship',
+          emblem: 'Sea Turtle',
+          category: 'Capstone Cohort',
+          learners: '52 learners',
+          duration: '24h · 3 modules',
+          description: 'Collaborate on live industry sprints, ship AI-native features under mentor review, and graduate portfolio-ready.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrClz6cLGAtH-BJaDdBnr_znkqAdRU9i924GZFmebpXUAaDgaTMVw8-iqCfpV4w9fgdZe859fB5QiT5kHG3-JInGl1PnPjRqn7FdR7m6yD9mUayWVTK8HhS2XCXPcqno41Q-TQ_NLaWHBzRhWRrDy8mGrsB6CVXiduk2IAGJabL-JFZeUx-DE8p1wyx6m9WDWGR_C4JJQ-NoVw1suL8x8ddpKym31CYLoQot3fBXmho208Dh1V7x5ijo1Q'
+        }
+      ];
+
+      let activeEmblem = 'all';
+      let searchTerm = '';
+
+      const grid = document.getElementById('catalog-grid');
+      const countLabel = document.getElementById('catalog-count');
+      const filterButtons = document.querySelectorAll('.emblem-filter-btn');
+      const searchInput = document.getElementById('catalog-search');
+
+      function renderCatalog() {
+        const filtered = courses.filter(function (c) {
+          const matchesEmblem = activeEmblem === 'all' || c.emblem === activeEmblem;
+          const q = searchTerm.trim().toLowerCase();
+          const matchesSearch = !q ||
+            c.title.toLowerCase().includes(q) ||
+            c.emblem.toLowerCase().includes(q) ||
+            c.category.toLowerCase().includes(q);
+          return matchesEmblem && matchesSearch;
+        });
+
+        countLabel.textContent = 'Showing ' + filtered.length + ' of ' + courses.length + ' pathways';
+
+        if (filtered.length === 0) {
+          grid.innerHTML =
+            '<div class="col-span-3 p-gutter-xl rounded-md bg-elevated-navy border border-navy-border flex flex-col items-center gap-gutter-sm text-center">' +
+              '<span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">No matching pathways</span>' +
+              '<span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Clear your search or select All emblems to view all 6 published courses.</span>' +
+            '</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (c) {
+          return (
+            '<article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" ' +
+            'class="p-gutter-md rounded-md bg-elevated-navy border border-navy-border flex flex-col justify-between gap-gutter-md h-full">' +
+              '<div class="flex flex-col gap-gutter-sm">' +
+                '<div class="flex items-start justify-between gap-gutter-sm">' +
+                  '<div class="flex flex-col gap-gutter-xs">' +
+                    '<span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent-hover tabular-nums">PATHWAY ' + c.num + '</span>' +
+                    '<span data-design-text-token="body-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface-variant font-body text-body-sm w-fit">' + c.category + '</span>' +
+                  '</div>' +
+                  '<img src="' + c.img + '" alt="' + c.emblem + ' emblem" class="w-14 h-14 rounded-full object-cover border-2 border-navy-border shrink-0" />' +
+                '</div>' +
+                '<h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">' + c.title + '</h2>' +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">' + c.description + '</p>' +
+              '</div>' +
+              '<div class="pt-gutter-sm border-t border-navy-border flex items-center justify-between gap-gutter-sm">' +
+                '<div class="flex flex-col">' +
+                  '<span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">' + c.emblem + ' · ' + c.learners + '</span>' +
+                  '<span data-design-text-token="body-sm" class="font-body text-body-sm text-emerald-bright tabular-nums">' + c.duration + ' · Published</span>' +
+                '</div>' +
+                '<a href="../course-detail/CourseDetail.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-accent text-deep-navy font-label text-label-lg hover:bg-accent-hover transition-colors">' +
+                  '<span data-design-text-token="label-lg">Open →</span>' +
+                '</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeEmblem = btn.getAttribute('data-emblem');
+          filterButtons.forEach(function (b) {
+            const isSel = b === btn;
+            b.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+            b.className = isSel
+              ? 'emblem-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent text-deep-navy border border-accent font-label text-label-lg transition-colors duration-state-change'
+              : 'emblem-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg hover:bg-elevated-navy transition-colors duration-state-change';
+          });
+          renderCatalog();
+        });
+      });
+
+      searchInput.addEventListener('input', function (e) {
+        searchTerm = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', function () {
+        activeEmblem = 'all';
+        searchTerm = '';
+        searchInput.value = '';
+        filterButtons[0].click();
+      });
+
+      renderCatalog();
+    })();
+  </script>
+
+
+
+</body></html>

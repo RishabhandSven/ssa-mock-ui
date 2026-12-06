@@ -1,0 +1,646 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Manager — Assignments, Courses &amp; Grades | Subhanu Skill Academy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="267f16d4b9c2db83===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#EE5B00',
+        'accent-hover': '#FF6F1A',
+        'amber-glow': '#FF6F1A',
+        'forest-teal': '#0E3C42',
+        'deep-navy': '#0B1F3F',
+        'elevated-navy': '#122A52',
+        'steel-navy': '#183564',
+        'navy-border': '#1E3F73',
+        'sunset-plum': '#4A2545',
+        'success': '#10B981',
+        'emerald-bright': '#34D399',
+        'warning': '#EE5B00',
+        'light-primary': '#00252A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E3C42',
+        'light-on-primary-container': '#CFE8EC',
+        'light-secondary': '#526164',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E6E8',
+        'light-on-secondary-container': '#243335',
+        'light-tertiary': '#351A03',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#4E2F14',
+        'light-on-tertiary-container': '#EEBD98',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F9',
+        'light-on-background': '#1A1C1C',
+        'light-surface': '#F9F9F9',
+        'light-surface-dim': '#DADADA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F3',
+        'light-surface-container': '#EEEEEE',
+        'light-surface-container-high': '#E8E8E8',
+        'light-surface-container-highest': '#E2E2E2',
+        'light-on-surface': '#1A1C1C',
+        'light-surface-variant': '#DCE4E5',
+        'light-on-surface-variant': '#414849',
+        'light-outline': '#71787A',
+        'light-outline-variant': '#C0C8C9',
+        'light-inverse-surface': '#2F3131',
+        'light-inverse-on-surface': '#F0F1F1',
+        'light-inverse-primary': '#A3CED5',
+        'dark-primary': '#EE5B00',
+        'dark-on-primary': '#0B1F3F',
+        'dark-primary-container': '#183564',
+        'dark-on-primary-container': '#EEF2F8',
+        'dark-secondary': '#B8C7E0',
+        'dark-on-secondary': '#0B1F3F',
+        'dark-secondary-container': '#183564',
+        'dark-on-secondary-container': '#EEF2F8',
+        'dark-tertiary': '#34D399',
+        'dark-on-tertiary': '#0B1F3F',
+        'dark-tertiary-container': '#0E3C42',
+        'dark-on-tertiary-container': '#34D399',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1F3F',
+        'dark-on-background': '#EEF2F8',
+        'dark-surface': '#0B1F3F',
+        'dark-surface-dim': '#0B1F3F',
+        'dark-surface-bright': '#183564',
+        'dark-surface-container-lowest': '#0B1F3F',
+        'dark-surface-container-low': '#122A52',
+        'dark-surface-container': '#122A52',
+        'dark-surface-container-high': '#183564',
+        'dark-surface-container-highest': '#1E3F73',
+        'dark-on-surface': '#EEF2F8',
+        'dark-surface-variant': '#183564',
+        'dark-on-surface-variant': '#B8C7E0',
+        'dark-outline': '#B8C7E0',
+        'dark-outline-variant': '#1E3F73',
+        'dark-inverse-surface': '#EEF2F8',
+        'dark-inverse-on-surface': '#0B1F3F',
+        'dark-inverse-primary': '#0B1F3F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600&amp;family=Red+Hat+Text:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-deep-navy text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-deep-navy" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="h-16 px-gutter-lg bg-deep-navy border-b border-navy-border flex items-center justify-between gap-gutter-md shrink-0 z-20">
+      <a href="../lms-studio-dashboard/LMSStudioDashboard.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
+        <div class="w-9 h-9 rounded-md bg-accent flex items-center justify-center text-deep-navy">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 7h.01"></path>
+            <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"></path>
+            <path d="m20 7 2 .5-2 .5"></path>
+            <path d="M10 18v3"></path>
+            <path d="M14 17.75V21"></path>
+            <path d="M7 18a6 6 0 0 0 3.84-10.61"></path>
+          </svg>
+        </div>
+        <span data-design-text-token="title-sm" class="font-title text-title-sm text-dark-on-surface tracking-wide uppercase">SUBHANU SKILL ACADEMY</span>
+      </a>
+
+      <!-- Center Workspace Tabs -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <nav role="tablist" aria-label="Academy workspaces" class="inline-flex items-center gap-gutter-xs p-1 rounded-full bg-elevated-navy border border-navy-border">
+          <a href="../explore-courses/ExploreCourses.html" role="tab" aria-selected="false" tabindex="-1" class="px-gutter-md py-1.5 rounded-full text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+            <span data-design-text-token="label-lg">Explore courses</span>
+          </a>
+          <a href="../my-learning/MyLearning.html" role="tab" aria-selected="false" tabindex="-1" class="px-gutter-md py-1.5 rounded-full text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+            <span data-design-text-token="label-lg">My learning</span>
+          </a>
+          <button role="tab" aria-selected="true" tabindex="0" type="button" class="px-gutter-md py-1.5 rounded-full bg-accent text-deep-navy font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">LMS Studio</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-elevated-navy">
+          <span class="material-symbols-outlined text-[18px] text-accent-hover" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-lg">Program Manager</span>
+          <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-elevated-navy border border-navy-border text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-steel-navy">
+          <span data-design-text-token="label-lg">Reset demo</span>
+        </button>
+
+        <div class="w-9 h-9 rounded-full bg-steel-navy border border-accent text-dark-on-surface flex items-center justify-center font-label text-label-lg shrink-0" title="Rishabh Roy — Program Manager">
+          <span data-design-text-token="label-lg">RR</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace Body -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Left Sidebar -->
+      <aside class="w-60 shrink-0 bg-deep-navy border-r border-navy-border p-gutter-md flex flex-col justify-between gap-gutter-lg">
+        <nav aria-label="Program Manager sidebar" class="flex flex-col gap-gutter-lg">
+
+          <!-- OVERVIEW -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase">OVERVIEW</span>
+            <a href="../lms-studio-dashboard/LMSStudioDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-dark-on-surface-variant hover:bg-steel-navy hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+          </div>
+
+          <!-- CONTENT -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase">CONTENT</span>
+            <a href="../explore-courses/ExploreCourses.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-dark-on-surface-variant hover:bg-steel-navy hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">Courses</span>
+            </a>
+            <a href="#assignments" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md bg-steel-navy border-l-2 border-accent text-dark-on-surface font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px] text-accent-hover" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">assignment</span>
+              <span data-design-text-token="label-lg">Assignments</span>
+            </a>
+            <a href="#grades" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-dark-on-surface-variant hover:bg-steel-navy hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grading</span>
+              <span data-design-text-token="label-lg">Grades</span>
+            </a>
+          </div>
+
+          <!-- PEOPLE -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase">PEOPLE</span>
+            <a href="../pm-people-directory/PMPeopleDirectory.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-dark-on-surface-variant hover:bg-steel-navy hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-lg">Clients</span>
+            </a>
+            <a href="../pm-people-directory/PMPeopleDirectory.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-dark-on-surface-variant hover:bg-steel-navy hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg">Users: Student &amp; Trainer</span>
+            </a>
+            <a href="../pm-people-directory/PMPeopleDirectory.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-dark-on-surface-variant hover:bg-steel-navy hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspaces</span>
+              <span data-design-text-token="label-lg">Batches</span>
+            </a>
+          </div>
+
+          <!-- SETTINGS -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm font-label text-label-sm text-dark-on-surface-variant uppercase">SETTINGS</span>
+            <a href="../pm-security/PMSecurityAudit.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-dark-on-surface-variant hover:bg-steel-navy hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_lock</span>
+              <span data-design-text-token="label-lg">Account &amp; Security</span>
+            </a>
+            <a href="../pm-security/PMSecurityAudit.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded-md text-dark-on-surface-variant hover:bg-steel-navy hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg">Audit Trail</span>
+            </a>
+          </div>
+        </nav>
+
+        <!-- Bottom Lock Screen & Logout Controls -->
+        <div class="pt-gutter-md border-t border-navy-border flex flex-col gap-gutter-sm">
+          <a href="../pm-security/PMSecurityAudit.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-md bg-elevated-navy border border-navy-border text-dark-on-surface font-label text-label-lg hover:bg-steel-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-accent-hover" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg">Lock Screen</span>
+          </a>
+          <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-md bg-deep-navy border border-navy-border text-dark-error font-label text-label-lg hover:bg-steel-navy transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg min-w-0 bg-deep-navy">
+
+        <!-- Header -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Assignments, Courses &amp; Grades</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Track deliverable submissions, batch completion velocity, and pending trainer evaluations.</p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="assignment-search" type="search" placeholder="Search deliverable or batch..." class="w-64 pl-9 pr-gutter-md py-2 rounded-md bg-steel-navy border border-navy-border text-dark-on-surface placeholder:text-dark-on-surface-variant font-body text-body-md focus:border-accent focus:ring-0">
+            </div>
+
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-md bg-accent text-deep-navy font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">+ Create Assignment</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Top Filter Pills -->
+        <section aria-label="Deliverable status filters" class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter deliverables by status">
+            <button type="button" data-filter="all" class="filter-pill px-gutter-md py-1.5 rounded-full bg-accent text-deep-navy font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">All Deliverables</span>
+            </button>
+            <button type="button" data-filter="needs-grading" class="filter-pill px-gutter-md py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface-variant font-label text-label-lg hover:text-dark-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Needs Grading</span>
+            </button>
+            <button type="button" data-filter="graded" class="filter-pill px-gutter-md py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface-variant font-label text-label-lg hover:text-dark-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Graded</span>
+            </button>
+            <button type="button" data-filter="awaiting" class="filter-pill px-gutter-md py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface-variant font-label text-label-lg hover:text-dark-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Awaiting Submissions</span>
+            </button>
+            <button type="button" data-filter="draft" class="filter-pill px-gutter-md py-1.5 rounded-full bg-steel-navy border border-navy-border text-dark-on-surface-variant font-label text-label-lg hover:text-dark-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Draft</span>
+            </button>
+          </div>
+
+          <span id="deliverable-count" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">06 Deliverables</span>
+        </section>
+
+        <!-- 3-Column Card Grid -->
+        <section id="assignments-grid" aria-label="Assignment deliverables grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+
+          <!-- Card 1 -->
+          <article data-status="needs-grading" data-title="Multi-Agent Crew Orchestration Lab Batch A Agentic AI" class="assignment-card h-full p-gutter-md rounded-lg bg-elevated-navy border border-navy-border flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-steel-navy border border-navy-border font-label text-label-sm text-dark-on-surface-variant">Batch A · Agentic AI</span>
+                <span data-design-text-token="mono-md" class="px-2.5 py-0.5 rounded-full bg-deep-navy border border-accent/60 font-mono text-mono-md text-accent-hover tabular-nums">100 pts</span>
+              </div>
+
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface text-balance">Multi-Agent Crew Orchestration Lab</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">Build a three-agent research and verification swarm with structured tool handoffs.</p>
+
+              <div class="pt-gutter-xs flex flex-col gap-1 border-t border-navy-border">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Published</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">18 Nov 2026</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Due Date</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent-hover tabular-nums">06 Dec 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">ROSTER COMPLETION</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">48 / 56 (86%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-steel-navy overflow-hidden">
+                  <div class="h-full rounded-full bg-accent" style="width: 86%;"></div>
+                </div>
+              </div>
+
+              <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-accent text-deep-navy font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Submissions &amp; Grading</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-status="needs-grading" data-title="Kubernetes Zero-Trust Pipeline Audit Batch B DevSecOps" class="assignment-card h-full p-gutter-md rounded-lg bg-elevated-navy border border-navy-border flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-steel-navy border border-navy-border font-label text-label-sm text-dark-on-surface-variant">Batch B · DevSecOps</span>
+                <span data-design-text-token="mono-md" class="px-2.5 py-0.5 rounded-full bg-deep-navy border border-accent/60 font-mono text-mono-md text-accent-hover tabular-nums">100 pts</span>
+              </div>
+
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface text-balance">Kubernetes Zero-Trust Pipeline Audit</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">Configure Trivy container scanning and OPA Gatekeeper admission policies.</p>
+
+              <div class="pt-gutter-xs flex flex-col gap-1 border-t border-navy-border">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Published</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">20 Nov 2026</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Due Date</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent-hover tabular-nums">08 Dec 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">ROSTER COMPLETION</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">39 / 48 (81%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-steel-navy overflow-hidden">
+                  <div class="h-full rounded-full bg-accent" style="width: 81%;"></div>
+                </div>
+              </div>
+
+              <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-accent text-deep-navy font-label text-label-lg hover:bg-accent-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Submissions &amp; Grading</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-status="graded" data-title="Async Python Telemetry Collector Batch C Python" class="assignment-card h-full p-gutter-md rounded-lg bg-elevated-navy border border-navy-border flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-steel-navy border border-navy-border font-label text-label-sm text-dark-on-surface-variant">Batch C · Python</span>
+                <span data-design-text-token="mono-md" class="px-2.5 py-0.5 rounded-full bg-deep-navy border border-accent/60 font-mono text-mono-md text-accent-hover tabular-nums">100 pts</span>
+              </div>
+
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface text-balance">Async Python Telemetry Collector</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">Implement an asyncio worker pool with backpressure queues and structured JSON logs.</p>
+
+              <div class="pt-gutter-xs flex flex-col gap-1 border-t border-navy-border">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Published</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">10 Nov 2026</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Due Date</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-emerald-bright tabular-nums">28 Nov 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">ROSTER COMPLETION</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-emerald-bright tabular-nums">41 / 41 (100%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-steel-navy overflow-hidden">
+                  <div class="h-full rounded-full bg-accent" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg hover:border-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Submissions &amp; Grading</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-status="awaiting" data-title="SQL Cohort Retention &amp; Funnel Model Batch C Data Analytics" class="assignment-card h-full p-gutter-md rounded-lg bg-elevated-navy border border-navy-border flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-steel-navy border border-navy-border font-label text-label-sm text-dark-on-surface-variant">Batch C · Data Analytics</span>
+                <span data-design-text-token="mono-md" class="px-2.5 py-0.5 rounded-full bg-deep-navy border border-accent/60 font-mono text-mono-md text-accent-hover tabular-nums">80 pts</span>
+              </div>
+
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface text-balance">SQL Cohort Retention &amp; Funnel Model</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">Write window-function queries to compute 30-day learner retention across cohorts.</p>
+
+              <div class="pt-gutter-xs flex flex-col gap-1 border-t border-navy-border">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Published</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">29 Nov 2026</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Due Date</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">14 Dec 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">ROSTER COMPLETION</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">14 / 41 (34%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-steel-navy overflow-hidden">
+                  <div class="h-full rounded-full bg-accent" style="width: 34%;"></div>
+                </div>
+              </div>
+
+              <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg hover:border-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Submissions &amp; Grading</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article data-status="graded" data-title="Next.js Role-Based Auth &amp; Edge API Batch A Full-Stack" class="assignment-card h-full p-gutter-md rounded-lg bg-elevated-navy border border-navy-border flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-steel-navy border border-navy-border font-label text-label-sm text-dark-on-surface-variant">Batch A · Full-Stack</span>
+                <span data-design-text-token="mono-md" class="px-2.5 py-0.5 rounded-full bg-deep-navy border border-accent/60 font-mono text-mono-md text-accent-hover tabular-nums">100 pts</span>
+              </div>
+
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface text-balance">Role-Based Auth &amp; Edge API</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">Implement signed JWT session rotation and middleware guards for multi-tenant routes.</p>
+
+              <div class="pt-gutter-xs flex flex-col gap-1 border-t border-navy-border">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Published</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">05 Nov 2026</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Due Date</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-emerald-bright tabular-nums">22 Nov 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">ROSTER COMPLETION</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-emerald-bright tabular-nums">56 / 56 (100%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-steel-navy overflow-hidden">
+                  <div class="h-full rounded-full bg-accent" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg hover:border-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Submissions &amp; Grading</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article data-status="draft" data-title="Capstone Demo Day Architecture Review Batch B Internship" class="assignment-card h-full p-gutter-md rounded-lg bg-elevated-navy border border-navy-border flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-steel-navy border border-navy-border font-label text-label-sm text-dark-on-surface-variant">Batch B · Internship</span>
+                <span data-design-text-token="mono-md" class="px-2.5 py-0.5 rounded-full bg-deep-navy border border-accent/60 font-mono text-mono-md text-accent-hover tabular-nums">150 pts</span>
+              </div>
+
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface text-balance">Capstone Demo Day Architecture Review</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">Submit system topology diagrams, latency benchmarks, and evaluation rubrics.</p>
+
+              <div class="pt-gutter-xs flex flex-col gap-1 border-t border-navy-border">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Published</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">Draft · Unscheduled</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Due Date</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">20 Dec 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">ROSTER COMPLETION</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">00 / 48 (0%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-steel-navy overflow-hidden">
+                  <div class="h-full rounded-full bg-accent" style="width: 4%;"></div>
+                </div>
+              </div>
+
+              <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-steel-navy border border-navy-border text-dark-on-surface font-label text-label-lg hover:border-accent transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Submissions &amp; Grading</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var pills = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.assignment-card'));
+      var searchInput = document.getElementById('assignment-search');
+      var countEl = document.getElementById('deliverable-count');
+      var activeFilter = 'all';
+
+      function updateView() {
+        var q = searchInput.value.trim().toLowerCase();
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var statusOk = activeFilter === 'all' || card.getAttribute('data-status') === activeFilter;
+          var title = (card.getAttribute('data-title') || '').toLowerCase();
+          var queryOk = !q || title.indexOf(q) !== -1;
+
+          if (statusOk && queryOk) {
+            card.classList.remove('hidden');
+            visible += 1;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        var padded = visible < 10 ? '0' + visible : String(visible);
+        countEl.textContent = padded + ' Deliverables';
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeFilter = pill.getAttribute('data-filter');
+          pills.forEach(function (p) {
+            p.classList.remove('bg-accent', 'text-deep-navy');
+            p.classList.add('bg-steel-navy', 'border', 'border-navy-border', 'text-dark-on-surface-variant');
+          });
+          pill.classList.remove('bg-steel-navy', 'border', 'border-navy-border', 'text-dark-on-surface-variant');
+          pill.classList.add('bg-accent', 'text-deep-navy');
+          updateView();
+        });
+      });
+
+      searchInput.addEventListener('input', updateView);
+    })();
+  </script>
+
+
+</body></html>
