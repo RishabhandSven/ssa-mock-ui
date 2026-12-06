@@ -9,18 +9,34 @@ import {
 } from 'lucide-react'
 import { roleIds, tableLabels, tableNames, useStore, type RoleId, type Row, type TableName } from './store'
 
-type StudioTab = 'Overview' | 'Courses' | 'Curriculum' | 'Students' | 'Trainers' | 'Enrollments' | 'Imports' | 'Assignments' | 'Grades' | 'Batches' | 'Clients' | 'Audit log' | 'Settings'
+type StudioTab = 'Overview' | 'Programs' | 'Courses' | 'Curriculum' | 'Students' | 'Trainers' | 'Enrollments' | 'Imports' | 'Assignments' | 'Grades' | 'Batches' | 'Clients' | 'Audit log' | 'Settings'
+
+const studioTabSlugs: Record<StudioTab, string> = {
+  Overview: 'overview',
+  Programs: 'programs',
+  Courses: 'courses',
+  Curriculum: 'curriculum',
+  Students: 'students',
+  Trainers: 'trainers',
+  Enrollments: 'enrollments',
+  Imports: 'imports',
+  Assignments: 'assignments',
+  Grades: 'grades',
+  Batches: 'batches',
+  Clients: 'clients',
+  'Audit log': 'audit-logs',
+  Settings: 'settings',
+}
 type Dialog = { kind: 'client'|'user'|'course'|'enroll'|'import'|'assignment'|'publish'|'unpublish'; id?: string; userRole?:RoleId } | null
 type PendingClientChange = { action: 'client_created'|'client_updated'|'client_deactivated'|'client_reactivated'|'client_deleted'; row: Row }
 const roleLabels: Record<RoleId,string> = {
   PROGRAM_MANAGER: 'Program Manager', TRAINER_COORDINATOR: 'Trainer Coordinator',
-  TRAINER: 'Trainer', LEAD_TRAINER: 'Lead Trainer', STUDENT: 'Student',
+  TRAINER: 'Trainer', STUDENT: 'Student',
 }
 const roleAbilities: Record<RoleId,string[]> = {
   PROGRAM_MANAGER: ['clients.write','users.write','courses.write','courses.publish','enrollments.write','imports.write','assignments.write','grading.write','curriculum.write'],
   TRAINER_COORDINATOR: ['users.write','courses.write','enrollments.write','imports.write','assignments.write','curriculum.write'],
   TRAINER: ['curriculum.write','assignments.write','grading.write'],
-  LEAD_TRAINER: ['curriculum.write','assignments.write','grading.write','enrollments.write'],
   STUDENT: [],
 }
 const roleCan = (role: RoleId, permission: string) => roleAbilities[role].includes(permission)
@@ -304,7 +320,16 @@ export default function App() {
   }
   useEffect(()=>{
     window.scrollTo({top:0,left:0,behavior:'instant' as ScrollBehavior})
-  },[area,tab,showCourseDetail,courseId,fullscreenSection])
+    const activeCourse = data.courses.find(c => c.id === courseId)
+    const nextPath =
+      area === 'My learning' ? '/learning'
+      : area === 'Studio' ? `/studio/${studioTabSlugs[tab]}`
+      : showCourseDetail && activeCourse ? `/catalog/${activeCourse.slug || activeCourse.id}`
+      : '/catalog'
+    if (typeof window !== 'undefined' && window.location.pathname !== nextPath) {
+      window.history.replaceState(null, '', nextPath)
+    }
+  },[area,tab,showCourseDetail,courseId,fullscreenSection,data.courses])
   const [drawer,setDrawer]=useState(false)
   const [roleMenu,setRoleMenu]=useState(false)
   const roleHolderRef=useRef<HTMLDivElement>(null)
@@ -1163,6 +1188,7 @@ function MyLearning({onOpen,onStudio,onExplore}:{onOpen:(id:string)=>void;onStud
 const studioSections:{heading:string;items:{tab:StudioTab;label:string;icon:LucideIcon;permission?:string}[]}[]=[
   {heading:'OVERVIEW',items:[{tab:'Overview',label:'Dashboard',icon:LayoutDashboard}]},
   {heading:'CONTENT',items:[
+    {tab:'Programs',label:'Programs',icon:BriefcaseBusiness},
     {tab:'Courses',label:'Courses',icon:BookOpen},
     {tab:'Curriculum',label:'Curriculum',icon:Layers3,permission:'curriculum.write'},
     {tab:'Assignments',label:'Assignments',icon:ClipboardList,permission:'assignments.write'},
@@ -1285,7 +1311,7 @@ function Studio({tab,onTab,search,setSearch,notify,openDialog,openLifecycle,requ
     notify(next==='inactive'?'Enrollment paused. Progress and grades were retained.':'Enrollment restored with prior progress and grades.')
   }
   const handleCourseSelection=(id:string)=>{setSelectedCourse(id);setExpanded([])}
-  const pageTitle:Record<StudioTab,string>={Overview:'LMS Studio',Courses:'Course management',Curriculum:'Curriculum builder',Students:'Student directory',Trainers:'Trainer directory',Enrollments:'Student enrollments',Imports:'Bulk learner import',Assignments:'Assignments & submissions',Grades:'Grades & feedback',Batches:'Batch directory',Clients:'SSA clients','Audit log':'Immutable audit trail',Settings:'Account & Security'}
+  const pageTitle:Record<StudioTab,string>={Overview:'LMS Studio',Programs:'Program catalog',Courses:'Course management',Curriculum:'Curriculum builder',Students:'Student directory',Trainers:'Trainer directory',Enrollments:'Student enrollments',Imports:'Bulk learner import',Assignments:'Assignments & submissions',Grades:'Grades & feedback',Batches:'Batch directory',Clients:'SSA clients','Audit log':'Immutable audit trail',Settings:'Account & Security'}
   return <div className="ssa-studio">
     <aside className="ssa-studio-sidebar">
       {studioSections.map(section=><section className="ssa-sidebar-section" key={section.heading}>
@@ -1302,6 +1328,7 @@ function Studio({tab,onTab,search,setSearch,notify,openDialog,openLifecycle,requ
     <AnimatePresence mode="wait">
     <motion.div key={tab} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-6}} transition={{duration:0.24,ease:MA_EASE}}>
     {tab==='Overview'&&<StudioOverview data={data} role={role} onTab={onTab}/>}
+    {tab==='Programs'&&<ProgramsPanel data={data} role={role} onOpenCourse={id=>{handleCourseSelection(id);onTab('Courses')}}/>}
     {tab==='Courses'&&<section className="ssa-studio-panel"><div className="ssa-tools"><label className="ssa-search"><Search size={15}/><input placeholder="Search courses..." value={search} onChange={event=>setSearch(event.target.value)}/></label><span>{filteredCourses.length} courses</span></div><div className="ssa-admin-course-list">{filteredCourses.map((item,idx)=><motion.article className="ssa-admin-course" key={item.id} initial={{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={MA_VIEWPORT} transition={{duration:0.26,delay:Math.min(idx*0.04,0.2),ease:MA_EASE}} whileHover={{y:-3}}><div className={`ssa-admin-course-art ssa-cover-${item.cover}`}><BookOpen size={22}/></div><div className="ssa-admin-course-copy"><div><span className={`ssa-status status-${item.status}`}>{item.status==='draft'?'unpublished':item.status}</span><span className="ssa-soft-label">{data.categories.find(row=>row.id===item.category_id)?.name}</span></div><h3>{item.title}</h3><p>{item.description}</p><small>{item.learner_count} learners · {data.modules.filter(row=>row.course_id===item.id).length} modules · {personName(data.users.find(row=>row.id===item.trainer_id))}</small></div><div className="ssa-admin-course-actions">{roleCan(role,'courses.write')&&<button className="ssa-button ssa-button-quiet" onClick={()=>openDialog('course',item.id)}><Pencil size={13}/> Edit</button>}{item.status==='draft'&&role==='PROGRAM_MANAGER'&&<button className="ssa-button ssa-button-orange" onClick={()=>openLifecycle('publish',item.id)}>Publish</button>}{item.status==='published'&&role==='PROGRAM_MANAGER'&&<button className="ssa-button ssa-button-quiet" onClick={()=>openLifecycle('unpublish',item.id)}><EyeOff size={14}/> Unpublish</button>}{item.status==='draft'&&roleCan(role,'courses.write')&&<button className="ssa-icon-btn danger" title="Delete unpublished course without history" onClick={()=>removeCourse(item)}><Trash2 size={14}/></button>}{role!=='STUDENT'&&<button className="ssa-button ssa-button-quiet" onClick={()=>{handleCourseSelection(item.id);onTab('Curriculum')}}>Curriculum</button>}</div></motion.article>)}</div>{filteredCourses.length===0&&<div className="ssa-empty"><span>No courses match this search.</span><button className="ssa-button ssa-button-orange" onClick={()=>setSearch('')}>Clear search <RotateCcw size={14}/></button></div>}</section>}
     {tab==='Curriculum'&&<section className="ssa-curriculum-workspace"><div className="ssa-curriculum-toolbar"><label>COURSE <select value={selectedCourse} onChange={event=>handleCourseSelection(event.target.value)}>{data.courses.map(item=><option value={item.id} key={item.id}>{item.title} · {item.status}</option>)}</select></label><span>Course → Module → Chapter → Section</span></div><div className="ssa-curriculum-grid"><div className="ssa-curriculum-tree"><div className="ssa-tree-head"><div><b>{currentCourse?.title}</b><small>Curriculum structure · {data.modules.filter(row=>row.course_id===selectedCourse).length} modules</small></div>{roleCan(role,'curriculum.write')&&<button className="ssa-icon-btn" title="Add module" onClick={()=>addCurriculum('module',selectedCourse)}><Plus size={16}/></button>}</div>{data.modules.filter(row=>row.course_id===selectedCourse).map((module,index)=><div className="ssa-tree-level" key={module.id}><div className="ssa-tree-row"><button onClick={()=>toggleExpand(module.id)}>{expanded.includes(module.id)?'▾':'▸'}</button><span className="ssa-tree-number">{String(index+1).padStart(2,'0')}</span><b onDoubleClick={()=>renameNode('modules',module.id,module.title)}>{module.title}</b>{roleCan(role,'curriculum.write')&&<><button className="ssa-icon-btn" title="Add chapter" onClick={()=>addCurriculum('chapter',module.id)}><Plus size={14}/></button><button className="ssa-icon-btn" title="Rename module" onClick={()=>renameNode('modules',module.id,module.title)}><Pencil size={13}/></button><button className="ssa-icon-btn danger" title="Delete module" onClick={()=>deleteNode('modules',module.id,module.title)}><Trash2 size={13}/></button></>}</div>{expanded.includes(module.id)&&data.chapters.filter(row=>row.module_id===module.id).map(chapter=><div className="ssa-tree-child" key={chapter.id}><div className="ssa-tree-row"><button onClick={()=>toggleExpand(chapter.id)}>{expanded.includes(chapter.id)?'▾':'▸'}</button><span className="ssa-tree-dot"/><b onDoubleClick={()=>renameNode('chapters',chapter.id,chapter.title)}>{chapter.title}</b>{roleCan(role,'curriculum.write')&&<><button className="ssa-icon-btn" title="Add section" onClick={()=>addCurriculum('section',chapter.id)}><Plus size={14}/></button><button className="ssa-icon-btn" title="Rename chapter" onClick={()=>renameNode('chapters',chapter.id,chapter.title)}><Pencil size={13}/></button><button className="ssa-icon-btn danger" title="Delete chapter" onClick={()=>deleteNode('chapters',chapter.id,chapter.title)}><Trash2 size={13}/></button></>}</div>{expanded.includes(chapter.id)&&data.sections.filter(row=>row.chapter_id===chapter.id).map(section=><div className="ssa-tree-section" key={section.id}><button className="ssa-section-select" onClick={()=>onPreview(selectedCourse,section.id)}><span className={`ssa-section-type type-${section.content_type}`}>{section.content_type==='youtube'?<Video size={13}/>:section.content_type==='url'?<ExternalLink size={13}/>:section.content_type==='quiz'?<ListChecks size={13}/>:<FileText size={13}/>}</span>{section.title}</button>{roleCan(role,'curriculum.write')&&<><button className="ssa-icon-btn" title="Edit section" onClick={()=>renameNode('sections',section.id,section.title)}><Pencil size={12}/></button><button className="ssa-icon-btn danger" title="Delete section" onClick={()=>deleteNode('sections',section.id,section.title)}><Trash2 size={12}/></button></>}</div>)}</div>)}</div>)}</div><div className="ssa-section-editor"><div><span className="ssa-kicker">FOUR-LEVEL CURRICULUM</span><h3>Course → Module → Chapter → Section</h3><p>Choose a section to open the full-screen learner viewer. All modules and chapters are expanded in the drawer.</p></div><label>New section content type<select value={contentType} onChange={event=>setContentType(event.target.value)}>{['url','youtube','quiz','text'].map(type=><option key={type}>{type}</option>)}</select></label><p className="ssa-muted">Use the + action at module or chapter level to add curriculum. Every change is audited.</p></div></div></section>}
     {(tab==='Students'||tab==='Trainers')&&<PeopleTable directory={tab==='Students'?'students':'trainers'} search={search} setSearch={setSearch} notify={notify}/>}
@@ -1329,6 +1356,60 @@ function StudioOverview({data,role,onTab}:{data:ReturnType<typeof useStore>['dat
   </div>
 }
 function Stat({title,value,icon:Icon}:{title:string;value:number;icon:LucideIcon}){return <motion.div className="ssa-stat" initial={{opacity:0,y:12}} whileInView={{opacity:1,y:0}} viewport={MA_VIEWPORT} transition={{duration:0.32,ease:MA_EASE}} whileHover={{y:-3}}><span>{title}</span><div><b><AnimatedCounter value={value} suffix=""/></b><i><Icon size={17}/></i></div><small>SSA learning community</small></motion.div>}
+
+function ProgramsPanel({data,role,onOpenCourse}:{data:ReturnType<typeof useStore>['data'];role:RoleId;onOpenCourse:(courseId:string)=>void}) {
+  const [statusFilter,setStatusFilter]=useState<'all'|'active'|'inactive'>('all')
+  const programs=data.programs.filter(p=>statusFilter==='all'||p.status===statusFilter)
+  return (
+    <section className="ssa-studio-panel">
+      <div className="ssa-tools">
+        <div>
+          <b>SSA Training Programs</b>
+          <small>Structured academic programs linking career tracks, grades, and active cohorts.</small>
+        </div>
+        <div className="ssa-categories">
+          {(['all','active','inactive'] as const).map(st=>(
+            <button key={st} type="button" className={statusFilter===st?'active':''} onClick={()=>setStatusFilter(st)}>
+              {st[0].toUpperCase()+st.slice(1)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="ssa-admin-course-list">
+        {programs.map((program,idx)=>{
+          const grade=data.academic_grades.find(g=>g.id===program.academic_grade_id)
+          const client=data.clients.find(c=>c.id===program.client_id)
+          const linkedCourses=data.courses.filter(c=>c.program_id===program.id&&(role!=='STUDENT'||c.status==='published'))
+          const linkedBatches=data.batches.filter(b=>b.program_id===program.id)
+          return (
+            <motion.article
+              className="ssa-admin-course"
+              key={program.id}
+              initial={{opacity:0,y:12}}
+              whileInView={{opacity:1,y:0}}
+              viewport={MA_VIEWPORT}
+              transition={{duration:0.26,delay:Math.min(idx*0.04,0.2),ease:MA_EASE}}
+              whileHover={{y:-3}}
+            >
+              <div className="ssa-admin-course-art ssa-cover-cyan"><BriefcaseBusiness size={22}/></div>
+              <div className="ssa-admin-course-copy">
+                <div>
+                  <span className={`ssa-status status-${program.status}`}>{program.status}</span>
+                  <span className="ssa-soft-label">{program.id.toUpperCase()} · {grade?.name??'Cycle 2026'}</span>
+                </div>
+                <h3>{program.name}</h3>
+                <p>{client?.name??'Subhanu Skill Academy'} · {linkedCourses.length} {linkedCourses.length===1?'course':'courses'} · {linkedBatches.length} {linkedBatches.length===1?'batch':'batches'}</p>
+              </div>
+              <div className="ssa-admin-course-actions">
+                {linkedCourses[0]&&<button type="button" className="ssa-button ssa-button-quiet" onClick={()=>onOpenCourse(linkedCourses[0].id)}>View courses <ArrowRight size={14}/></button>}
+              </div>
+            </motion.article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
 
 function SettingsPanel({data,storedPassword,onChangePassword,lockTimeout,onChangeLockTimeout,onLock}:{data:ReturnType<typeof useStore>['data'];storedPassword:string;onChangePassword:(pw:string)=>void;lockTimeout:string;onChangeLockTimeout:(v:string)=>void;onLock:()=>void}) {
   const [currPw,setCurrPw]=useState('')
@@ -1419,7 +1500,7 @@ function SettingsPanel({data,storedPassword,onChangePassword,lockTimeout,onChang
 function PeopleTable({directory,search,setSearch,notify}:{directory:'students'|'trainers';search:string;setSearch:(s:string)=>void;notify:(s:string)=>void}) {
   const {data,role,mutate}=useStore()
   const isTrainerDirectory=directory==='trainers'
-  const rows=data.users.filter(user=>(isTrainerDirectory?['TRAINER','LEAD_TRAINER'].includes(user.role_id):user.role_id==='STUDENT')&&`${personName(user)} ${user.email}`.toLowerCase().includes(search.toLowerCase()))
+  const rows=data.users.filter(user=>(isTrainerDirectory?user.role_id==='TRAINER':user.role_id==='STUDENT')&&`${personName(user)} ${user.email}`.toLowerCase().includes(search.toLowerCase()))
   const activeCount=(user:Row)=>isTrainerDirectory
     ?data.courses.filter(course=>course.trainer_id===user.id&&course.status==='published').length
     :data.student_enrollments.filter(item=>item.student_id===user.id&&item.enrollment_status==='active').length
@@ -1568,7 +1649,7 @@ function DialogForm({dialog,onClose,onSubmit,data}:{dialog:NonNullable<Dialog>;o
     {(dialog.kind==='publish'||dialog.kind==='unpublish')?<div className="ssa-lifecycle-confirm"><div className={`ssa-lifecycle-art ssa-cover-${chosen?.cover}`}><BookOpen size={28}/></div><b>{chosen?.title}</b><p>{dialog.kind==='publish'?'This course will appear in the public catalog and become available for student enrollment.':`Students will immediately lose access to ${chosen?.title??'this course'} and its assignments while it is unpublished. Enrollment records, completed sections, grades, and submissions remain unchanged.`}</p><div><CheckCircle2 size={15}/>{dialog.kind==='publish'?'Course has a module, chapter, and section':'Enrollment history and learner progress will be retained'}</div><form onSubmit={submit}><div className="ssa-modal-actions"><button type="button" className="ssa-button ssa-button-quiet" onClick={onClose}>Cancel</button><button className="ssa-button ssa-button-orange">{dialog.kind==='publish'?'Confirm publish':'Unpublish course'} <ArrowRight size={15}/></button></div></form></div>:<form onSubmit={submit}><div className="ssa-modal-fields">
       {dialog.kind==='client'&&<><label>Client name<input name="name" autoFocus required defaultValue={chosenClient?.name??''} placeholder="e.g. SSA Community Partner"/></label><label>Contact email<input name="contact_email" type="email" required defaultValue={chosenClient?.contact_email??''} placeholder="contact@example.org"/></label><div className="ssa-permission-hint"><ShieldCheck size={15}/> A Program Manager must confirm this client change before it is saved.</div></>}
       {dialog.kind==='user'&&<><label>Full Name<input name="full_name" autoFocus required placeholder="e.g. Tara Kumari Sen"/></label><label>Email address<input name="email" type="email" required placeholder="name@example.org"/></label><label>Role<select name="role_id" defaultValue={dialog.userRole??'STUDENT'}>{roleIds.map(id=><option value={id} key={id}>{roleLabels[id]}</option>)}</select></label><div className="ssa-permission-hint"><LockKeyhole size={15}/> No password is collected; this is a local demo record.</div></>}
-      {dialog.kind==='course'&&<><label>Course title<input name="title" autoFocus required defaultValue={chosen?.title??''} placeholder="A practical SSA learning pathway"/></label><label>Course description<textarea name="description" rows={3} defaultValue={chosen?.description??''} placeholder="What will learners explore and practice?"/></label><div className="ssa-form-pair"><label>Category<select name="category_id" defaultValue={chosen?.category_id??data.categories[0]?.id}>{data.categories.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}</select></label><label>Program<select name="program_id" defaultValue={chosen?.program_id??data.programs[0]?.id}>{data.programs.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}</select></label></div><div className="ssa-form-pair"><label>Client<select name="client_id" defaultValue={chosen?.client_id??data.clients[0]?.id}>{data.clients.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}</select></label><label>Trainer<select name="trainer_id" defaultValue={chosen?.trainer_id??data.users.find(item=>item.role_id==='TRAINER')?.id}>{data.users.filter(item=>['TRAINER','LEAD_TRAINER'].includes(item.role_id)).map(item=><option value={item.id} key={item.id}>{personName(item)}</option>)}</select></label></div><div className="ssa-permission-hint"><BookOpen size={15}/>{chosen?'Course details are updated in place.':'New courses start as drafts.'} Only PROGRAM_MANAGER can publish.</div></>}
+      {dialog.kind==='course'&&<><label>Course title<input name="title" autoFocus required defaultValue={chosen?.title??''} placeholder="A practical SSA learning pathway"/></label><label>Course description<textarea name="description" rows={3} defaultValue={chosen?.description??''} placeholder="What will learners explore and practice?"/></label><div className="ssa-form-pair"><label>Category<select name="category_id" defaultValue={chosen?.category_id??data.categories[0]?.id}>{data.categories.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}</select></label><label>Program<select name="program_id" defaultValue={chosen?.program_id??data.programs[0]?.id}>{data.programs.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}</select></label></div><div className="ssa-form-pair"><label>Client<select name="client_id" defaultValue={chosen?.client_id??data.clients[0]?.id}>{data.clients.map(item=><option value={item.id} key={item.id}>{item.name}</option>)}</select></label><label>Trainer<select name="trainer_id" defaultValue={chosen?.trainer_id??data.users.find(item=>item.role_id==='TRAINER')?.id}>{data.users.filter(item=>item.role_id==='TRAINER').map(item=><option value={item.id} key={item.id}>{personName(item)}</option>)}</select></label></div><div className="ssa-permission-hint"><BookOpen size={15}/>{chosen?'Course details are updated in place.':'New courses start as drafts.'} Only PROGRAM_MANAGER can publish.</div></>}
       {dialog.kind==='enroll'&&<><label>Student<select name="student_id">{data.users.filter(user=>user.role_id==='STUDENT'&&user.status==='active').map(user=><option value={user.id} key={user.id}>{personName(user)} · {user.email}</option>)}</select></label><label>Published course<select name="course_id" required>{options.map(course=><option value={course.id} key={course.id}>{course.title}</option>)}</select></label><div className="ssa-permission-hint"><CheckCircle2 size={15}/> Active duplicates are blocked; reactivation retains progress and grades.</div></>}
       {dialog.kind==='import'&&<><label className="ssa-dropzone"><Upload size={23}/><b>{file||'Choose an SSA learner CSV'}</b><small>or paste name,email rows below · duplicate emails are skipped</small><input type="file" accept=".csv,text/csv" onChange={event=>{const selected=event.target.files?.[0];if(!selected)return;setLocalFile(selected.name);const reader=new FileReader();reader.onload=()=>setLocalCsv(String(reader.result??''));reader.readAsText(selected)}}/></label><label>CSV data<textarea rows={5} value={csv} onChange={event=>setLocalCsv(event.target.value)} placeholder={'Full name,Email\nAarav Joshi,aarav@example.org'}/></label></>}
       {dialog.kind==='assignment'&&<><label>Assignment title<input name="title" required placeholder="A reflection, project, or portfolio task"/></label><label>Course pathway<select name="course_id">{data.courses.filter(item=>item.status==='published').map(item=><option value={item.id} key={item.id}>{item.title}</option>)}</select></label><label>Instructions<textarea name="instructions" rows={3} placeholder="Explain the task and what success looks like."/></label><div className="ssa-form-pair"><label>Due date<input name="due_date" type="date" defaultValue="2026-12-15"/></label><label>Points<input name="points" type="number" min="1" defaultValue="20"/></label></div></>}

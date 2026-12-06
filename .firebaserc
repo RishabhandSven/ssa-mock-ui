@@ -1,1 +1,14 @@
-{"projects":{"default":"dev-aira-professionals-lms"}}
+{
+  "projects": {
+    "default": "dev-aira-professionals-lms"
+  },
+  "targets": {
+    "dev-aira-professionals-lms": {
+      "hosting": {
+        "roy-lms-ssa": [
+          "roy-lms-ssa"
+        ]
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
-export const roleIds = ['PROGRAM_MANAGER', 'TRAINER_COORDINATOR', 'TRAINER', 'LEAD_TRAINER', 'STUDENT'] as const
+export const roleIds = ['PROGRAM_MANAGER', 'TRAINER_COORDINATOR', 'TRAINER', 'STUDENT'] as const
 export type RoleId = typeof roleIds[number]
 export type Row = Record<string, any>
 export const tableNames = [
@@ -26,7 +26,7 @@ const people = [
   { id: 'u-pm', first_name: 'Anika', last_name: 'Shah', email: 'anika.shah@ssa.edu', role_id: 'PROGRAM_MANAGER', status: 'active', avatar: 'AS' },
   { id: 'u-tc', first_name: 'Rohan', last_name: 'Mehta', email: 'rohan.mehta@ssa.edu', role_id: 'TRAINER_COORDINATOR', status: 'active', avatar: 'RM' },
   { id: 'u-tr', first_name: 'Priya', last_name: 'Nair', email: 'priya.nair@ssa.edu', role_id: 'TRAINER', status: 'active', avatar: 'PN' },
-  { id: 'u-lt', first_name: 'Kabir', last_name: 'Rao', email: 'kabir.rao@ssa.edu', role_id: 'LEAD_TRAINER', status: 'active', avatar: 'KR' },
+  { id: 'u-tr2', first_name: 'Kabir', last_name: 'Rao', email: 'kabir.rao@ssa.edu', role_id: 'TRAINER', status: 'active', avatar: 'KR' },
   { id: 'u-st1', first_name: 'Maya', last_name: 'Iyer', email: 'maya.iyer@student.ssa.edu', role_id: 'STUDENT', status: 'active', avatar: 'MI' },
   { id: 'u-st2', first_name: 'Arjun', last_name: 'Das', email: 'arjun.das@student.ssa.edu', role_id: 'STUDENT', status: 'active', avatar: 'AD' },
   { id: 'u-st3', first_name: 'Diya', last_name: 'Kapoor', email: 'diya.kapoor@student.ssa.edu', role_id: 'STUDENT', status: 'active', avatar: 'DK' },
@@ -63,11 +63,11 @@ const seed: Store = {
   users: people,
   courses: [
     { id: 'c-python', title: 'Python Programming', slug: 'python-programming', description: 'Build a strong foundation in Python, problem-solving, and practical software development.', category_id: 'cat-python', program_id: 'pr-python', client_id: 'cl-ssa', trainer_id: 'u-tr', status: 'published', cover: 'cyan', level: 'Beginner friendly', duration: '12 weeks', learner_count: 124, featured: true, published_at: timestamp, format: 'Hybrid' },
-    { id: 'c-agentic', title: 'Agentic AI & Swarms', slug: 'agentic-ai-and-swarms', description: 'Design collaborative AI agents and multi-agent systems for meaningful real-world workflows.', category_id: 'cat-ai', program_id: 'pr-agentic', client_id: 'cl-ssa', trainer_id: 'u-lt', status: 'published', cover: 'purple', level: 'Advanced', duration: '10 weeks', learner_count: 86, featured: true, published_at: timestamp, format: 'Online' },
+    { id: 'c-agentic', title: 'Agentic AI & Swarms', slug: 'agentic-ai-and-swarms', description: 'Design collaborative AI agents and multi-agent systems for meaningful real-world workflows.', category_id: 'cat-ai', program_id: 'pr-agentic', client_id: 'cl-ssa', trainer_id: 'u-tr2', status: 'published', cover: 'purple', level: 'Advanced', duration: '10 weeks', learner_count: 86, featured: true, published_at: timestamp, format: 'Online' },
     { id: 'c-devsecops', title: 'DevSecOps & Cloud', slug: 'devsecops-and-cloud', description: 'Ship secure, reliable applications with cloud infrastructure and modern DevSecOps practice.', category_id: 'cat-cloud', program_id: 'pr-devsecops', client_id: 'cl-ssa', trainer_id: 'u-tr', status: 'published', cover: 'blue', level: 'Intermediate', duration: '14 weeks', learner_count: 97, featured: true, published_at: timestamp, format: 'Hybrid' },
-    { id: 'c-analytics', title: 'Data Analytics', slug: 'data-analytics', description: 'Turn raw data into clear insights using analysis, visualization, and evidence-led storytelling.', category_id: 'cat-data', program_id: 'pr-analytics', client_id: 'cl-ssa', trainer_id: 'u-lt', status: 'published', cover: 'green', level: 'Beginner friendly', duration: '8 weeks', learner_count: 143, featured: true, published_at: timestamp, format: 'Online' },
+    { id: 'c-analytics', title: 'Data Analytics', slug: 'data-analytics', description: 'Turn raw data into clear insights using analysis, visualization, and evidence-led storytelling.', category_id: 'cat-data', program_id: 'pr-analytics', client_id: 'cl-ssa', trainer_id: 'u-tr2', status: 'published', cover: 'green', level: 'Beginner friendly', duration: '8 weeks', learner_count: 143, featured: true, published_at: timestamp, format: 'Online' },
     { id: 'c-fullstack', title: 'Full-Stack Web Dev', slug: 'full-stack-web-dev', description: 'Create responsive, accessible web applications from interface to backend fundamentals.', category_id: 'cat-web', program_id: 'pr-web', client_id: 'cl-ssa', trainer_id: 'u-tr', status: 'published', cover: 'orange', level: 'Intermediate', duration: '16 weeks', learner_count: 118, featured: true, published_at: timestamp, format: 'Hybrid' },
-    { id: 'c-internship', title: 'AI-Native Internship', slug: 'ai-native-internship', description: 'Apply AI-native tools and technical skills on a mentored, portfolio-building internship.', category_id: 'cat-internship', program_id: 'pr-intern', client_id: 'cl-community', trainer_id: 'u-lt', status: 'published', cover: 'pink', level: 'Career pathway', duration: '12 weeks', learner_count: 52, featured: false, published_at: timestamp, format: 'Mentored' },
+    { id: 'c-internship', title: 'AI-Native Internship', slug: 'ai-native-internship', description: 'Apply AI-native tools and technical skills on a mentored, portfolio-building internship.', category_id: 'cat-internship', program_id: 'pr-intern', client_id: 'cl-community', trainer_id: 'u-tr2', status: 'published', cover: 'pink', level: 'Career pathway', duration: '12 weeks', learner_count: 52, featured: false, published_at: timestamp, format: 'Mentored' },
   ],
   modules: [
     { id: 'm1', course_id: 'c-python', title: 'Python foundations', position: 1 },
@@ -124,7 +124,7 @@ const seed: Store = {
   audit_logs: [{ id: 'al1', actor_id: 'u-pm', actor_role: 'PROGRAM_MANAGER', action: 'demo_seeded', entity: 'workspace', entity_id: 'ssa', details: 'SSA demo workspace initialized', created_at: timestamp }],
   assignments: [
     { id: 'as1', course_id: 'c-python', title: 'Python mini-project', instructions: 'Build a small Python program and explain the problem it solves.', due_date: '2026-12-15', points: 20, status: 'open', created_by: 'u-tr' },
-    { id: 'as2', course_id: 'c-agentic', title: 'Agent workflow design', instructions: 'Describe a useful multi-agent workflow and how you would evaluate it.', due_date: '2026-12-18', points: 30, status: 'open', created_by: 'u-lt' },
+    { id: 'as2', course_id: 'c-agentic', title: 'Agent workflow design', instructions: 'Describe a useful multi-agent workflow and how you would evaluate it.', due_date: '2026-12-18', points: 30, status: 'open', created_by: 'u-tr2' },
   ],
   assignment_assets: [
     { id: 'aa1', assignment_id: 'as1', name: 'python-project-brief.pdf', asset_url: 'python-project-brief.pdf', asset_type: 'application/pdf' },
